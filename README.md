@@ -60,6 +60,8 @@ This working paper has not undergone journal or conference peer review. Generati
 
 ## Citation
 
+Cite the working paper for the results. If you use the proofs or code, also cite the specific archive below.
+
 ```bibtex
 @misc{Song2027Employment,
   author = {Song, Linwei},
@@ -68,9 +70,19 @@ This working paper has not undergone journal or conference peer review. Generati
   note = {Working paper, version 1.0.0, University of New South Wales (UNSW Sydney)},
   url = {https://github.com/Weittgenstein/hank-wealth-employment/releases/tag/v1.0.0}
 }
+
+@misc{Song2027EmploymentArchive,
+  author = {Song, Linwei},
+  title = {Where Does Employment Matter along the Wealth Distribution? Information and Aggregation in a Heterogeneous-Agent Economy --- Paper, appendix and replication materials},
+  year = {2027},
+  version = {1.0.1},
+  publisher = {GitHub},
+  note = {Replication archive, version 1.0.1},
+  url = {https://github.com/Weittgenstein/hank-wealth-employment/releases/tag/v1.0.1}
+}
 ```
 
-[CITATION.cff](CITATION.cff) · [BibTeX](CITATION.bib) · [Versioned files and checksums](https://github.com/Weittgenstein/hank-wealth-employment/releases/tag/v1.0.0). For verification results, identify the tag or commit used. Please [report an error](https://github.com/Weittgenstein/hank-wealth-employment/issues/new) with that version and the relevant theorem, file or command.
+[CITATION.cff](CITATION.cff) · [BibTeX](CITATION.bib) · [Archive v1.0.1](https://github.com/Weittgenstein/hank-wealth-employment/releases/tag/v1.0.1) · [Version history](CHANGELOG.md). For verification results, identify the tag or commit used. Please [report an error](https://github.com/Weittgenstein/hank-wealth-employment/issues/new) with that version and the relevant theorem, file or command.
 
 ## License
 
