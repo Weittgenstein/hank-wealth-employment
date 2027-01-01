@@ -6,6 +6,7 @@
 
 [![Lean and Python verification](https://github.com/Weittgenstein/hank-wealth-employment/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Weittgenstein/hank-wealth-employment/actions/workflows/verify.yml)
 [![Working paper v1.0.0](https://img.shields.io/badge/working_paper-v1.0.0-126c71)](https://github.com/Weittgenstein/hank-wealth-employment/releases/tag/v1.0.0)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25866601.svg)](https://doi.org/10.5281/zenodo.25866601)
 
 **[Paper · 21 pages](paper/distribution.pdf)** · **[Appendix · 88 pages](paper/distribution-online.pdf)** · **[Proof guide](PROOFS.md)** · **[Replication](REPLICATION.md)** · **[Cite](#citation)**
 
@@ -60,7 +61,7 @@ This working paper has not undergone journal or conference peer review. Generati
 
 ## Citation
 
-Cite the working paper for the results. If you use the proofs or code, also cite the specific archive below.
+Cite the working paper for the results. If you use the proofs or code, also cite the specific archive below. The [version DOI](https://doi.org/10.5281/zenodo.25866602) identifies v1.0.1. The [concept DOI](https://doi.org/10.5281/zenodo.25866601) covers all versions.
 
 ```bibtex
 @misc{Song2027Employment,
@@ -76,9 +77,10 @@ Cite the working paper for the results. If you use the proofs or code, also cite
   title = {Where Does Employment Matter along the Wealth Distribution? Information and Aggregation in a Heterogeneous-Agent Economy --- Paper, appendix and replication materials},
   year = {2027},
   version = {1.0.1},
-  publisher = {GitHub},
+  publisher = {Zenodo},
   note = {Replication archive, version 1.0.1},
-  url = {https://github.com/Weittgenstein/hank-wealth-employment/releases/tag/v1.0.1}
+  doi = {10.5281/zenodo.25866602},
+  url = {https://doi.org/10.5281/zenodo.25866602}
 }
 ```
 

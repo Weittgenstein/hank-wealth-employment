@@ -3,9 +3,15 @@
 The paper and the replication archive have separate version numbers.
 For verification, cite the archive version you used.
 
+All versions on Zenodo · [10.5281/zenodo.25866601](https://doi.org/10.5281/zenodo.25866601)
+
 ## [v1.0.1](https://github.com/Weittgenstein/hank-wealth-employment/releases/tag/v1.0.1) · 2027-01-01
 
-Prepared the GitHub release for Zenodo preservation and separated the
+[10.5281/zenodo.25866602](https://doi.org/10.5281/zenodo.25866602) identifies this archive.
+The DOI was added to the default branch and release attachments after
+Zenodo archived the tagged files.
+
+This release separates the
 citations for the paper and the replication archive. The article and
 appendix remain at version 1.0.0. Their PDFs, LaTeX, figures, mathematical
 proofs, programs and verification outputs are byte-identical to v1.0.0.
