@@ -1,0 +1,61 @@
+\section{What happens to wealth in a vanishing upper tail?}
+\label{app:limits}
+
+A sequence of populations can allocate a positive amount of debt to
+a vanishing fraction of households. A weak limit will then understate
+total wealth. We can describe the resulting public flows without
+specifying the employment of those households.
+
+\begin{proposition}[Limits of admissible populations]\label{prop:limits}
+\normalfont
+At date zero put $\lambda=2e^{.052}$ and
+$g(a)=1_O(1+\lambda(a-.01)_+)$. The completion of either
+$\mathcal P$ or $\mathcal P^+$ for $\delta$ is the compact set of
+laws with the original employment shares and
+\begin{equation}
+ b=\int a\,dm\le1,\qquad \int g\,dm+\lambda(1-b)\le.05 .
+ \label{eq:completion}
+\end{equation}
+At a fixed public start and mandate, the public vector
+$(C,A,\mu,R,\pi)$ has a unique continuous extension to this set in
+the public $L^2$ norm. At any fixed admissible prices from B0, the
+limiting frozen consumption reading equals the integral of the
+household optima against $m$ plus $\tau(1-b)$, with $\tau$ evaluated
+at those prices. The two inverse readings need no correction.
+\end{proposition}
+
+Mean one implies tightness. Weak limits have $b\le1$. The function
+$g(a)-\lambda a$ is bounded and lower semicontinuous since the
+central band is closed and $g$ is nonnegative. Its integral must
+therefore remain at most $.05-\lambda$. This is precisely the
+second restriction in \eqref{eq:completion}. Both restrictions are
+weakly closed, and the metric of Appendix~\ref{app:recovery} gives
+the weak topology also on this larger set.
+
+Conversely, write $d_x$ for the law putting all wealth at $x$ with
+the required employment shares. For $0<\epsilon<.01$ let
+$m'=(1-100\epsilon)m+100\epsilon d_1$ have mean $b'$.
+Its left side in the charge inequality is at most
+$(1-100\epsilon).05$. Set
+\[
+ m_\epsilon=(1-\epsilon)m'+\epsilon d_{b'+(1-b')/\epsilon}.
+\]
+This has mean one. Since $g(a)\le 1+\lambda a$, its charge is at
+most $(1-100\epsilon).05+(1+\lambda)\epsilon\le.05$.
+Hence $m_\epsilon\in\mathcal P^+$ and $m_\epsilon$ converges weakly
+to $m$. By Proposition~\ref{prop:record} each $m_\epsilon$ can be
+approximated in $\delta$ by laws in $\mathcal P$, proving the claim
+for both classes.
+
+The extension of the clearing flows follows from
+\eqref{eq:profile-stability}, \eqref{eq:forward} and completeness.
+At frozen prices $c(a)-\tau a$ and the inverse readings are bounded
+continuous functions of wealth with values in the household $L^2$
+space by Appendices~\ref{app:rich} and \ref{app:secants}. They extend
+to the compactified interval. Their integrals converge in norm by
+uniform approximation with finite sums of continuous scalar functions
+times fixed vectors. Restoring the slope adds $\tau$ along the
+approximating sequence and $\tau b$ under $m$. The difference
+$\tau(1-b)$ does not depend on the type split of the missing wealth.
+The extension describes limits of equilibrium aggregates. It does not
+assert market clearing at debt one for the household law of mean $b<1$.

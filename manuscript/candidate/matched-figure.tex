@@ -1,0 +1,39 @@
+\begin{figure}[htbp]
+\centering
+\begingroup
+\setlength{\unitlength}{1pt}
+\newcommand{\assignmentcurve}{%
+\begin{picture}(0,0)
+\linethickness{.9pt}
+\input{../build/assignment.tex}
+\end{picture}}
+\begin{picture}(383,184)(0,-8)
+\put(177,164){\makebox(0,0){\small Near the limit}}
+\put(321,164){\makebox(0,0){\small Near the mean}}
+\put(4,119){\makebox(0,0)[l]{\small Low class}}
+\put(4,45){\makebox(0,0)[l]{\small High class}}
+\multiput(117,119)(144,0){2}{\rule{120pt}{.3pt}}
+\multiput(117,45)(144,0){2}{\rule{120pt}{.3pt}}
+\put(117,119){\assignmentcurve}
+\put(261,45){\assignmentcurve}
+\put(321,130){\makebox(0,0){\footnotesize Fixed}}
+\put(177,56){\makebox(0,0){\footnotesize Fixed}}
+\put(117,0){\makebox(0,0){\small $0$}}
+\put(237,0){\makebox(0,0){\small $1$}}
+\put(261,0){\makebox(0,0){\small $0$}}
+\put(381,0){\makebox(0,0){\small $1$}}
+\put(177,0){\makebox(0,0){\small Cell position $v$}}
+\put(321,0){\makebox(0,0){\small Cell position $v$}}
+\end{picture}
+\endgroup
+\caption{Moving the same change in unemployed mass across wealth levels}\label{dist:figure}
+\begin{minipage}{.91\linewidth}\small
+The curves show $h(v)$ on the same scale for $\theta_i=1$.
+Multiplying by $\varepsilon/(800k)$ gives the change in unemployed
+mass per unit of $v$. The employed density moves in the opposite
+direction, leaving the wealth marginal unchanged. The horizontal
+lines mark zero change. Both cells have width $s^2/k$ in wealth.
+The near-mean cell contains 49 times as many households, so the
+change in the local unemployment rate there is smaller.
+\end{minipage}
+\end{figure}

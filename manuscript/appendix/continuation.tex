@@ -1,0 +1,382 @@
+\section{Changing the population and restarting the economy}
+\label{app:continuation}
+
+Two issues arise in passing from a fixed initial law to a public
+state. An atom can move across the edge of the central band. Also,
+a public process specified in flow measure does not by itself define
+an observation at a stopping time. We treat these issues in turn.
+
+\subsection{Continuity across the group boundary}
+
+Fix the liquidation date. Let $(t_n,z_n,m_n)\to(t,z,m)$ within
+the domain of Proposition~\ref{prop:extended}, with $t<T$ and weak
+convergence of the laws. Because initial wealth is nonnegative with
+common mean one, its first moments are uniformly integrable. Indeed
+the integrals of $a\wedge L$ converge for each $L$, and subtraction
+from one bounds the mean excess over $L$. On $a>2L$ this excess
+is at least $a/2$. Thus the convergence is also in $W_1$.
+Use common initial types and conditional wealth quantiles. The
+wealths converge almost surely and in $L^1$ by continuity of the
+quantile at almost every uniform draw and uniform integrability.
+
+Use the same future Wiener increments and private switches in elapsed
+time, stopping paths at their respective horizons. Compare flows
+by extending them by zero outside their active intervals. For use
+as trial environments extend the limiting public processes $C,A,R$
+by fixed values inside the box instead. Recompute the public factor
+for each new start. The coupled factor differences before stopping
+are bounded by $|z_n-z|$, by the explicit OU solution. Solve the
+true frozen household problem at these reference processes for every
+new initial label. Put hats on the resulting variables, in particular
+$\widehat X_n=\widehat H_{n,T}$.
+
+By Appendix~\ref{app:household}, for almost every coupled label
+the solutions converge in process $L^2$ for consumption and hours
+and in expected squared uniform distance for wealth. Indeed each
+convergent sequence of initial wealths is bounded. The same holds for
+inverse consumption and its square by the uniform floor. Taking
+population averages gives convergence in public $L^2$ for
+$\widehat C_n,\widehat A_n,\widehat\mu_n$ and for the terminal
+mean of $\widehat X_n$, with limits $C,A,\mu,2.5$.
+To justify integration over the coupling, use Minkowski first.
+The norm for each label is bounded by a constant times one plus
+its initial wealth by the path bounds of Appendix~\ref{app:household}.
+The resulting functions of the initial draw are uniformly integrable
+in first moment. No uniform second moment bound is needed here.
+
+\paragraph{A feasible trial terminal wealth.}
+For each $n$ use its own groups $G_n,O_n$, scale and projection.
+Set $X_n=\Pi_n(\widehat X_n|_{G_n})$. We claim
+\[
+ \|1_{G_n}(X_n-\widehat X_n)\|_2\longrightarrow0 .
+\]
+First clip the reference variables on $G_n$ to $[l,h]$.
+For almost every coupled initial draw belonging to infinitely many
+$G_n$, the closed graph of $I_s$ places the limit in $G$.
+Its limiting terminal variable lies in $[l,h]$. Thus the conditional
+squared clipping cost, multiplied by the group indicator, converges
+to zero. It is uniformly bounded by the frozen central interval
+$[2.04,2.93]$ of Appendix~\ref{app:pool}. This proves the assertion
+for clipping, even at boundary atoms.
+
+Next, outside the new group, $1.5\le\widehat X_n\le o+d$ with
+the new $d$. The distance of the clipped central integral to the
+new interval in \eqref{eq:projected-mean} is at most the absolute
+total terminal mean error plus the integral of the clipping error.
+Both tend to zero in public $L^2$. If necessary mix the clipped
+variable with the constant $h$ or $l$, separately on each public
+path, to hit the nearer allowed endpoint. The mixing fraction is
+bounded by a fixed multiple of that distance by the uniform slack
+of the mean endpoints in $[l(1-p),h(1-p)]$. This is a feasible
+correction with vanishing $L^2$ cost. Projection costs weakly less.
+
+\paragraph{Three residuals.}
+Use $X_n$ on $G_n$, the reference spread, and the inverse normalized
+reference consumptions on $O_n$ as trial inputs. The central reference
+optima use the martingale formula by the frozen construction in
+Appendix~\ref{app:pool}. On the wide interval the formula is uniformly
+Lipschitz in terminal $L^2$, by the mean value bound on both powers
+and conditional Jensen. Hence the correction just proved changes
+central consumption by $o(1)$ in joint $L^2$. The public aggregates
+recomputed at the trial inputs approach the reference processes in
+$L^2$ on the new active intervals. For $\mu$ use the limiting flow
+on the overlap and any bounded extension on the excess interval.
+The formulas with bounded denominators give the same conclusion for
+$Y,k,L_j,F$.
+\begin{enumerate}
+\item For the raw central budget the difference from $\widehat X_n$
+now tends to zero on $G_n$ in terminal $L^2$ by the integrated budget,
+the consumption floor and common reference interest. The projection
+inequality gives
+$\Pi_n((3X_n+\widehat X_n)/4)=X_n$ on that group. Nonexpansiveness
+therefore gives a vanishing terminal residual.
+\item The spread residual vanishes by conditional $L^2$ contraction
+in the price integral and the bounded denominators. The change of
+upper endpoint adds a bounded integrand over a length tending to zero,
+and on the extra interval the residual itself is bounded.
+\item For each label in $O_n$, the reference and updated optima
+have identical initial wealth, scale, factor path and duration.
+The final estimate of Appendix~\ref{app:variation} bounds the
+conditional residual uniformly by a constant times the sum of the
+public differences in $C,A,R$. Thus it vanishes also in the
+essential supremum over the new outside group.
+\end{enumerate}
+By the $.97$ contraction the distance from the trial input to
+the new fixed point is at most the maximum normalized residual
+divided by $.03$. The aggregate estimates in Appendix~\ref{app:extended}
+prove the claimed public convergence. This argument does not require
+continuity of the group indicators or of either group's mass.
+
+\paragraph{Paths of laws.}
+Under $W_q$ convergence, $q=1,2$, the initial $q$th powers are
+uniformly integrable. Apply the household continuity result again,
+now to the true converging public environments. One can extend
+those environments by the same fixed values beyond both horizons.
+Truncation of the initial tails as above gives
+$E\sup_s |a^n_s-a_s|^q\to0$ on the stopped elapsed-time paths.
+The probability of a type mismatch anywhere is at most
+$1.8|t_n-t|$ since it requires a switch between the two horizons.
+Conditionally on the public innovations this coupling is admissible
+for the law at each elapsed time. It gives the asserted bound on
+$E\sup_s W_q^q(m_s^n,m_s)$, using elapsed-time indices and the sum
+of wealth distance and the discrete type metric. For clarity, the
+population paths have continuous $W_q$ versions for each such $q$. On each typical
+public path integrate over private paths and labels. Wealth has a
+continuous integrated budget dominated by a constant times $1+a_t$,
+whose $q$th power is integrable for that start. A private switch over any given
+interval has conditional probability at most $1.8$ times its length.
+Thus the coupling within one economy gives continuity, and the
+supremum can equivalently be taken over a countable dense set.
+
+\subsection{Readings and public continuation}
+
+The admissible set is Borel. In particular the charge integrand in
+\eqref{eq:outside-charge} is nonnegative and lower semicontinuous
+jointly in time and wealth because the central band has closed graph.
+The preceding continuity gives a Borel map into the separable public
+space of progressive $L^2$ classes. Take jointly measurable versions
+by summably accurate simple approximation as in the household proof.
+For each fixed start, household marginals admit right-continuous
+versions with left limits, with $q_T=16D_T/H_T^2$ and the convention
+$c_T=H_T/4$. These versions can be integrated over the population.
+For instance, first read $q$ at each rational elapsed date before
+liquidation by the conditional right averages of
+Appendix~\ref{app:household}, or their limits by bounded conditional
+convergence. These conditional integrals can be taken on raw prefixes
+by integrating fresh innovations. Take right limits along the rational
+dates and use the terminal convention at liquidation. For each label
+this agrees almost surely with its regular version, by countability
+and right continuity. The existence of path limits with left limits
+is a measurable condition on rational values, equivalently the
+existence of one-sided limits by the countable oscillation criterion.
+Thus Fubini and the deterministic household bounds on $c,1/c$
+give right-continuous population versions of $C,A,\mu$ with left
+limits. Population integration conditions on a public path and uses
+only its past up to completion, by independence of future increments.
+
+For the pricing numerator use
+\[
+ E_s^0\int_t^T w_v F_v\,dv-\int_t^s w_v F_v\,dv,\qquad
+ w_v=\exp(-\textstyle\int_t^v r_b^*db)\gamma_v .
+\]
+Take the regular martingale version and divide by $w_s$ to read
+$\mathcal Q_s$. The positive root of
+$Y=C+.1+\mathcal Q^2/(200Y)$ gives $Y$ and $R=\mathcal Q/(200Y)$.
+This supplies regular versions in the box before liquidation.
+At $T$ set $\mathcal Q_T=R_T=0$. These endpoint conventions leave
+utility and the integrated budgets unchanged.
+
+For any new start before $T$, the initial values of $C,A,\mu$ are
+the population averages of the household readings from
+Appendix~\ref{app:household}. They are continuous in the starting
+state by the quantile argument, the convergence of public environments
+and the first moment bound. The expected pricing numerator at the
+start is continuous by boundedness and the public $L^2$ convergence.
+The same follows for the initial price and spread since the weight
+and output are bounded away from zero. These are Borel feedback
+functions, continuous for starting times strictly below $T$.
+At $T$ use the terminal law directly. Continuity across liquidation
+is unnecessary.
+
+\paragraph{Conditioning at deterministic dates.}
+Fix $s<T$. Represent the public and household flows by raw progressive
+versions in flow measure, using the deterministic prefix construction
+in Appendix~\ref{app:household}. Condition first on the public path
+up to $s$. The current label has law $m_s$ and the future innovations
+are fresh. The mean and employment share are unchanged. Almost surely,
+the original central group lies within the new band, while the
+outside excess of every remaining outside label is weakly smaller
+up to population null sets. Thus the new charge is weakly smaller.
+The future public section is a bounded progressive environment.
+At each current household state its unique frozen optimum is a Borel
+function into process space. Conditional optimality and pasting as
+in Appendix~\ref{app:household} identify the continuation for almost
+every private prefix under that public conditioning. Extra private
+history at the same current state cannot change this optimum.
+
+Market clearing now holds for these reinitialized plans by iterated
+conditioning. The price integral restarts by the tower property,
+cancelling the common discount to $s$. One can check the conditional
+identity on a countable family of future cylinder tests integrated
+over rational time intervals, then extend by density. The bounded
+box ensures global firm optimality and the candidate tail condition.
+Uniqueness from Appendix~\ref{app:candidate} identifies this entire
+continuation in flow measure with the equilibrium at $(s,z_s,m_s)$.
+The integrated budgets and continuous population paths agree as well.
+Right continuity identifies current readings, including the initial
+value of the price integral. Applying this at all rational dates and
+using continuity of the initial feedbacks below $T$ gives simultaneous
+public feedback identities before liquidation. The paths of the
+public state lie in the domain throughout by the support inequalities
+and the continuous budgets.
+
+The same argument identifies household readings. Define
+$c_{\rm fb}(s,z,m,a,j)$ as the initial consumption of the frozen
+optimum for that label in the equilibrium starting at $(s,z,m)$.
+It is continuous below $T$ at each type by the household initial
+reading result and the convergence of public environments. At each
+deterministic $s<T$ the conditional continuation and its right-hand
+reading give $c_s=c_{\rm fb}(s,z_s,m_s,a_s,j_s)$ almost surely.
+Intersect these events over rational dates and use right continuity
+of consumption and type and continuity of wealth and public state.
+The identity holds simultaneously before liquidation, and at $T$
+by convention. This applies in joint probability for the population
+and separately for each fixed initial label solving at these prices.
+
+\paragraph{Public stopping times.}
+Let $\mathcal K(t,z,m)$ be the law of the future public factor and
+population paths in elapsed time, stopped at liquidation and continued
+constantly. For bounded continuous cylinder tests this kernel is
+continuous at every start before $T$ under $W_1$, by the path
+convergence above, and Borel with the constant-path convention at
+$T$. The deterministic-date conditional identity extends to every
+finite-valued public stopping time by partitioning over its values.
+Approximate any public stopping time $\sigma$ from above by such
+times $\sigma_n\downarrow\sigma$, including $T$ in the grids.
+Multiply the identity by an arbitrary bounded
+$\mathcal F^0_\sigma$-measurable variable and take expectations.
+On the path side use continuity of the stopped public state. On the
+kernel side use the same continuity and the kernel result on
+$\{\sigma<T\}$, and $\sigma_n=T$ on $\{\sigma=T\}$.
+Bounded convergence proves the identity at $\sigma$. A countable
+determining class and a monotone class argument give the path law
+in the augmented filtration.
+
+To recover the actual continuation, write $\xi=(s,z,m)$ and let
+$\Psi(\xi,w)$ be a jointly Borel realization of the stopped factor
+and population paths from a future Wiener path $w$. To construct it,
+use the explicit OU solution, with integration by parts for its
+deterministic kernel, and the joint progressive representatives above.
+At rational elapsed dates integrate the household budget and take
+the law over initial labels and private innovations, testing against
+a countable determining family. These integrals are Borel also in
+the initial law. Use the stopped endpoint for dates beyond liquidation.
+These tests identify a weakly Borel law, since the evaluation map
+into the countable product is a Borel injection of a Polish space
+and has a Borel inverse on its image. Finiteness of the first
+moment is the Borel test $\sup_n\int(a\wedge n)\,dm<\infty$.
+On this set even the $W_1$ Borel structure is generated by weak
+tests. Indeed the map $m\mapsto(m,\int a\,dm)$ into the weak space
+times $\mathbb R$ induces the $W_1$ topology by the first moment
+criterion, and that product is second countable. Thus distances
+between the rational values in $\mathbb R\times\mathcal P_1$
+are jointly Borel. For each integer $k\ge1$ require some $l\ge1$
+such that all rational pairs less than $1/l$ apart have distance
+at most $1/k$. These countable tests characterize uniform continuity.
+On success take the unique continuous extension by completeness.
+It is Borel as a path since rational evaluations generate the path
+sigma algebra. Use a constant default on failure of any test.
+The path bounds guarantee success almost surely for each start.
+Only the increments through $T-s$ enter this construction.
+
+For a stopped factor path $z'$ define the Borel inverse
+\[
+ \mathcal W_s(z')_u=2(z'_{u'}-z'_0)+\int_0^{u'}z'_v\,dv,
+ \qquad u'=u\wedge(T-s).
+\]
+By the OU equation this recovers the stopped Brownian increments.
+For each $\xi$, $\mathcal K(\xi)$ assigns probability one to
+\[
+ (z',m')=\Psi(\xi,\mathcal W_s(z')) .
+\]
+The event is jointly Borel in $\xi$ and the path. Apply the
+conditional path law with the known parameter
+$\xi=(\sigma,z_\sigma,m_\sigma)$, first on rectangles and then
+by a monotone class argument. The actual paths after $\sigma$ thus
+coincide almost surely with those driven by the actual Brownian
+increments. The simultaneous feedback identities recover the public
+flows. Conditional on the stopped history the increments are fresh,
+so the restarted price integral and optimality conditions hold for
+these very processes. At $\sigma=T$ only the endpoint convention
+is used.
+
+Finally the individual continuation argument of
+Appendix~\ref{app:household} applies with these public feedbacks.
+The private clocks operate independently of the public innovations,
+and the current type specifies the law of future switches. The same
+public path kernel applies in the joint filtration at deterministic
+dates by independence of the initial label and private clocks from
+the public noise. The finite-grid proof therefore also works for
+a household stopping time in that filtration. Neither restart needs
+the original group label.
+For smooth compactly supported type-indexed tests $f$ the population
+law satisfies, in integrated form,
+\[
+ \frac{d}{ds}\int f\,dm_s=
+ \int\left[(ra+L_j+1_E k/c-c)\partial_a f
+          +\kappa_j(f(a,j')-f(a,j))\right]dm_s ,
+\]
+where $j'$ is the other type, $\kappa_E=.2$, $\kappa_U=1.8$ and
+$c$ is the household feedback. This follows from the chain rule on
+each wealth path and averaging the compensated private jumps.
+Indeed the stock at $v$ is measurable in
+$\mathcal F^{\rm priv}_v\vee\mathcal F_T^0$, where the private
+information for this calculation may include the initial label
+and both full private clocks up to $v$. The future driving private
+Poisson increments are independent of this enlarged information
+by independence of the innovations. The switch indicators at left
+limits are predictable, so the compensated switch integrals remain
+martingales there. Their conditional means given the entire public
+path are zero. The integrable wealth bounds justify averaging the
+drift. This completes the proof of Proposition~\ref{prop:extended}.
+
+\subsection{Infinite variance and the public equilibrium}
+
+\begin{corollary}[Persistence of wealth and consumption moments]
+\label{cor:persistent}
+\normalfont
+At every date the cross-sectional distributions of wealth and
+consumption have the same set of finite positive moment orders as
+initial wealth, almost surely simultaneously over dates. In particular
+public flow continuity can hold at an initial law with infinite
+wealth variance.
+\end{corollary}
+
+Apply the single-household bounds of Appendix~\ref{app:household}
+to the true public environment. They hold for the entire population
+by individual uniqueness, even for labels initially classified in $G$.
+With the right-continuous versions and the terminal convention, they imply
+\[
+ \tfrac14(1+a_t)\le 1+a_s\le1.62(1+a_t),\qquad
+ .08(1+a_t)\le c_s\le.531(1+a_t).
+\]
+Indeed $d\le1.054a_t$ and $b_s^a\le.56B_*<.60$ give the upper
+bounds. For $a_t\le3$ use $a_s\ge0$ and $c_s\ge.33$.
+For $a_t>3$, $d\ge a_t-.60>2$, so
+$\chi=1/2+d/4\ge(1+a_t)/4$. Use $H_s>2.5\chi$ and
+$c_s\ge.62\chi$. These comparisons hold along paths on a common
+full measure set. Integrate over initial labels and private histories
+for a typical public path. Raising the bounds to any positive power
+gives the assertion on moments, including when either side is infinite.
+
+For an example at date zero, give mass $.02$ to unemployed households
+with no assets, mass $.001$ to a Pareto component with density
+$(3/2)x^{-5/2}$ on $x\ge1$, and mass $.979$ to wealth
+$.997/.979$. In the last two components assign employment with
+probability $.9/.98$ independently of wealth. The Pareto mean is
+three, so the total mean is one. The charge is at most
+$.021+2B_*\cdot.003<.05$. At date $s$ the conditional mass still
+unemployed at zero is at least $.02\exp(-1.8s)$, while both wealth
+and consumption have infinite second moments. Capping the Pareto draw
+at $n\ge1$ and resetting the central atom to
+$(1-.001E[\min(X,n)])/.979$ preserves the charge bound and mean.
+For a Pareto draw $X$, integration of the survival function gives
+\[
+ E(X-n)_+=2/\sqrt n,\qquad
+ E[\min(X,n)^2]=4\sqrt n-3 .
+\]
+Couple each draw with its cap and use the same type. The central
+correction costs exactly the mean removed from the tail, so
+$W_1(m_n,m)\le.004/\sqrt n$. The charge stays below
+$.021+2\cdot1.054\cdot.003=.027324$. Public flows therefore converge
+in $L^2$. At every date the capped economy satisfies
+\[
+ \int (1+a)^2\,dm_{n,s}\ge .001(4\sqrt n-3)/16,\qquad
+ \int c^2\,dm_{n,s}\ge .001(.08)^2(4\sqrt n-3).
+\]
+Here consumption in the second integral is evaluated at the feedback.
+Subtracting three in the first inequality bounds the wealth second
+moment from below, since mean wealth stays one. Both moments diverge
+uniformly over the year. This
+conclusion concerns continuity at fixed laws. It supplies no
+uniform information bound on the larger domain.

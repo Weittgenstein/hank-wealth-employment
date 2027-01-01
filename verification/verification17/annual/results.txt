@@ -1,0 +1,9 @@
+low total 192.391988
+terminal gain and derivatives 0.597468 0.914595 9.722386 525.057089
+scaled consumption 0.497540 7.473205 412.821055
+weighted, ordinary second derivative 7.473205 963.249127
+quantile n^-2, rho 222.284807 237.231217
+ordinary hat low, high 17.112749 120.406141
+dyadic levels J=1..12, combination ranks J=1..7
+inverse square jet samples, wrong cubic term rejected 243 206
+18 atom/length cases, 36 omitted wealth weights rejected

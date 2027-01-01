@@ -1,0 +1,36 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Linwei Song},pdfsubject={Heterogeneous-agent macroeconomics}}
+\newcommand{\authorline}{%
+  \textbf{Linwei Song}\\[2pt]
+  {\small University of New South Wales (UNSW Sydney)\\
+  \href{mailto:linwei.song@student.unsw.edu.au}{\texttt{linwei.song@student.unsw.edu.au}}}}
+\newcommand{\versionline}{1 January 2027\enspace\textperiodcentered\enspace
+  \href{\paperrepo/releases/tag/v1.0.0}{Version 1.0.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newcommand{\papertitle}[2]{%
+  \begin{center}
+  {\LARGE\bfseries #1\par}
+  \vspace{7pt}
+  {\large #2\par}\vspace{10pt}
+  \authorline\\[4pt]
+  {\small Working paper\enspace\textperiodcentered\enspace\versionline}
+  \end{center}\vspace{4pt}}
+\newcommand{\onlinetitle}[1]{%
+  \begin{center}
+  {\large Online Appendix\par}\vspace{7pt}
+  {\LARGE\bfseries #1\par}\vspace{7pt}
+  {\small Linwei Song\enspace\textperiodcentered\enspace UNSW Sydney\enspace\textperiodcentered\enspace\versionline}
+  \end{center}}
+\newcommand{\bibstart}{\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{4pt}}
+\newcommand{\bibend}{\end{thebibliography}}

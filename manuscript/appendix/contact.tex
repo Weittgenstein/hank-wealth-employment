@@ -1,0 +1,383 @@
+\section{Moving the same uncertainty between two wealth ranges}
+\label{app:contact}
+
+Fix either governance rule and any finite $z_0$. The horizon is one year.
+Write $\mathcal E_g(\mathcal P;q,B)$ for the infimum over a given protocol of
+the worst root mean square error over $\mathcal P$, integrating over time,
+public innovations and independent random seeds. The two protocols are
+considered separately. We construct two compact classes $\mathcal P_{\rm low}$ and
+$\mathcal P_{\rm high}$ with the same wealth marginal and the same type moments
+through order two. A positive mass hits the constraint in both classes.
+For each $g\in\{\pi,C,\mu\}$ we prove
+\begin{equation}
+ \mathcal E_g(\mathcal P_{\rm low};q,B)\ \ge\ c_*(1+q+B)^{-2},\qquad c_*>0 .
+ \label{eq:compact-lower}
+\end{equation}
+The budget is fixed before innovations arrive. For the lower bound the
+decoder can see the entire future public innovation path. All constants
+below are independent of the budget. This appendix proves separation in the equilibrium
+loss. Appendix~\ref{app:packing} counts the populations distinguishable
+by each record and treats additional statistics held at common
+benchmark values.
+
+\subsection{Two populations with the same marginal}
+
+Use $p=100Y\pi$ and $J=\gamma p$, where $\gamma=1$ under real-rate
+discounting and $\gamma=\mu$ under shareholder valuation. We need a
+benchmark with $|J_0|$ bounded away from zero. In Appendix~\ref{app:contrast}, the wealth marginal has triangular peaks with half-width
+$.0001$, centers $1-.0499,1,1+.0499$ and masses $.1,.8,.1$.
+Assigning unemployment to the bottom or the top peak gives two annual
+equilibria with initial inflation differing by more than $.117$ basis
+points. Choose one law $m_*$ for which $10^4|\pi_0|>.0585$. Since
+$Y\ge .703$ and $\gamma\ge1$, $|J_0(m_*)|>.0004$.
+
+Choose $0<s<10^{-5}$ and $0<\varepsilon\le .001$, to be fixed below.
+Let $w$ be the trapezoidal probability density on $[1/2,5/2]$, equal
+to $2/3$ on $[1,2]$ and linear down to zero on either side. Its mean
+is $3/2$. For $j=0,1$, write $P_j(f)$ for the pushforward of
+$f(y)\,dy$ under the corresponding map
+\[
+ a_0(y)=s^2 y,\qquad a_1(y)=a_*+s^2(y-3/2),\qquad
+ a_*=\frac{1-.03s^2}{.98}.
+\]
+For $k\ge1$ and $\theta\in[-1,1]^k$ define
+\[
+ h(v)=10^{-4}\frac{d^3}{dv^3}[v^5(1-v)^5],\qquad
+ f_\theta(y)=\theta_i h(k(y-1)-i+1)
+ \quad\left(1+\frac{i-1}{k}\le y\le1+\frac{i}{k}\right),
+\]
+with $f_\theta=0$ outside $[1,2]$. The endpoint values vanish,
+$|h|\le1$ by expanding the polynomial, and three integrations by parts
+give zero moments of orders $0,1,2$ on every cell. Put
+\begin{align*}
+ M^j_{\theta,U}&=.09P_1(w)+.01P_0(w)+(.01/4)P_j(f_\theta),\\
+ M^j_{\theta,E}&=.89P_1(w)+.01P_0(w)-(.01/4)P_j(f_\theta),\\
+ m^j_{k,\theta}&=(1-\varepsilon/2)m_*+(\varepsilon/2) M^j_\theta,
+ \qquad j=0,1.
+\end{align*}
+The classes $\mathcal P_{\rm low}$ and $\mathcal P_{\rm high}$ are
+the ranges of $m^j_{k,\theta}$ over $k,\theta$ for $j=0$ and $j=1$
+respectively. The two rows are unnormalized sublaws. Their densities are nonnegative
+since $w=2/3$ on the cells. Their masses are $.1,.9$ and the combined
+mean is $.98a_*+.03s^2=1$. Each perturbation moves employment labels
+at fixed wealth. The only change across experiments is a translation
+of that perturbation. In particular the type moments through order two
+are common to all the laws. The densities are continuous and uniformly
+bounded for fixed $s$, with support in $[s^2/2,1.05]$. The map on
+each cube is affine and $W_2$ continuous. As $k\to\infty$ the signed
+integrals against any continuous test tend to zero uniformly in $\theta$
+by its modulus of continuity at $s^2/k$ and zero cell masses. On this
+compact support weak convergence gives $W_2$ convergence. The limiting
+law occurs at $\theta=0$, proving compactness of each class.
+
+Only the low block lies outside $[.95,1.05]$. Since $a<.01$ there,
+the charge in \eqref{eq:outside-charge} is $.01\varepsilon$, with
+no excess wealth term. Resample only the mixture component, preserving
+type. The two laws being coupled on that component both have mean
+one, so $W_1(m^j_{k,\theta},m_*)\le\varepsilon$. By
+\eqref{eq:regularity-J} there is a common threshold
+$\varepsilon_0\in(0,.001]$ such that for $0<\varepsilon\le\varepsilon_0$
+all initial $J$ have the benchmark sign and $|J_0|\ge .0002$,
+uniformly in $s,k,\theta$.
+
+Set $T_s=20s$. For an unemployed household without a job offer,
+the small positive radius $x=\sqrt a$ satisfies
+$-1/2\le\dot x\le-.099$ and stays zero after contact
+by \eqref{eq:clock-speed}. Since $11\sqrt{2.5}<20$, the entire
+unemployed low block without a switch hits before $T_s$. Conditional on
+the public history, at least $(\varepsilon/200)e^{-1.8}$ of the population
+is unemployed at zero at every $t\in[T_s,1)$, in both experiments.
+
+\subsection{A bound for signed household responses}
+
+From now on $j=0$. Fix $k$ and write $m=m^0_{k,\theta}$,
+$n=m^0_{k,\theta'}$, $\lambda=\theta'-\theta$. First freeze the true
+public environment of $m$. Use the same private clocks for all starting
+wealths of a given type. Write
+\[
+ B_t^r=\exp\!\left(\int_0^t r_v\,dv\right),\quad D_t=e^{-.05t} B_t^r,
+ \quad Q_a(t)=D_t/c_a(t)^2,\quad
+ G_a(t)=(c_a(t),1_{E_t}/c_a(t),Q_a(t)).
+\]
+Here $a$ is initial wealth, $E_t$ denotes employment, and the terminal
+marginal is $Q_a(1)=16D_1/(1.5+a_1^{\rm end})^2$, with $a_1^{\rm end}$
+the final wealth of this household. Use $\|\cdot\|_{\rm hh}$ for the
+annual time and joint public-private probability $L^2$ norm, and
+$\|\cdot\|_2,\|\cdot\|_s$ for the public versions on $[0,1]$ and
+$[0,T_s]$. None divides by the interval length. Let $L=s^{3/2}/k^2$.
+Letters $K,c$ in inequalities denote finite positive constants independent
+of the two cube points, $k$, and sufficiently small $s,\varepsilon$.
+We show, coordinate by coordinate, that
+\begin{equation}
+ \left\|\int_1^2 f_\lambda(y)G_{s^2y}\,dy\right\|_{\rm hh}
+ \le
+ \begin{cases} K L &\text{initially unemployed},\\
+ K\sqrt{s}\, L &\text{initially employed}.
+ \end{cases}
+ \label{eq:compact-signed}
+\end{equation}
+
+Partition $[s^2,2s^2]$ at $x_0<\cdots<x_N$. Use the construction of
+Appendix~\ref{app:secants} for these intervals. Thus $g_i,M_i$ are
+the successive secant slopes of discounted wealth and $-Q$,
+$m_i=M_i(0)$, and $U_i=M_i1_{\{0<v\le b_i\}}$ with
+$b_i=\operatorname{av}_i(c^3+1_{E_t}\kappa_t c)/(2D_tB_t^r)$ before
+liquidation, where $\kappa_t=\psi(Y_t/(Z_t A_t))^3$. The average
+is over the corresponding interval of $Q$, using its point value
+for a tie. One may extend this partition to $[0,7]$ and retain only
+the indicated rows and columns in the inner product calculation.
+With $m_{N+1}=0$, \eqref{eq:gram-sum} on this list gives
+\begin{equation}
+ \left\|\sum_i w_i U_i\right\|_{\mathcal H}^2
+ \le\sum_{i=1}^N(m_i-m_{i+1})\left(\sum_{l\le i}w_l\right)^2
+ \le m_1\max_i\left|\sum_{l\le i}w_l\right|^2 .
+ \label{eq:compact-gram}
+\end{equation}
+Now \eqref{eq:clock-marginal} at date zero gives $m_1\le K/s$
+for unemployment and $m_1\le K$ for employment. The same sums
+of secants of $G$ have household norm bounded by $K$ times the
+left norm in \eqref{eq:compact-gram}, by \eqref{eq:secant-transfer}
+with the second and third coordinates multiplied by $4$ and $40D_t$.
+
+For a piecewise affine interpolation of $G$, integration against
+$f_\lambda$ gives these secants with weights
+\[
+ w_i=P(x_i)-P(x_{i-1}),\qquad
+ P(v)=\int_1^2\min(s^2y,v)f_\lambda(y)\,dy .
+\]
+Both endpoint values vanish. Only a cell containing $v/s^2$ can
+contribute by the two lowest moment cancellations. Subtracting $v$
+inside that cell gives $\sup|P|\le 2s^2/k^2$. Applying
+\eqref{eq:compact-gram} and taking the mesh to zero gives
+\eqref{eq:compact-signed} by household $L^2$ continuity
+as in Appendix~\ref{app:secants}.
+
+Along the initially unemployed branch without a switch, put
+\begin{align*}
+ W_t(y)&=D_t/b_t^2-Q_{s^2y}(t),&
+ W_\lambda(t)&=\int_1^2 f_\lambda(y)W_t(y)\,dy,\\
+ \beta_t&=b_t^3/(2D_t),& b_t&=.334+.004\tanh z_t .
+\end{align*}
+Up to $T_s$ this branch has $b_t\le c\le b_t+2s$ by
+\eqref{eq:clock-speed}. The secant of $c-b_t-\beta_t W$
+equals $(B_t^r b_i-\beta_t)M_i$. All $b_i$ on this branch lie in
+$[\beta_t/B_t^r,\beta_t/B_t^r+.35s]$. Indeed the increment of $c^3/(2D_tB_t^r)$ is bounded by
+$3(.339)^2(2s)/(2\cdot .99799)<.35s$. The constant kernel $B_t^r$
+on this interval and zero elsewhere has norm at most $K\sqrt s$.
+Restrict \eqref{eq:compact-gram} to the event of no switch through
+$T_s$, whose probability exceeds $1/2$ independently of public risk.
+The same interpolation argument then gives
+\begin{equation}
+ \|W_\lambda\|_s\le KL,\qquad
+ \left\|\int_1^2 f_\lambda(y)
+ (c_{s^2y}-b-\beta W(y))\,dy\right\|_s\le K\sqrt{s}\,L .
+ \label{eq:compact-rem}
+\end{equation}
+When averaging over private histories, the contribution from histories
+with at least one switch by $t\le T_s$ has norm at most $K\sqrt{s}\,L$
+by \eqref{eq:compact-signed}, Cauchy--Schwarz and switch probability
+at most $1.8T_s$. All subsequent switches are included.
+
+\subsection{A public test built from first contact}
+
+Let $\tau(y)$ be the first hitting time on that same unemployed branch.
+For $s$ sufficiently small, \eqref{eq:clock-spacing}
+applied to radii $s\sqrt y$ gives, almost surely for $1\le y<y'\le2$,
+\[
+ 0<\tau(1)<\tau(2)<T_s,\qquad
+ cs(y'-y)\le\tau(y')-\tau(y)\le Ks(y'-y).
+\]
+Write $\xi_t$ for its inverse, extended by $1$ before $\tau(1)$ and
+$2$ after $\tau(2)$. This process is publicly adapted since events
+$\{\tau(y)\le t\}$ for rational $y$ suffice to evaluate it. Define
+\[
+ D_\lambda(y)=\int_y^2 f_\lambda(v)\,dv,\qquad P_t=D_\lambda(\xi_t),
+ \qquad j_h=\int_0^1\left(\int_v^1 h(u)\,du\right)^2dv>0 .
+\]
+Zero cell masses imply
+$\int_1^2 D_\lambda^2=j_h|\lambda|^2/k^3$, with $|\cdot|$ the Euclidean
+norm. The change of variables $t=\tau(y)$ and the inverse Lipschitz bound
+give
+\begin{equation}
+ P_0=P_{T_s}=0,\quad |P_t|\le 2/k,\quad |\dot P_t|\le K/s
+ \ \text{a.e.},\qquad
+ \int_0^{T_s} P_t^2\,dt\ge csj_h|\lambda|^2/k^3 .
+ \label{eq:compact-test}
+\end{equation}
+
+Write $db_t=\alpha_t\,dt+\sigma_t\,dW_t^0$ and let $Q^E_t(y)$ denote
+the discounted marginal after a hypothetical immediate switch to
+employment at the current wealth. On this branch, up to $T_s$,
+\begin{align*}
+ dW_t(y)&=dM_t^y-1_{\{t<\tau(y)\}}\mathcal L_t(y)\,dt,\\
+ \mathcal L_t(y)&=1.8[Q_{s^2y}(t)-Q^E_t(y)]
+ -D_t[R_t/b_t^2-2\alpha_t/b_t^3+3\sigma_t^2/b_t^4] .
+\end{align*}
+The drift of $Q$ through contact is $1.8(Q-Q^E)$ by
+\eqref{eq:clock-martingale}. Subtract it from the It\^o drift of
+$D/b^2$. The process $W(y)$ reaches zero continuously and stays zero,
+so $M^y$ is a public martingale. Boundedness allows integration over
+$y$ by Fubini in the conditional martingale identities.
+
+At zero current wealth the resulting coefficient obeys
+\[
+ \mathcal L_t^0\ge D_t\left[
+ 1.8(.338^{-2}-.363^{-2})-.002/.33^2-.006/.33^3
+ -3(.002)^2/.33^4\right]>1.90 .
+\]
+Here $|\alpha|\le .003$, $|\sigma|\le .002$ and employed consumption
+is at least $.363$. By order preservation, the two marginal functions
+of $y$ are nonincreasing. Their departures from their zero-wealth
+values are bounded by $Ks$ and $Ks^2$, respectively. Indeed,
+$a_t(s^2y)\le s^2y\le2s^2$ on this branch by the radius drift and
+absorption. Apply \eqref{eq:clock-marginal} at the same public state
+and multiply by bounded $D_t$.
+Thus both the supremum norm and
+the variation of $\mathcal L_t-\mathcal L_t^0$ on $[\xi_t,2]$ are at
+most $Ks$. Stieltjes integration by parts gives
+\[
+ \int_{\xi_t}^2 f_\lambda(y)\mathcal L_t(y)\,dy
+ =\mathcal L_t^0 P_t+e_t,\qquad |e_t|\le Ks/k .
+\]
+Integrate $P W_\lambda$ by parts in time. Since $P$ is adapted,
+continuous and of finite variation, the martingale term has mean zero.
+For $|\lambda|>\sqrt{k}/8$, equation \eqref{eq:compact-test} yields
+\begin{equation}
+ E\int_0^{T_s} W_\lambda(t)\dot P_t\,dt
+ = E\int_0^{T_s}(\mathcal L_t^0 P_t^2+e_tP_t)\,dt
+ \ge cs/k^2-Ks^2/k^2 .
+ \label{eq:compact-dual}
+\end{equation}
+
+For inflation we need the signal where both pricing numerators retain
+their sign. Let $\mathcal G$ be the event that both true $J$ processes
+have the benchmark sign and absolute value at least $.0001$ throughout
+$[0,T_s]$. Their drift and diffusion coefficients are uniformly bounded
+by \eqref{eq:pricing-variation}. The initial margin and Doob's inequality
+give $\Pr(\mathcal G^c)\le Ks$. We impose this event only after taking
+expectations in \eqref{eq:compact-dual}. The absolute contribution of
+its complement on the left is at most
+\[
+ \|W_\lambda\|_s (K/\sqrt s)\Pr(\mathcal G^c)^{1/2}
+ \le K s^{3/2}/k^2 ,
+\]
+by the pathwise derivative bound and \eqref{eq:compact-rem}. Since
+$\|\dot P\|_s\le K/\sqrt s$, Cauchy--Schwarz yields, for all sufficiently
+small $s$,
+\begin{equation}
+ \|1_{\mathcal G}W_\lambda\|_s\ge cL
+ \qquad\text{if }|\lambda|>\sqrt{k}/8 .
+ \label{eq:compact-signal}
+\end{equation}
+
+\subsection{Passing through market clearing}
+
+Write $\Delta$ for the true equilibrium of $n$ minus that of $m$.
+With the environment of $m$ held fixed, the differences of the initial
+sublaws are $\varepsilon P_0(f_\lambda)/800$ for unemployment and
+its negative for employment. Averaging \eqref{eq:compact-signed} over
+private clocks and dividing the marginal by the common $D$ bounds all
+three frozen aggregate differences by $K\varepsilon L$ in annual norm.
+Equation~\eqref{eq:forward} therefore gives
+\[
+ \|\Delta C\|_2+\|\Delta A\|_2+\|\Delta\mu\|_2+\|\Delta R\|_2
+ \le K\varepsilon L .
+\]
+Equation~\eqref{eq:regularity-J} gives
+$\|\sup_t|\Delta J_t|\|_{L^2(\Pr^0)}\le K\varepsilon L$.
+
+To restore the environment of $n$, compare two plans of each household
+of $n$ with identical initial condition and clocks. The normalized
+variational bound \eqref{eq:reverse-tag} gives
+$\|\Delta c/(1.5+a)\|_{\rm hh}\le K\varepsilon L$ for this comparison.
+Indeed its income and discount differences have that bound by the
+public estimates, so the quadratic energy bound has linear coefficient
+$O(\varepsilon L)$ and constant term $O(\varepsilon^2 L^2)$.
+Since $c\ge .33$ and wealth is initially bounded, the mixture component
+of weight $\varepsilon/2$ costs at most $K\varepsilon^2 L$ in the three
+aggregates. For the $m_*$ component the two plans are interior
+by Section~\ref{par:forward-tag}. Subtracting budgets and integrating
+gives a terminal wealth difference of at most $K\varepsilon L$ in
+probability $L^2$. The same holds for discounted terminal marginal.
+The martingale representation by conditional expectation gives this
+bound at every earlier time for discounted marginal and hence for
+consumption and its two reciprocal readings. Restricting to $[0,T_s]$
+now gains $\sqrt{T_s}$.
+
+Combining these estimates with the switch decomposition and
+\eqref{eq:compact-rem}, in the environment of $m$ put
+$X_t=e^{-1.8t}W_\lambda(t)/800$. We obtain
+\begin{equation}
+ \begin{aligned}
+ &\|\Delta C-\varepsilon\beta X\|_s+
+   \|\Delta\mu+\varepsilon X/D\|_s+
+   \|\Delta A\|_s+\|\Delta J\|_s\\
+ &\hspace{35mm}\le K\varepsilon(\sqrt{s}+\varepsilon)L .
+ \end{aligned}
+ \label{eq:compact-cleared}
+\end{equation}
+In particular \eqref{eq:compact-signal} separates $C$ and $\mu$
+individually, since $\beta,D^{-1}$ have positive lower bounds.
+
+For inflation interpolate linearly in $(C,\mu,J)$ between the two
+true equilibria. Set $p=J/\gamma$ and take the positive solution
+of $Y=C+.1+p^2/(200Y)$. Under shareholder valuation $p$ is a convex
+combination of its endpoint values with weights proportional to the
+corresponding $\mu$'s times the interpolation weights. In either case
+$|p|\le .3$, $.703\le Y\le .735$ and $2.48\le\mu\le2.95$ throughout,
+using $.603\le C\le .634$ and the B0 endpoint bounds. Put
+$x=p^2/(200Y^2)$. Differentiating $\pi=p/(100Y)$ along the leading
+direction in \eqref{eq:compact-cleared} gives
+\[
+ (\beta\partial_C-D^{-1}\partial_\mu)\pi
+ =\frac{\pi}{1+x}
+ \begin{cases}
+  -\beta/Y &\text{real-rate discounting},\\
+  (1-x)/(D\mu)-\beta/Y &\text{shareholder valuation}.
+ \end{cases}
+\]
+The multiplier of $\pi$, including $1/(1+x)$, is below $-.024$ in
+the first case and above $.30$ in the second, by the preceding ranges
+and $.33\le b\le .338$. On $\mathcal G$, $J$ retains its sign and
+$|J|\ge .0001$ along the segment. The directional derivative has
+constant sign there and absolute value greater than $10^{-8}$.
+All partial derivatives are bounded. Integrating along the segment
+and using \eqref{eq:compact-signal}--\eqref{eq:compact-cleared} gives
+$\|\Delta\pi\|_s\ge\varepsilon[c-K(\sqrt{s}+\varepsilon)]L$.
+The signal bound is uniform for $0<\varepsilon\le\varepsilon_0$,
+where $\varepsilon_0$ was chosen independently of $s$. Fix a
+sufficiently small $s>0$, then a sufficiently small positive
+$\varepsilon$ within this range. For some $b_*>0$ independent of $k$,
+\begin{equation}
+ |\theta-\theta'|>\sqrt{k}/8
+ \quad\Longrightarrow\quad
+ \min_{g\in\{\pi,C,\mu\}}\|g(n)-g(m)\|_2\ge b_*/k^2 .
+ \label{eq:compact-separation}
+\end{equation}
+
+
+\paragraph{A sign prediction for differences across populations.}
+Let $\iota=-1$ for real-rate discounting and $\iota=1$ for shareholder
+valuation, and let $\chi_*$ be the sign of the chosen benchmark $J_0$.
+For the pairs in \eqref{eq:compact-separation}, decreasing $s$ and
+then $\varepsilon$ if necessary, we also obtain
+\begin{equation}
+ \iota\chi_* E\int_0^{T_s}1_{\mathcal G}\Delta C_t\Delta\pi_t\,dt
+       \ge c\varepsilon^2 L^2,\qquad
+ \|\Delta C+(b^3/2)\Delta\mu\|_s
+       \le K\varepsilon(\sqrt{s}+\varepsilon)L .
+ \label{eq:compact-sign}
+\end{equation}
+Indeed let $H$ be the average of the displayed directional derivative
+along the segment. Then $\Delta\pi=\varepsilon HX$ up to a remainder
+of norm at most $K\varepsilon(\sqrt{s}+\varepsilon)L$. In the first
+expectation the leading term after sign adjustment is at least
+$10^{-8}\varepsilon^2(\inf\beta)\|1_{\mathcal G}X\|_s^2$. Its lower
+bound follows from \eqref{eq:compact-signal}. All product errors are
+at most $K\varepsilon^2(\sqrt{s}+\varepsilon)L^2$ by Cauchy--Schwarz,
+\eqref{eq:compact-rem} and \eqref{eq:compact-cleared}. The second
+inequality is direct cancellation in \eqref{eq:compact-cleared}.
+The benefit $b$ is common under the coupled innovations. This is a
+sign for an integrated product on a specified event. The benchmark
+can depend on the mandate and the result makes no pointwise or
+unconditional sign claim.

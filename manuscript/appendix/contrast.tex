@@ -1,0 +1,541 @@
+\section{A price contrast at the initial date}\label{app:contrast}
+
+Fix the annual horizon $T=1$, any finite $z_0$ and either mandate.
+Give wealth three symmetric triangular peaks of half-width $w=.0001$
+with centers $1-D,1,1+D$ and masses $.1,.8,.1$, where $D=.0499$.
+In population $\mathrm A$ unemployment occupies the entire bottom
+peak and in $\mathrm B$ the entire top peak. All remaining households
+are employed. Both laws have mean one and the same wealth marginal.
+We prove
+\begin{equation}
+ 10^4(\pi^{\mathrm A}_0-\pi^{\mathrm B}_0)>.117 .
+ \label{eq:initial-contrast}
+\end{equation}
+Consequently at least one law has $10^4|\pi_0|>.0585$ and
+$|\gamma_0 p_0|>.0004$ by $Y_0\ge.703$ and $\gamma_0\ge1$.
+This last implication is what the lower bound needs. The comparison
+does not prescribe the sign of either price separately.
+
+Employment changes the response of labor income to consumption.
+What matters for labor supply today is the terminal wealth of the
+households employed \emph{today}, including those who will have left
+employment by liquidation. We follow that group forward and bound
+the risk remaining after conditioning on each household's information.
+The calculation uses scalar differential inequalities along the true
+equilibrium and interval arithmetic for their coefficients.
+
+\subsection{Budgets, slopes and the initial bounds}
+
+All households start in $G$ in Proposition~\ref{prop:extended}.
+By Appendix~\ref{app:pool}, with $H=1.5+a$, $X=H_1$ and
+$D_{s,1}=\exp(\int_s^1 R_v\,dv)$,
+\[
+ c_s=\tfrac14(E_s[D_{s,1}X^{-2}])^{-1/2},\qquad
+ 2.13\le X\le2.69,\qquad E_s^0 X=2.5 .
+\]
+Write $e=.9$, $u=.1$, $\chi=eu=.09$, $I_s=1_{\{j_s=E\}}$,
+$x=H-2.5$, $d_U=c$ and $d_E=c-k/c$. Here $\chi$ denotes the
+variance of employment. Brackets average private histories and
+initial labels conditional on a public path. Write $\int_j$ for
+the integral over current type $j$, including its mass $p_E=e$ or
+$p_U=u$, and a bar for the corresponding within-type mean.
+Put
+\[
+ S=\langle I x\rangle,\qquad V=\langle x^2\rangle,\qquad
+ g=u(\bar c_U-r-b).
+\]
+The budget, $\langle x\rangle=0$ and the two exit rates
+$\lambda_E=.2$, $\lambda_U=1.8$ give
+\begin{equation}
+ \dot x=rx+(I-e)g/\chi-(d_j-\bar d_j),\qquad S'=(r-2)S+g .
+ \label{eq:contrast-drift}
+\end{equation}
+At fixed public path the jump generator acts on $I-e$ as multiplication
+by $-2$. Private switches retain their intensities under conditioning on
+the whole public path. All population ODEs below hold in integrated
+form for almost every such path. Household conditional expectations
+continue to condition on past observations alone.
+
+We use the following deliberately loose initial bounds, so the first
+enclosure can also be applied without knowing which peak is unemployed.
+Set $l=2.08$, $h=2.84$, $D_*=1.00201$. The marginal formula gives
+$.519\le c\le.711$. Jensen and the chord of $X^{-2}$ give
+\[
+ 2.55\le\frac{16}{D_*(2.5)^2}\le\mu
+ \le U_*=\frac{16D_*}{h-l}
+        \left(\frac{h-2.5}{l^2}+\frac{2.5-l}{h^2}\right)<2.76 .
+\]
+From $1/\sqrt{U_*}\le C\le .625\sqrt{D_*}$ and
+$e^2/(C-u\cdot.519)\le A\le\sqrt{e(U_*-u/.711^2)}$ obtain
+\[
+ .702\le Y\le.727,\quad 1.410\le A\le1.518,\quad
+ .15\le k\le.223,\quad |F|\le.13 .
+\]
+For $F=2.5\psi Y^3\phi/A^2-Y$ with $\phi=\exp(-.03\tanh z)$,
+it suffices to check the corners. Indeed
+$7.5\psi(.702)^2e^{-.03}/1.518^2>1$.
+Thus $g\in[.0129,.0333]$ and \eqref{eq:pricing} gives
+$|R_s|\le\rho(1-s)$ with $\rho=.00101$.
+Since $|S_0|\le.005$ and $.0333<1.948\cdot.018$, the drift in
+\eqref{eq:contrast-drift} keeps $S$ in $[-.018,.018]$.
+
+\paragraph{Spending slopes.}
+Compare two households of the same type at $s$ using identical future
+innovations as in Appendix~\ref{app:pool}. The ordered wealth difference
+stays nonnegative, with $\Delta X\le e^{.052(1-s)}\Delta H_s$.
+For a positive current difference the consumption secant is the average
+along the segment between terminal variables of
+\[
+ \frac{E_s[D_{s,1} X^{-3}\Delta X/\Delta H_s]}
+      {4(E_s[D_{s,1} X^{-2}])^{3/2}} .
+\]
+This differentiation uses bounded arguments with a positive lower bound.
+Without the terminal secant in the numerator, the expression lies
+between $e^{-.001}/4$ and $1.037e^{.001}/4$. Indeed under probability
+tilted by $D_{s,1}$ use Jensen and the chord for the $3/2$ power of
+$(h/X)^2$. Dividing by the $3/2$ power of its mean $y$, the upper
+bound is $(m y-m+1)/y^{3/2}$,
+$m=((h/l)^3-1)/((h/l)^2-1)$, maximal at $3(m-1)/m$.
+
+The expenditure secant has the extra factor
+$1+I_s k_s/(c_{1,s}c_{2,s})\le1+.223/.519^2$.
+Its first upper bound is therefore $.501$. Along the common
+continuation the same comparison holds at intermediate times by
+the two martingale identities in the joint filtration, so integration
+of the budget difference gives
+$\Delta X/\Delta H_s\ge e^{(.048-.501)(1-s)}$.
+This rules out coalescence from distinct wealths and gives a lower
+spending slope $e^{.047-.501}/4>.052$. Thus the terminal secant
+is at most one. Substituting again gives the improved bounds
+\[
+ .162<e^{.047-.476}/4\le\Delta d_j/\Delta H_s\le.476 .
+\]
+For zero differences spending agrees. These estimates hold for
+almost every pair of conditional prefixes, which suffices for all
+within-type covariances by Fubini.
+
+\paragraph{Interval convention.}
+All decimals in the calculation denote rationals. Use exact operations
+with outward rounding of stored bounds on the $10^{-13}$ grid.
+Bracket $\exp(y)$, $|y|\le2$, by its degree 27 Taylor polynomial
+plus or minus $8|y|^{28}/28!$, using $\exp(2)<8$ by a geometric tail
+with ratio $2/7$ starting at term six. Bracket a square root
+by adjacent grid values using integer squaring. For interval products
+take the extremal signed products. For a scalar equation
+$y'=-a y+f$, $a>0$ constant on a cell of length $\delta$, enclose
+the exit by
+\[
+ e^{-a\delta} y_{\rm in}+
+       [(1-e^{-a\delta})/a]\, [f^-,f^+] .
+\]
+The hull of the entrance and exit intervals covers the whole cell
+since the two constant-source comparison solutions are monotone.
+Use the same rule in reverse time for backward equations. Closed
+cells overlap only at endpoints, where either bound applies to
+continuous quantities.
+
+\subsection{A first enclosure common to both populations}
+
+Let $D_j=\int_j(x-\bar x_j)^2$ and $D_{\rm in}=D_E+D_U=V-S^2/\chi$.
+By the lower spending slope,
+$\sum_j\int_j(x-\bar x_j)d_j\ge.162D_{\rm in}$, as follows by
+integrating the product of differences of two independent copies
+within type. Thus
+\[
+ V'\le-.220 V+2(g S+.162 S^2)/\chi .
+\]
+Use 96 equal cells and start with $S_0\in[-.005,.005]$, $V_0\le.0025$.
+Advance $S$ with damping $1.95$ and source $g+[-.018\rho,.018\rho]$.
+In the resulting cell interval $[L,U]$ use the upper source
+$2(g^+\max(0,U)+.162\max(L^2,U^2))/\chi$ for $V$.
+Bound $D_{\rm in}$ above by the cell upper $V$ minus
+$\min_{[L,U]}|S|^2/\chi$. Write $v_*$ for the final upper $V_1$.
+
+\paragraph{Tracking a cohort.}
+For a date $s$ and $v\ge s$ put
+\[
+ \eta_{s,v}=\exp(-2(v-s)),\qquad Z_{s,v}=\langle I_s x_v\rangle,\qquad
+ T_{s,v}=Z_{s,v}-\eta_{s,v} S_v .
+\]
+The two subscripts distinguish the cohort statistic from productivity.
+The residual $\epsilon=I_s-e-(I_v-e)\eta_{s,v}$ has mean zero within
+each type at $v$, and variance $\chi(1-\eta_{s,v}^2)$ by stationarity.
+Differentiating with \eqref{eq:contrast-drift} gives
+\begin{align*}
+ \partial_v T_{s,v}&=(r_v-.319)T_{s,v}+4\eta_{s,v}S_v-\Delta_v,
+                    \qquad T_{s,s}=0,\\
+ \Delta_v&=\langle\epsilon(d_{j_v}-.319 x_v)\rangle,\qquad
+ |\Delta_v|\le.157\sqrt{\chi(1-\eta_{s,v}^2)D_{\rm in}(v)} .
+\end{align*}
+Both $\eta$ and $S$ contribute a decay rate of two. The error uses
+the within-type Lipschitz bound $.157$ after centering the slope.
+To enclose $Z_{s,1}$ start with $\eta_{s,1}S_1$ and sum the source
+integrals over all cells meeting $[s,1]$. Multiply the signed source
+bounds by $[e^{-.271(1-v)},e^{-.267(1-v)}]$. Range $s,v$ over the
+respective whole cells subject to $v\ge s$ when bounding these
+weights and $\eta$. In the first, possibly partial, cell include
+zero in the integrand interval before multiplying by the full length.
+
+\paragraph{Updating the bounds.}
+Write $[z_-,z_+]$ for the resulting interval. It also encloses
+$\mathcal Z_s=E_s^0 Z_{s,1}=\int_E E_s x_1$, with type taken at $s$.
+The analogous integral for $U$ equals $-\mathcal Z_s$.
+Put $z_*=\min_{[z_-,z_+]}|z|$, $h_s=1-s$ and
+$d_\pm=\exp(\pm\rho h_s^2/4)$, using the largest remaining time in
+the cell for the most conservative bounds. Then
+\begin{align*}
+ A_s&\ge d_-(1.44-.64 z_+ +.225 z_*^2/e),\\
+ A_s&\le d_+(1.44-.64 z_- +.493(v_*-z_*^2/u)),\\
+ C_s&\in[d_-(.625-\min\{.193v_*,.203(v_*-z_*^2/\chi)\}),\ d_+\cdot.625],\\
+ \bar c_{U,s}&\in[d_-(.625-2.5 z_+-1.93v_*),\ d_+(.625-2.5 z_-)],\\
+ \mu_s&\in[2.56 d_-^2,\ d_+^2(2.56+1.58v_*)] .
+\end{align*}
+To see this, let $c_*=(E_s X^{-2})^{-1/2}/4$.
+Both $c/c_*$ and $c_*/c$ lie in $[d_-,d_+]$ by the bound on $R$.
+Use $E_s(4/X)\le 1/c_*\le .8+5E_s X^{-2}$ from the root mean square
+and the square-root tangent. At $2.5$ both bounding functions have
+linear part $1.6-.64 E_s x_1$. The quadratic coefficients
+$4/(2.5^2 X)$ and $5(2X+2.5)/(2.5^3 X^2)$ are respectively above
+$.225$ and below $.493$. Each type contributes at least $z_*^2/p_j$
+to the integral of $(E_s x_1)^2$. This proves the $A$ bounds.
+For $\mu$ expand $16X^{-2}$ and use $3.2\cdot.493<1.58$.
+For $c_*$ use $c_*\le E_s X/4$ and the reciprocal tangent at $1.6$
+to bound $E_s X/4-c_*$ by $.193 E_s x_1^2$. The tangent of
+$q^{-1/2}/4$ at $q=(E_s X)^{-2}$ also bounds this loss by
+$.203\operatorname{Var}_s(X)$ since $(2X+E_s X)/(8X^2)<.203$.
+Integration proves the remaining bounds.
+
+In each cell update $Y=(C+.1)/(1-200R^2)$ using zero and
+$\rho h_s$ for the lower and upper absolute spread. Intersect $Y,A$
+with their initial bounds and form
+\begin{align*}
+ P^\pm&=2.5\psi(Y^\pm)^3/(A^\mp)^2,\qquad
+ P^-\phi-Y^-\le F\le P^+\phi-Y^+,\\
+ B^*&=\max\{Y^--P^-e^{-.03},\,P^+e^{.03}-Y^+\}.
+\end{align*}
+Intersect $g$ with $u(\bar c_U-r-b)$ using $|R|\le\rho h_s$ and the
+benefit range. Replace $\rho$ by the smaller of itself and
+$e^\rho(1+1.58v_*/2.56)\max B^*/(200\min Y^-)$ by \eqref{eq:pricing}.
+After six forward and backward passes the directed bounds are
+\[
+ .018\le g\le.0245,\quad \rho\le.00025,\quad v_*<.0064,\quad
+ 0\le Z_{s,1}\le.018 .
+\]
+They also give $.722\le Y\le.726$ and, on using the tightened
+$\rho$ in the $A$ bounds, $1.42\le A\le1.45$, $.189<k<.218$.
+Each pass uses previous enclosures of the actual solution.
+No convergence of the passes is required.
+
+\subsection{Separating the populations}
+
+Use $\rho=.00025$ henceforth. First narrow the support to
+$l=2.19\le H\le h=2.59$. Lower and upper barriers for $x$ start at
+$-.05,.05$ and solve $y'=.052y-.0245/u$ and $y'=.052y+.0245/e$,
+respectively. For the lower barrier, let $a_s$ be the essential
+supremum of $(y_s-x_s)_+$ over private histories and initial labels
+at a public path. Where $x_s\le y_s$, monotonicity and the slope
+bound imply $d_j-\bar d_j\le.476 a_s$. The positive-part derivative
+is therefore bounded above by $(.052+.476)a_s$. Integrate before
+taking the supremum and apply Gronwall. The upper barrier follows
+by reversing the order. Evaluating the two barriers at time one
+gives the stated support, hence $.547\le c\le.648$.
+
+The chord calculation now gives $1.011$ in place of $1.037$ with
+discount normalization between $e^{-\rho/4}$ and $e^{\rho/4}$.
+Using $\Delta X/\Delta H_s\le1$ first gives an upper spending
+slope $.438$. Together with the earlier lower slope $.162$ this puts
+the terminal secant, and hence also the conditional mean terminal
+secant, in $[e^{-.39h_s},e^{-.111h_s}]$. Reinsert this interval into
+the marginal derivative formula. The resulting spending slopes are in
+\begin{equation}
+ \begin{array}{c|cc}
+ &\text{lower}&\text{upper}\\\hline
+ E&.362e^{-.39h_s}&.438e^{-.111h_s}\\
+ U&.2499e^{-.39h_s}&.253e^{-.111h_s}
+ \end{array}
+ \label{eq:contrast-slopes}
+\end{equation}
+using the factor $1+k/(c_1c_2)$ in employment. In particular
+$d_j-.30x$ has within-type Lipschitz bound $.14$.
+
+\paragraph{Forward variances.}
+Use 192 equal cells, $\delta=1/192$. Initialize $g$ in
+$[.018,.0245]$ on each cell and advance $S$ as before, now starting
+at $S_0=+uD$ for $\mathrm A$ and $S_0=-uD$ for $\mathrm B$.
+By the variance $w^2/6$ of each triangle,
+\[
+ D_E(0)=ew^2/6+uD^2-S_0^2/e,\qquad D_U(0)=uw^2/6 .
+\]
+Let $\bar j$ denote the other type. The within-type variances satisfy
+\[
+ D'_j=(2r-\lambda_j)D_j+\lambda_{\bar j}D_{\bar j}
+       +.18(S/\chi)^2-2\int_j(x-\bar x_j)d_j .
+\]
+The moving center contributes zero after integration. Incoming mass
+$\lambda_{\bar j}p_{\bar j}=.18$ contributes the squared difference
+of type means as well as its own dispersion. The covariance is
+bounded by the slope endpoints times $D_j$, including at $D_j=0$.
+Write $a_j,\delta_j$ for the midpoint and half-width of the cell
+interval in \eqref{eq:contrast-slopes}. The diagonal lies between
+\[
+ k_j^-=2(.05-\rho-a_j-\delta_j)-\lambda_j,\qquad
+ k_j^+=2(.05+\rho-a_j+\delta_j)-\lambda_j ,
+ \qquad -3<k_j^-\le k_j^+<0 .
+\]
+With entrance values $D_{j,0}^\pm$ and bounds $f^\pm$ on
+$.18(S/\chi)^2$, the maximum of both variances on the cell is bounded by
+$M_*=(\max_j D_{j,0}^++\delta f^+)/(1-1.8\delta)$, by integration
+dropping the negative diagonal. Thus for the positive source in row $j$
+take
+\begin{align*}
+ F_j^-&=f^-+\lambda_{\bar j}e^{-3\delta}D_{\bar j,0}^-,\\
+ F_j^+&=f^++\lambda_{\bar j}
+    \min\{M_*,D_{\bar j,0}^++\delta(\lambda_j M_*+f^+)\}.
+\end{align*}
+The exit and whole-cell enclosures, respectively, are
+\begin{align*}
+ &[e^{k_j^-\delta}(D_{j,0}^-+\delta F_j^-),\
+                e^{k_j^+\delta}D_{j,0}^++\delta F_j^+],\\
+ &[e^{k_j^-\delta}D_{j,0}^-,\ D_{j,0}^++\delta F_j^+] .
+\end{align*}
+These bounds follow by discounting the positive source for the
+entire cell at the lower endpoint and leaving it undiscounted at
+the upper endpoint. Check $V=D_E+D_U+S^2/\chi<.01$ on each cell and
+retain $v_-,v_+$ for the terminal bounds on $V_1$.
+
+\paragraph{Backward cohort estimates.}
+For $v\ge s$ define
+\[
+ X_j(v)=\int_{j_v=j} I_s(x_v-\bar x_j(v)),\qquad
+ m_j=e+(1_{\{j=E\}}-e)\eta_{s,v}.
+\]
+Then $Z_{s,v}=\eta_{s,v}S_v+X_E(v)+X_U(v)$.
+The evolution starting at $X_j(s)=0$ is
+\begin{align*}
+ X'_j&=(.05-\lambda_j-a_j)X_j+\lambda_{\bar j}X_{\bar j}
+                  +2\eta_{s,v}S_v+\xi_j ,\\
+ \xi_j&=R X_j-\int_{j_v=j}(I_s-m_j)(d_j-a_j x),\qquad
+ |\xi_j|\le(\rho+\delta_j)\sqrt{\alpha_j D_j},
+\end{align*}
+where $\alpha_E=.081$ and $\alpha_U=.025$.
+Indeed differentiated centering cancels the within-type means.
+In each row the incoming covariance contributes
+$.18(m_{\bar j}-m_j)(\bar x_{\bar j}-\bar x_j)=2\eta_{s,v}S_v$.
+Use $p_j m_j(1-m_j)\le\alpha_j$ and the centered slope bounds
+to control the residual covariance.
+
+Solve the transpose system
+\[
+ -L'_j=(.05-\lambda_j-a_j)L_j+\lambda_j L_{\bar j},\qquad L_j(1)=1 .
+\]
+Its off-diagonal entries are positive and row sums lie in $[-.39,0]$.
+Comparison gives $e^{-.39(1-v)}\le L_j(v)\le1$.
+Multiplying the two systems and integrating gives
+\begin{align*}
+ Z_{s,1}&=\mathcal L_s(S)+\int_s^1\sum_j L_j(v)\xi_j(v)\,dv,\\
+ \mathcal L_s(S)&=\eta_{s,1}S_1+
+      2\int_s^1\eta_{s,v}(L_E(v)+L_U(v)) S_v\,dv .
+\end{align*}
+In particular $\mathcal L_s$ is a common positive linear functional.
+For the reverse step bound the other weight below by its entrance
+lower bound times $e^{-3\delta}$ and above by its entrance upper
+bound plus $\delta\lambda_{\bar j}$, intersecting with $[0,1]$.
+Use scalar comparison for each $L_j$. Advance $\mathcal L_s(S)$
+backwards with damping two, terminal value $S_1$ and source
+$2(L_E+L_U)S$. Add the signed error bounded in magnitude by the sum
+of $\delta\sum_j L_j^+(\rho+\delta_j)\sqrt{\alpha_j D_j^+}$ over
+the remaining cells, charging the whole current cell. The resulting
+interval also bounds $\mathcal Z_s$.
+
+\subsection{Separating the remaining household risk}
+
+Put $B_j=\int_j(E_s x_1)^2$, $W_j=\int_j\operatorname{Var}_s(x_1)$
+at date $s$ and $W=W_E+W_U$. The mean within type is
+$\mathcal Z_s/e$ or $-\mathcal Z_s/u$.
+By the conditional mean terminal secant and the paired variance formula,
+\begin{equation}
+ B_j\in \mathcal Z_s^2/p_j+
+ [e^{-.78h_s},e^{-.222h_s}]D_j(s),\qquad
+ B_E+B_U+W=E_s^0 V_1 .
+ \label{eq:contrast-risk}
+\end{equation}
+To bound $W_j$ separately, take the deterministic cell midpoints
+$\hat g,\hat S$ of the respective envelopes and define
+\[
+ \beta_v=(\hat g_v+.30\hat S_v)/\chi,\qquad
+ K_s=\int_s^1 \eta_{s,v}e^{-.25(1-v)}\beta_v\,dv .
+\]
+Since $\bar x_j=(I-e)S/\chi$ in type $j$,
+\eqref{eq:contrast-drift} becomes
+$\dot x=-.25x+(I-e)\beta+\varepsilon$.
+The private $L^2$ norm of the remainder on a public path is at most
+\[
+ b_v=.1\rho+
+   \frac{\operatorname{width}(g)+.30\operatorname{width}(S)}{.6}
+        +.14\sqrt{D_E+D_U}.
+\]
+The terms bound $Rx$, the midpoint errors using $\|I-e\|_2=.3$,
+and the deviation of $d_j-.30x$ from its within-type mean.
+For the private martingale $M^I$ in
+$d(I_v-e)=-2(I_v-e)\,dv+dM^I_v$, integration by parts now gives
+\[
+ x_1=e^{-.25h_s}x_s+K_s(I_s-e)+\int_s^1 K_v\,dM^I_v
+                     +\int_s^1 e^{-.25(1-v)}\varepsilon_v\,dv .
+\]
+The first two terms are known to the household. Given the public past,
+integrating over private coordinates and all future innovations, the
+last term has norm at most $r_s^{\rm err}=\int_s^1e^{-.25(1-v)}b_v\,dv$
+by Minkowski. Removing the conditional household mean is an orthogonal
+projection, also after restriction to either current type, whose
+indicator is known. The martingale integral already has conditional
+mean zero.
+
+Let $Q_s=\int_s^1 K_v^2\,dv$ and $Q_s^\eta=\int_s^1\eta_{s,v}K_v^2\,dv$.
+By the isometry, the squared norms of the martingale integral on each
+initial type at $s$ and in the full population are
+\[
+ \widehat W_E=.324Q_s-.144Q_s^\eta,\qquad
+ \widehat W_U=.036Q_s+.144Q_s^\eta,\qquad
+ \widehat W=.36Q_s .
+\]
+For instance the weight for employment is
+$.9[.2(.9+.1\eta_{s,v})+1.8(.1-.1\eta_{s,v})]$ from the switch
+intensity at $v$. Thus each square root of $W_j$ or $W$ is within
+$r_s^{\rm err}$ of its hatted counterpart. Advance $K,Q^\eta$
+backwards with damping two and respective sources
+$e^{-.25(1-v)}\beta_v,K_v^2$, from zero. For $Q,r^{\rm err}$
+sum nonnegative cell bounds directly, allowing any fraction of
+the current cell. Clip negative lower bounds to zero before taking
+roots and again before squaring after subtraction. Intersect the
+resulting $W$ interval with $W_E+W_U$ and $[v_-,v_+]-B_E-B_U$
+using \eqref{eq:contrast-risk}, then each $W_j$ with $W-W_{\bar j}$.
+
+\subsection{The price comparison}
+
+For $m=E_s X$ and $\sigma^2=\operatorname{Var}_s(X)$ the improved
+support gives
+\begin{align*}
+ c_*&=m/4-[.134,.182]\sigma^2 ,\\
+ 1/c_*&=1.6-.64(m-2.5)+[.247,.293](m-2.5)^2+[.344,.518]\sigma^2 .
+\end{align*}
+Intervals here bound coefficients. For the first line write
+\[
+ \alpha=m^2 E_s X^{-2}-1
+   =E_s\left[\frac{(2X+m)(X-m)^2}{m X^2}\right],\qquad
+ m/4-c_*=\frac{m\alpha}{4\sqrt{1+\alpha}(1+\sqrt{1+\alpha})}.
+\]
+Use $1\le\sqrt{1+\alpha}\le\sqrt{1+3(h-l)^2/(4l^2)}<1.013$.
+For the second line expand $E_s(4/X)$ at $2.5$ as before.
+The difference $1/c_*-E_s(4/X)$ is the conditional variance of
+$4/X$ divided by $1/c_*+E_s(4/X)$. By two independent conditional
+copies it lies in $[2l/h^4,2h/l^4]\sigma^2$. Thus
+\begin{align*}
+ C&\in[d_-,d_+](.625-[.134,.182]W),\\
+ \bar c_U&\in[d_-,d_+](.625-2.5\mathcal Z_s-[.134,.182]W_U/u),\\
+ A&\in[d_-,d_+](1.44-.64\mathcal Z_s
+                              +[.247,.293]B_E+[.344,.518]W_E).
+\end{align*}
+Compute $Y$, $P^\pm$ and $B^*$ as before, checking the $Y,A$ bounds
+inside $[.722,.726]\times[1.42,1.45]$. Update the $g$ intervals by
+intersection as before and repeat for a total of four passes with
+fixed $\rho$ for each law. Retain the fourth pass's prices and
+terminal variance bounds.
+
+\paragraph{The two mandates.}
+In annualized basis points \eqref{eq:pricing} gives
+\[
+ 10^4\pi_0=\frac{100}{.725}\,E^0_0\int_0^1 e^{-.05s}D^*_s F_s\,ds ,
+\]
+where $D^*_s$ is $.725/Y_0$ times either $\exp(-\int_0^s R_v\,dv)$
+or $\mu_s/\mu_0$. The expansion of $16X^{-2}$ at $2.5$ has
+quadratic remainder coefficient $16(2X+2.5)/(2.5^3 X^2)$ in
+$[1.172,1.469]$. Its linear term integrates to zero. Hence both
+$D^*_s$ and its reciprocal are bounded by
+\[
+ 1+\epsilon_*=
+ \max\left\{\frac{.725}{\min Y^-},\frac{\max Y^+}{.725}\right\}
+ e^\rho\frac{2.56+1.469v_+}{2.56+1.172v_-}
+\]
+using extrema over the cells of the respective population. The cost
+of replacing $D_s^* F_s$ by $F_s$ is at most $\epsilon_* B^*$.
+
+\paragraph{Using the same benefit process.}
+The third update checks on every cell that before intersection
+the new lower $g$ bound for $\mathrm A$ is at least the old one,
+and the new upper bound for $\mathrm B$ is at most the old one.
+Thus with the intervals used for the fourth pass,
+\[
+ g_{\mathrm A}-u(.338-b)\in[g_{\mathrm A}^-,g_{\mathrm A}^+],
+ \qquad
+ g_{\mathrm B}+u(b-.330)\in[g_{\mathrm B}^-,g_{\mathrm B}^+] .
+\]
+Indeed the indicated endpoints were computed using $.338$ and
+$.330$, respectively, and the adjustments move away from the
+opposite endpoints. Let $h_{\mathrm A},h_{\mathrm B}$ start at zero
+with damping $1.95$ and respective sources $u(.338-b),u(b-.330)$.
+Then $S_{\mathrm A}-h_{\mathrm A}$ and $S_{\mathrm B}+h_{\mathrm B}$
+still lie in the respective $S$ intervals. In the equation with damping
+$1.95$ the term $RS$ keeps its original value and bound.
+On a common public path the sum of both adjustments is deterministic,
+\[
+ h(v)=.0008(1-e^{-1.95v})/1.95 .
+\]
+
+Use the adjusted paths only in $\mathcal L_s$, keeping the original
+covariance errors and all second-moment intervals. By positivity,
+$\mathcal Z_s$ exceeds its lower endpoint in $\mathrm A$ by at least
+$E_s^0\mathcal L_s(h_{\mathrm A})$ and falls below its upper endpoint
+in $\mathrm B$ by at least $E_s^0\mathcal L_s(h_{\mathrm B})$.
+In the linear term $-.64\mathcal Z_s$ this lowers the upper $A$ in
+$\mathrm A$ and raises the lower $A$ in $\mathrm B$.
+The revised endpoints still enclose the actual $A$ and so stay
+inside the tested rectangle. Since $\partial_A F=-5k$ and $k>.189$
+there, the improvement to the lower bound on the difference of
+drivers is at least
+\[
+ \mathcal I(s)=5\cdot.189\cdot.64 e^{-\rho/4}
+ \left[\eta_{s,1}h(1)+4\int_s^1\eta_{s,v}e^{-.39(1-v)}h(v)\,dv\right].
+\]
+Here the sum is taken before conditioning, and the lower bound on
+both adjoint weights was used. For a lower cell bound $\mathcal I_i^-$
+advance the bracket backwards with damping two from a lower bound
+on $h(1)$, using the left endpoint of the nonnegative increasing
+source $4e^{-.39(1-v)}h(v)$ in each cell.
+
+\paragraph{Finite certificate.}
+For each cell $i$ take the bounds just derived for the two laws and set
+\begin{align*}
+ b_i&=\min_{\phi\in[e^{-.03},e^{.03}]}
+          (P^-_{\mathrm A}-P^+_{\mathrm B})\phi
+          -Y^-_{\mathrm A}+Y^+_{\mathrm B}
+          -\epsilon_{\mathrm A,*}B^*_{\mathrm A}
+          -\epsilon_{\mathrm B,*}B^*_{\mathrm B}+\mathcal I_i^- ,\\
+ q_i&=\frac{100}{.725}\min\{b_i,e^{-.05}b_i\}.
+\end{align*}
+The common factor $\phi$ enters only once, since the two economies
+are evaluated on the same public innovations. With outward rounding,
+the following bounds give intermediate checks.
+\[
+\begin{array}{c|ccc}
+ & S_1 & V_1 &\epsilon_*\ \text{upper}\\\hline
+ \mathrm A &[.0096327,.0101370]&[.0033655,.0039253]&.0016139\\
+ \mathrm B &[.0085064,.0089926]&[.0019834,.0023356]&.0012585
+\end{array}
+\]
+The lower endpoints of $q_i$ have minimum at least $.0109961$.
+Integrating over the entire year gives
+\[
+ 10^4(\pi_0^{\mathrm A}-\pi_0^{\mathrm B})
+ \ge \frac{1}{192}\sum_{i=0}^{191}q_i\ge.1179113 ,
+\]
+which proves \eqref{eq:initial-contrast}.
+
+The calculation is reproduced in \texttt{verification17/spread/spread.py}
+under \texttt{verification}. Run \texttt{opening()} for the 96-cell
+bounds using \texttt{cohort/bounds.py}, then \texttt{solve(1)} and
+\texttt{solve(-1)} for the two 192-cell recursions. Apply
+\texttt{contrast} to the final pair of outputs from each call
+(the price bounds and $\epsilon_*$). The sum uses whole-cell lower
+bounds throughout. No approximation of the OU transition law,
+off-path extension of prices or assumption on the sign of the
+individual drivers is needed.

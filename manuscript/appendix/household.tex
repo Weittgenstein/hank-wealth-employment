@@ -1,0 +1,378 @@
+\section{Household choice with a borrowing constraint}\label{app:household}
+
+Fix initial type and wealth $a_t=a\ge0$ at $t<T$. Freeze the public
+prices and transfers. A household observes the public Brownian
+motion and its own employment chain, with the usual augmentation.
+Use $H_s=1.5+a_s$, $B_s=B_{t,s}=\exp(\int_t^s r_v\,dv)$ and
+$D_s=D_{t,s}=e^{-.05(s-t)}B_s$. Write $E_s$ for household conditional
+expectation. We first allow any bounded progressive public transfers
+and prices with
+\[
+ .011\le r\le .089,\qquad 0<k=\omega^{3/2}/\sqrt\psi\le .324 .
+\]
+This range lets us test candidate equilibria before recovering the
+bounds of Appendix~\ref{app:extended}. The projection below works
+without a uniform positive lower bound on the net wage $\omega$.
+We give a criterion for the projected solution to solve the original
+problem, then verify it throughout the construction.
+
+\subsection{An inequality on all spending plans}
+
+Use discounted net expenditure $\xi=(c-L_j-1_E\omega n)/B$ and
+discounted wealth $x_s=a_s/B_s=a-\int_t^s\xi_v\,dv$. Conditional on
+expenditure, the strictly concave static problem gives
+\[
+ n=1_E\sqrt{\omega/\psi}/c,\qquad
+ c-1_E k/c=L_j+B\xi .
+\]
+In employment the positive root exists for every right side and the
+hours condition is interior. In unemployment the right side must be
+positive. The derivative of the resulting discounted flow utility
+with respect to $\xi$ and its slope are
+\[
+ q=D/c^2,\qquad q_\xi=-\frac{2DB}{c(c^2+1_E k)} .
+\]
+The terminal utility has derivative $\eta=16D_T/H_T^2$ with respect
+to $x_T$.
+
+Extend $q$ as a function of expenditure by its tangent lines beyond
+the two expenditures corresponding to $c=.1$ and $c=3H_t$. These
+cutoffs use the \emph{initial} wealth of this problem. Extend the
+terminal derivative constantly for $x_T<0$. Retain $q,\eta$ for
+the extensions. On every bounded set of initial wealths the flow
+slopes are between two strictly negative constants, the terminal
+derivative is nonincreasing and Lipschitz, and the extended gradients
+at zero are bounded. These facts follow from the slope formula,
+the finite thresholds in expenditure and the bounds on prices and
+transfers.
+
+In the Hilbert space of progressive $L^2(ds\,d\Pr)$ processes set
+\[
+ \mathcal K(a)=\left\{\xi:\ \int_t^s\xi_v\,dv\le a
+         \text{ for every }s\in[t,T]\text{ almost surely}\right\}.
+\]
+It is convex, contains zero and is closed since indefinite integration
+is continuous into $L^2(\Pr;C[t,T])$. Integrate the extended marginal
+functions from zero and take the expected sum of the time integral
+and the terminal primitive. The negative gradient of this objective
+is $\mathcal A(\xi)_s=-q_s+E_s\eta$. Indeed a perturbation of
+$x_T$ is minus the time integral of the expenditure perturbation.
+Bounded slopes give the quadratic remainder needed for this
+differentiation. The operator is Lipschitz with some constant $L_0$
+and strongly monotone with modulus $m_0>0$ from the flow alone.
+The terminal contribution to the monotonicity pairing is
+$-E[\Delta\eta\,\Delta x_T]\ge0$.
+Thus the map
+$\xi\mapsto\operatorname{Proj}_{\mathcal K(a)}(\xi-\delta\mathcal A(\xi))$
+contracts for $0<\delta<2m_0/L_0^2$, by squaring differences before
+the nonexpansive projection. Its unique fixed point satisfies
+\begin{equation}
+ E\int_t^T (q_s-E_s\eta)(\zeta_s-\xi_s)\,ds\le0
+                      \qquad(\zeta\in\mathcal K(a)).
+ \label{eq:household-vi}
+\end{equation}
+The test plan need only satisfy the prefix constraints, even when
+its implied consumption in the original problem would be infeasible.
+
+\subsection{A barrier test and removal of the extension}
+
+Let $S$ be a bounded right-continuous supermartingale with left
+limits dominating the marginal at zero expenditure in flow measure
+and satisfying $S_T\ge\eta$. It suffices at the terminal date to
+dominate $16D_T/1.5^2$. Then
+\begin{equation}
+                   E_s\eta\le q_s\le S_s .
+ \label{eq:household-barrier}
+\end{equation}
+First work in flow measure. The lower inequality follows by reducing
+expenditure by any nonnegative bounded progressive process.
+For the upper inequality set
+\[
+ \alpha=-\xi 1_{\{q>S\}},\quad I_s=\int_t^s\alpha_v\,dv,\quad
+ J_s=\sup_{t\le v\le s}(I_v-x_v)_+,\qquad Z'_s=I_s-J_s .
+\]
+Since $q$ is strictly decreasing in expenditure, $\alpha\ge0$.
+The continuous adapted running maximum $J$ is absolutely continuous.
+Its derivative is zero away from the running maximum and, where
+positive, equals $\alpha+\xi$. Hence $\dot J>0$ implies $\xi>0$,
+$q\le S$ and $\dot J=\xi$ almost everywhere. A progressive derivative
+is obtained by backward differences. Since $0\le Z'\le x$, the test
+$\zeta=\xi+\alpha-\dot J$ belongs to $\mathcal K(a)$. Consequently
+\[
+ \begin{aligned}
+ 0&\ge E\left[\int_t^T q_s\,dZ'_s-\eta Z'_T\right]\\
+  &\ge E\int_t^T(q_s-S_s)\alpha_s\,ds
+      +E\left[\int_t^T S_s\,dZ'_s-S_TZ'_T\right].
+ \end{aligned}
+\]
+The last expectation is nonnegative. On deterministic partitions,
+the sum of right-endpoint values of $S$ against increments of $Z'$
+minus $S_TZ'_T$ equals minus the sum of left-endpoint values of
+$Z'$ against increments of $S$. Use the supermartingale property
+and pass to the limit by right continuity and integrable variation
+of $Z'$. Thus the set $q>S$ is null.
+
+In applications the zero-expenditure consumption is positive.
+The original marginal is convex in expenditure since $q_\xi$
+is increasing, so its tangent extensions can only lower its value
+there. If $S_s\le D_s/m_s^2$ with $.1<m_s<3H_t$, then
+\[
+             -B_s\xi_s\le L_{j_s}+1_E k_s/m_s-m_s .
+\]
+This follows by testing the marginal at $m_s$ and holds even if the
+upper extension is still in use. Suppose the budget now gives
+$H_T\le\bar H$ for a deterministic bound depending on the initial
+household. If $|r-.05|\le\rho$, then
+$E_s\eta\ge 16D_s e^{-\rho}/\bar H^2$.
+Whenever $\bar H e^{\rho/2}/4<3H_t$, both extensions are inactive,
+and
+\[
+           m_s\le c_s\le \bar H e^{\rho/2}/4 .
+\]
+Here $e^\rho$ may be replaced throughout by any upper bound on
+both $D_{s,T}$ and its reciprocal. We verify optimality under this
+test next.
+
+\subsection{The multiplier and arbitrary deviations}
+
+Put $N_s=q_s-E_s\eta$ in flow measure and set it to zero after $T$.
+It is bounded and nonnegative. Postpone a bounded nonnegative
+progressive expenditure increment $f$ by $h>0$, dropping payments
+that would fall after $T$. The plan $\xi_s-f_s+f_{s-h}$, with $f$
+zero before $t$, respects every prefix constraint. Thus
+\[
+ E\int_t^T N_s f_s\,ds\ \ge\ E\int_t^T N_{s+h} f_s\,ds .
+\]
+This inequality gives a supermartingale version without evaluating
+an $L^2$ class at a point. For $b'>0$ set
+$Y_s^{b'}=E_s[(b')^{-1}\int_s^{s+b'}N_v\,dv]$. Test the inequality
+with the indicator of $[s,s+b']$ times an event at $s$, using
+$h=s'-s$, to get $Y_s^{b'}\ge E_sY_{s'}^{b'}$ for $s<s'\le T$.
+Its expectation is continuous, so each such process admits a
+right-continuous version with left limits by supermartingale
+regularization. Splitting the interval in half gives
+$Y_s^{b'/2}\ge Y_s^{b'}$.
+The bounded increasing limit along dyadic lengths is a supermartingale
+whose expectation is nonincreasing and lower semicontinuous, hence
+right-continuous. Regularize once more. This version equals $N$ in
+flow measure by conditional Jensen and continuity of time translations
+in $L^2$. Indeed the squared error of $Y^{b'}$ is bounded by the
+average of the squared translation errors up to $b'$.
+
+Use this version with $N_T=0$ and put $q_s=E_s\eta+N_s$ using the
+regular martingale version. The barrier bounds hold simultaneously
+by right continuity and the terminal assumption. In particular
+$c_s=\sqrt{D_s/q_s}$ has right-continuous paths with left limits
+before liquidation. The terminal convention $q_T=\eta$ allows a
+jump at $T$.
+
+By Doob--Meyer write $N=N_t+\mathcal M-K$, where $K$ is predictable,
+increasing and integrable with $K_t=0$. The bounded process $N$ is
+of class (D), so $\mathcal M$ is a true martingale. For any bounded
+continuous adapted stock $y$ of integrable total variation with
+$y_t=a$, deterministic partition sums give
+\[
+ E\int_{(t,T]}N_s\,dy_s=-a E N_t+E\int_{(t,T]}y_s\,dK_s .
+\]
+Indeed use right endpoints for $N$ and left endpoints for $y$ in
+the product rule. The endpoint $N_T y_T$ vanishes. The sum against
+martingale increments has zero expectation on every partition.
+Right continuity of $N$ and continuity of $y$ allow passage to the
+limit, dominated respectively by a constant times the variation of
+$y$ and a constant times $K_T$. Each partition includes $T$, so this
+keeps any terminal atom of $K$. For the chosen household use $y=x$,
+bounded with bounded expenditure for each fixed initial state. Thus
+\[
+ E\int_t^T N_s\xi_s\,ds=a E N_t-E\int_{(t,T]}x_s\,dK_s .
+\]
+In
+\eqref{eq:household-vi} test $\zeta=(a/\epsilon)1_{[t,t+\epsilon]}$.
+As $\epsilon\downarrow0$, right continuity gives a lower bound
+$a E N_t$ for the left side of the last display. It follows that
+\begin{equation}
+       \int_{(t,T]}x_s\,dK_s=0\quad\text{almost surely}.
+ \label{eq:household-contact}
+\end{equation}
+The compensator of $q$ is the same $K$. Its measure can have an atom
+at liquidation if wealth there is zero.
+
+An arbitrary feasible deviation with finite expected loss has
+integrable cubed hours. The discounted budget, bounded transfers
+and wage, and nonnegative wealth then give integrable consumption.
+Its discounted expenditure $\zeta$ may only be in $L^1$. Stop its
+discounted wealth on first reaching a level $n>a$, or at $T$.
+Apply the partition identity to this stopped stock, held constant
+after the stop $\sigma_n$. Its variation is at most
+$\int_t^T|\zeta_s|\,ds$, and the stock is nonnegative. Hence
+$E\int_t^{\sigma_n}N_s\zeta_s\,ds\le a E N_t$.
+Almost every path has finite total variation and thus $\sigma_n=T$
+eventually. Pass to the limit by dominated convergence using bounded
+$N$. The supporting tangent to the original flow
+utility at the chosen consumption and hours and the terminal tangent
+bound the expected gain by
+$E\int_t^T (q_s-E_s\eta)(\zeta_s-\xi_s)\,ds\le0$.
+The hours condition gives the labor term in this identity.
+The chosen plan has finite loss, and strict concavity gives uniqueness
+of consumption and hours in flow measure and of the integrated budget.
+
+\subsection{Bounds in the annual construction}
+
+Use the public bounds of Appendix~\ref{app:extended}, including
+$L_U=b$, $L_E>.18$, $.149\le k\le.238$ and $|r-.05|\le.002$.
+For each initial household define
+\[
+ S_s=D_s\{1_U b_s^{-2}+1_E(64/9+.46(T-s))\},\qquad
+ K_b=64/9+.46 .
+\]
+The zero-expenditure consumption is $b$ in unemployment and exceeds
+$.375$ in employment since $.18+.149/.375>.375$. Thus $S$ dominates
+the required marginals, including the terminal one. The public
+process $b$ has absolute drift at most $.003$ and absolute diffusion
+coefficient at most $.002$ by It\^o's formula and
+$|z|\operatorname{sech}^2 z\le1$. Including the two private switch
+intensities, the drift of $S$ divided by $D$ is bounded above by
+\begin{align*}
+ U:\quad &.002/.33^2+1.8(K_b-.338^{-2})
+                   +2(.003)/.33^3+3(.002)^2/.33^4<-1.9,\\
+ E:\quad &.002 K_b-.46+.2(.33^{-2}-64/9)<-.02 .
+\end{align*}
+The bounded process $S$ is therefore a supermartingale.
+The lower consumption thresholds are $b_s$ and
+$K_b^{-1/2}>.363$. Noninterest saving $-B_s\xi_s$ is at most zero
+in unemployment. In employment $L_E=(C-r-ub-kA)/e$, where $e=.9$
+and $u=.1$, so the upper bound is
+\[
+ (.634-.048-.1\cdot.33)/.9
+              +.238(1/.363-1.395/.9)-.363<.55 .
+\]
+
+Write $d=d_t(a)$, $\ell=1+d/2$ and $\chi=\max(1,\ell/2)$ as in
+the outside group. The budget gives
+\[
+ a_s\le e^{.052(s-t)}[a+.55(s-t)]
+     \le b_s^a+e^{-.052(1-s)}d .
+\]
+Indeed $a\le b_t^a+e^{-.052(1-t)}d$ and
+$b_s^a=e^{.052s}(.01+.55s)$. Thus $d_s(a_s)\le d$ and
+$H_T\le 2.12+d$ since $1.5+.56e^{.052}<2.12$.
+With $D_*=1.00201$ the upper consumption test gives
+\[
+ c_s\le (2.12+d)\sqrt{D_*}/4\le .531\ell<3H_t ,
+\]
+where $d\le1.054a$. This completes removal of the extension and
+verifies the original optimum for every initial household. In
+unemployment discounted wealth is nonincreasing, so once zero it
+stays there until reemployment.
+
+For $\chi>1$ we have $d=4\chi-2$ and
+$a\ge e^{-.052}d>.948d$. Positive interest, nonlabor income at least
+$.18$, and $c\le1.062\chi$ imply at all dates
+\[
+ H_s\ge1.5+.948(4\chi-2)+.18-1.062\chi>2.5\chi .
+\]
+The bound uses a negative lower bound on the net flow over at most
+one year. By \eqref{eq:household-contact} the marginal is a martingale,
+so $v=c/\chi\ge2.5/(4\sqrt{D_*})>.62$. For both scales,
+$1.5\le H_T/\chi\le4.24$, $v\le1.062$ and
+$|B_s\xi_s|/\chi\le1.062$. Hence $z^{c\prime}=\lambda_j/v$ with
+$\lambda_E=1$, $\lambda_U=.65$ satisfies the outside input bounds.
+Here $\lambda_j$ denotes the normalization weight. Dividing both
+expenditure and discounted wealth by the fixed $\chi$ leaves a common
+prefix constraint for comparing two environments. After this change
+of variables and multiplication of the objective by $\chi$, the
+marginals in \eqref{eq:household-vi} become $D/v^2$ and
+$16D_T/(H_T/\chi)^2$.
+
+\subsection{Measurability, initial readings and continuation}
+
+Work in elapsed time on one fixed unit interval of future innovations,
+separately for each initial type. Keep the prefix constraint to time
+one, read terminal utility at $T-t$, and use the flow primitive
+$-\xi^2/2$ afterwards. Truncating expenditure to zero after $T-t$
+is feasible and optimal. For Borel inputs in the progressive $L^2$
+spaces the gradient iteration is Borel. The terminal contribution
+uses the conditional expectation process of the terminal derivative
+times the active-interval indicator, a bounded linear operator followed
+by truncation. All other operations use pointwise functions and time
+integration. On bounded initial wealth sets we may use a common step
+size for fixed coefficient bounds. For $a>0$ the projection is
+$a\operatorname{Proj}_{\mathcal K(1)}(\cdot/a)$, and at zero use the
+projection onto $\mathcal K(0)$. This proves Borel dependence by
+iteration on a countable exhaustion. Use a countable dense family of
+simple progressive processes, selecting the first within $2^{-n}$ of
+each answer in $L^2$. The pointwise limit, with a default on failure,
+gives a jointly measurable progressive version for every parameter up
+to its own flow null set.
+
+In the construction the solution also varies continuously on bounded
+initial wealth sets under convergence of initial wealth and duration
+and strong $L^2$ convergence of uniformly bounded public inputs
+on the common innovations. Extend the inputs within bounds off the
+active interval. To see continuity of projections as $a_i\to a$,
+a weak limit of bounded feasible plans is feasible by the continuous
+integral map and weak closure of the nonnegative cone. Every feasible
+plan at $a>0$ can be approximated by multiplying by $\min(1,a_i/a)$.
+At $a=0$ it is already feasible for every $a_i$. These two facts
+give convergence of projection distances and uniqueness of the weak
+limit, hence strong convergence of the projections. For fixed
+expenditure the gradients converge strongly by truncating expenditure
+and using the uniform linear growth bound. Integrals at moving
+endpoints converge by Cauchy--Schwarz, and conditional expectation
+contracts $L^2$. The common contraction bound passes convergence of
+the iterates to the fixed point. The positive consumption bounds and
+the static formula now give strong convergence of consumption and
+hours, extended by zero after the horizon. The stopped wealth paths
+converge in expected squared supremum norm.
+
+Initial $q_t$ is read from the limit of right-hand expected time
+averages of $q$, taking $\eta$ at liquidation. This is Borel.
+In the annual construction the initial reading is continuous before
+liquidation under the convergence just described, with convergence
+of the initial public state. For $a>0$ a common short interval
+preserves positive assets by the bounded speeds. On it the marginal
+is a martingale, so any such average equals $q_t$. For employment
+near zero use $a\le .01$, hence $d=0$ and $c\le.531$. While employed,
+\[
+ L_E+k/.55\ge(.603-.052-.1\cdot.338)/.9
+                         + k(1/.55-1.526/.9)>.55 .
+\]
+Assets increase strictly up to the first separation. The marginal
+stopped there is a martingale, and the error of the unstopped average
+over length $\delta$ is $O(\delta)$ by the separation probability.
+In unemployment at zero, the budget forces $c=b$ until the first
+switch, also at the initial date by right continuity. For initial
+wealth approaching zero in unemployment, the supermartingale property
+bounds the initial marginal below by each short expected average.
+Pass to the limit at fixed length, then shrink it. The matching
+upper bound follows from $q_t\le b_t^{-2}$.
+
+At a stopping time $\tau$, condition on the observed prefixes.
+For the usual augmentation this reduction can be seen first for a
+bounded cylinder function of the full paths. Its conditional expectation
+at $\tau$ is a Borel function of $\tau$ and the stopped paths, obtained
+by concatenating fresh Brownian increments and the private chain from
+its current type by the strong Markov property. A monotone class
+argument and completion extend this to every bounded terminal random
+variable. Applying the result to events known at $\tau$ identifies
+the stopped information up to null sets. Progressive inputs and
+controls admit raw progressive versions in flow measure. Indeed
+backward time averages give continuous adapted approximants, which
+can be approximated by left-step processes using raw versions at
+deterministic times. At such times the same cylinder argument applies.
+On concatenation at the observed prefix the future sections are
+progressive in fresh innovations and measurable as $L^2$ classes by
+testing against a countable dense set. Flow null changes remain
+null for almost every conditioning prefix by integrating the time
+integral of the absolute difference.
+
+In the annual construction the public bounds persist under this
+conditioning. The measurable solution just constructed can be pasted
+into the original plan whenever its conditional value is higher.
+Optimality rules out such an event of positive probability.
+Strict concavity identifies the continuation in flow measure,
+and for $\tau<T$ conditional right-hand averages recover the
+marginal at the stopping time. In units reset at $\tau$ we have
+$\xi'=B_\tau\xi$, $x'=B_\tau x$ and $q'=q/D_\tau$ on the continuation.
+At $\tau=T$ take the terminal derivative $16/H_T^2$ directly. Thus when the public environment restarts
+from the current public state, a household needs only that state and
+its own current wealth and type. No original group label is needed.

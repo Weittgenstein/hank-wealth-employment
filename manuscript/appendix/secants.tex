@@ -1,0 +1,247 @@
+\section{Signed changes in the population near the borrowing limit}
+\label{app:secants}
+
+Freeze the equilibrium environment of any initial law in
+Proposition~\ref{prop:extended}, at dates $0\le t<T\le1$.
+Fix the initial employment state and couple households of all
+initial wealths using the same public path and the same subsequent
+switches. The optimization in Appendix~\ref{app:household} is defined
+at each such label, irrespective of its population weight. Use
+$F(x)$ from \eqref{eq:rich-readings} at initial wealth $x$ and
+$L=7$. In this appendix $\|\cdot\|$ on a household flow is its
+$L^2$ norm under joint public and private probability and ordinary
+time measure on $[t,T]$. All vector estimates apply to each coordinate
+separately.
+
+\begin{proposition}[Integration of signed household responses]
+\label{prop:prefix-integral}
+\normalfont
+Take a finite signed measure $\lambda$ on $[0,L]$ with total mass zero.
+If
+\[
+ P(y)=\int_{[0,L]}\min(x,y)\,d\lambda(x),\qquad
+ |P(y)|\le H_P\sqrt y\quad(0\le y\le L),
+\]
+then each coordinate $F^{(k)}$ satisfies
+\begin{equation}
+ \left\|\int_{[0,L]} F^{(k)}(x)\,d\lambda(x)\right\|
+ \le 2.76\sqrt{9.2}\,H_P+.264|P(L)|.
+ \label{eq:prefix-integral}
+\end{equation}
+The measure can have atoms anywhere, including at zero and $L$.
+\end{proposition}
+
+The proof retains the cross terms between successive wealth intervals.
+In particular it does not require a bounded derivative in initial
+wealth at the borrowing limit.
+
+\subsection{Order when borrowing constraints bind}
+
+Write $X_x(s)=a_s(x)/B_s$ for discounted wealth, $c_x(s)$ for
+consumption and $q_x(s)=D_s/c_x(s)^2$ for the marginal at initial
+wealth $x$. Here $B_s=B_{t,s}$, $D_s=D_{t,s}$ and $J_s$ is the
+common employment indicator. At liquidation use
+$q_x(T)=16D_T/(1.5+B_T X_x(T))^2$. By
+Appendix~\ref{app:household},
+\[
+ q_x(s)=q_x(t)+\mathcal M_x(s)-K_x(s),\qquad
+ dK_x\ \text{is supported on}\ \{s:X_x(s)=0\}.
+\]
+The martingale starts at zero, $K_x$ is increasing with integrable
+terminal value and $K_x(t)=0$. The support statement includes any
+atom at $T$. The two households at any fixed initial wealths have
+the same information filtration under the coupling.
+
+Take $0\le x<y$, for now with no upper bound, and put
+$Y=X_y-X_x$, $Q=q_y-q_x$. Their budgets give
+\[
+ B_s\dot Y_s=-\big(c_y(s)-c_x(s)\big)
+                 \left(1+\frac{J_s k_s}{c_y(s)c_x(s)}\right).
+\]
+Hence $\dot Y$ has the sign of $Q$ almost everywhere. Moreover
+$Y(-dK_y+dK_x)\ge0$ by nonnegativity of both stocks and the
+support of the compensators. The product $YQ$ is therefore a
+submartingale. To verify the product rule in conditional expectation
+on any deterministic interval, use left endpoints for $Y$ against
+increments of $Q$, and right endpoints for $Q$ against increments
+of $Y$. The martingale sums have zero conditional expectation.
+For fixed initial wealths, $Y$ is continuous with deterministically
+bounded variation, $Q$ is bounded and right-continuous, and the two
+compensators have integrable variation. Thus the remaining sums
+converge in $L^1$ to the integrals just signed, including the terminal
+increments when the interval ends at $T$.
+
+The terminal marginal is decreasing in discounted wealth, so
+$Y_TQ_T\le0$. By right continuity $YQ\le0$ simultaneously at all
+dates almost surely. Hence $(Y^2)'=2Y\dot Y\le0$ almost everywhere.
+Continuity precludes a crossing and $Y$ stays zero after a meeting.
+While $Y>0$ the ordering of marginals follows from the product
+inequality. After a meeting the budgets give equal consumption
+almost everywhere, hence equal marginals by right continuity before
+liquidation and the terminal formula at liquidation. Consequently
+\begin{equation}
+ 0\le X_y(s)-X_x(s)\le y-x,\qquad q_y(s)\le q_x(s),
+ \qquad c_y(s)\ge c_x(s).
+ \label{eq:ordered-assets}
+\end{equation}
+These pathwise statements are needed only for finitely many labels
+at a time.
+
+\subsection{A quadratic bound for signed sums}
+
+Take any partition $0=x_0<\cdots<x_N=L$ and put $d_i=x_i-x_{i-1}$.
+For $1\le i\le N$ define the two secant processes
+\[
+ g_i=\frac{X_{x_i}-X_{x_{i-1}}}{d_i},\qquad
+ M_i=\frac{q_{x_{i-1}}-q_{x_i}}{d_i},\qquad m_i=M_i(t).
+\]
+Both processes are nonnegative, $g_i(t)=1$ and $m_i$ is deterministic.
+For $s<T$, let $\operatorname{av}_i$ denote the uniform average in
+the marginal variable $q$ between $q_{x_i}(s)$ and $q_{x_{i-1}}(s)$,
+with point evaluation on a degenerate interval. With
+$c=\sqrt{D_s/q}$, differentiation of $c-J_s k_s/c$ with respect to
+$q$ in the budget gives
+\[
+ \dot g_i=-b_i M_i,\qquad
+ b_i(s)=\operatorname{av}_i\frac{c^3+J_s k_s c}{2D_s B_s}.
+\]
+Define $b_i(T)$ as the reciprocal of the average of
+$32D_T B_T/(1.5+B_T v)^3$ in $v$ between the two terminal discounted
+wealths, using the same convention at equality. Then
+$g_i(T)=b_i(T)M_i(T)$. The coefficients $b_i$ are positive and
+nondecreasing in $i$ both in flow time and at liquidation. In flow
+time every consumption in the next interval is weakly larger.
+At liquidation the positive function being averaged is decreasing
+in discounted wealth.
+
+Equip the product of household innovations, $[t,T]$ and $(0,\infty)$
+with the probability of the innovations, $ds+\delta_T$ and Lebesgue
+measure $dv$, respectively. In its $L^2$ space $\mathcal H$ put
+\[
+ U_i(s,v)=M_i(s)1_{\{0<v\le b_i(s)\}} .
+\]
+For the fixed partition these variables have finite norm by the
+bounds on household paths. For $i\le j$ the overlap length of the
+two intervals in $v$ is $b_i(s)$. Hence
+\begin{align*}
+ \langle U_i,U_j\rangle_{\mathcal H}
+ &= E\int_t^T b_i M_i M_j\,ds+E[g_i(T)M_j(T)]\\
+ &=m_j+\frac1{d_j}E\int_{(t,T]}g_i(s)
+                      \big(dK_{x_j}(s)-dK_{x_{j-1}}(s)\big).
+\end{align*}
+The second line follows by applying the same partition product
+rule to $g_i M_j$. The continuous stock secant has bounded variation,
+and each marginal secant is bounded for a fixed partition. In
+particular the time atom on the first line accounts for the actual
+terminal product, even if the marginal jumps at liquidation.
+
+Where $g_i>0$, the upper endpoint $x_i$ has strictly positive current
+wealth. By \eqref{eq:ordered-assets} both endpoints of any later
+segment then have positive wealth. Thus for $i<j$ the integral on
+the second line vanishes. For $i=j$ its positive term vanishes and
+its negative term can remain. We have proved
+\[
+ \langle U_i,U_j\rangle_{\mathcal H}=m_j\quad(i<j),\qquad
+ \|U_i\|_{\mathcal H}^2\le m_i .
+\]
+Expanding the nonnegative squared distance between successive $U_i$
+gives $m_i\ge m_{i+1}$. Set $m_{N+1}=0$. Increasing the diagonal to
+$m_i$ increases every quadratic form, including on vectors of mixed
+signs. The new entries are
+$m_{\max(i,j)}=\sum_{\ell=\max(i,j)}^N(m_\ell-m_{\ell+1})$.
+It follows for arbitrary real $w_i$ that
+\begin{equation}
+ \begin{aligned}
+ \left\|\sum_{i=1}^N w_iU_i\right\|_{\mathcal H}^2
+   &\le\sum_{i=1}^N(m_i-m_{i+1})
+               \left(\sum_{j=1}^i w_j\right)^2,\\
+ \sum_{i=1}^N d_i m_i&=q_0(t)-q_L(t)\le .33^{-2}<9.2 .
+ \end{aligned}
+ \label{eq:gram-sum}
+\end{equation}
+
+\subsection{Transfer to the measured household flows}
+
+First omit the common linear term, writing
+$\widetilde F=(c,J/(4c),1/(40c^2))$. At $s<T$ define
+\[
+ b(c)=\frac{c^3+J_s k_s c}{2D_s B_s},\qquad
+ h_1(c)=\frac{c^3}{2D_s},\qquad h_2(c)=\frac{J_s c}{8D_s}.
+\]
+The three secants of $\widetilde F$ on interval $i$ are $M_i$
+times $\operatorname{av}_i h_1$, $-\operatorname{av}_i h_2$
+and $-1/(40D_s)$, respectively. The signs follow from taking the
+secants in increasing wealth and thus decreasing marginal utility.
+
+By Appendix~\ref{app:household}, on this wealth range
+\[
+ .33\le c\le (2.12+1.054L)\sqrt{D_*}/4<.34L .
+\]
+For $h=h_1,h_2$, both $h$ and $B_s b-h$ are nonnegative and
+nondecreasing in $c$ on this range. For $h_1$ the difference is
+$J_s k_s c/(2D_s)$. For $h_2$ in employment use
+$c^2+k_s\ge .33^2+.149>1/4$ in the difference and
+$3c^2+k_s>1/4$ in its derivative. In unemployment $h_2=0$.
+Averaging on ordered intervals therefore yields
+\[
+ 0\le\operatorname{av}_i h\le B_s b_i,\qquad
+ 0\le \operatorname{av}_{i+1}h-\operatorname{av}_i h
+                         \le B_s(b_{i+1}-b_i).
+\]
+Join the origin to the points $(b_i,\operatorname{av}_i h)$ in
+order by straight lines. Equal horizontal coordinates give equal
+vertical coordinates and the zero-length segments can be dropped.
+Take the slope on each interval open at the left and closed at the
+right as a kernel in $v$, and set it to zero after $b_N$. These
+finitely many random intervals and slopes are measurable, with a
+zero default at a vanishing denominator. Include the minus sign for
+$h_2$. Each kernel integrates against $U_i$ in $v$ to give the
+corresponding secant for every $i$. Its squared norm in $v$ is at
+most
+\[
+ B_s^2 b_N\le B_*D_*(.34L)\big((.34L)^2+.238\big)/2<2.76^2.
+\]
+For the last coordinate put $b_* = .33^3/(2D_* B_*)$. Since
+$b_i\ge b_*$, the kernel
+$-1_{\{0<v\le b_*\}}/(40D_s b_*)$ gives the correct secants.
+Its norm is at most $D_* /(40\sqrt{b_*})<2.76$.
+Cauchy's inequality in $v$ followed by integration over flow time
+and innovations now gives
+\begin{equation}
+ \left\|\sum_i w_i
+    \frac{\widetilde F^{(k)}(x_i)-\widetilde F^{(k)}(x_{i-1})}{d_i}
+ \right\|\le 2.76\left\|\sum_i w_iU_i\right\|_{\mathcal H}.
+ \label{eq:secant-transfer}
+\end{equation}
+Including the extra terminal squared norm on the right can only
+increase this bound.
+
+\paragraph{Passage to measures.}
+Taking a partition containing any single interval $[x,y]$ and
+using only its secant in \eqref{eq:secant-transfer} gives
+\[
+ \|\widetilde F^{(k)}(y)-\widetilde F^{(k)}(x)\|
+ \le2.76\sqrt{(y-x)(q_x(t)-q_y(t))}
+ \le2.76\sqrt{9.2(y-x)}.
+\]
+Thus the piecewise affine interpolants converge uniformly as
+Hilbert-valued functions when the mesh tends to zero. In particular
+all the integrals below are Bochner integrals. For a coordinate, its
+interpolant is its value at zero plus the sum of its successive secants
+times $\min(x,x_i)-\min(x,x_{i-1})$. Integration against $\lambda$
+eliminates the constant and gives the secant weights
+$w_i=P(x_i)-P(x_{i-1})$. This identity holds at every $x$, including
+both endpoints. Their partial sums are $P(x_i)$. By
+\eqref{eq:gram-sum},
+\[
+ \left\|\sum_i w_i U_i\right\|_{\mathcal H}^2
+ \le H_P^2\sum_i(m_i-m_{i+1})x_i
+ =H_P^2\sum_i d_i m_i\le 9.2 H_P^2 .
+\]
+Use \eqref{eq:secant-transfer} and take the limit, justified by
+finite total variation of $\lambda$. Finally the linear correction
+to the consumption coordinate integrates to $-\tau P(L)$, of norm
+at most $.264|P(L)|$ since $T-t\le1$. This proves
+\eqref{eq:prefix-integral}. On the same range every coordinate of
+$F$ is bounded in absolute value by $3$, by the bounds on $c$,
+$1/c$ and $\tau$.

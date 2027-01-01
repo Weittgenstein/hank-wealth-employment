@@ -1,0 +1,257 @@
+\section{From separated equilibrium paths to information bounds}
+\label{app:packing}
+
+We now prove \eqref{eq:compact-lower}. We use two properties of
+Appendix~\ref{app:contact}. For every integer $k\ge1$ the map
+$\theta\mapsto m^0_{k,\theta}$ on $[-1,1]^k$ is affine and
+continuous for both Wasserstein topologies. For each target $g$
+individually, \eqref{eq:compact-separation} gives a separation of
+the paths in the same public innovation space, with the same
+$b_*>0$ for every $k$. The wealth marginal and the type moments
+through order two are constant on this entire construction. Revealing
+those data to the receiver therefore leaves the argument unchanged.
+
+Consider any fixed list of $d\ge0$ Borel functions of wealth and type
+integrable under $\bar m=m^0_{k,0}=m^1_{k,0}$, independent of $k$.
+Their integrals are public at these particular benchmark values.
+This includes type moments of any fixed finite order and counts in
+prescribed bins. Conditional integrals can be rescaled by type shares.
+For a given $k$, retain a parameter $\theta$ only if \emph{both}
+$m^0_{k,\theta}$ and $m^1_{k,\theta}$ satisfy all these equalities.
+Denote the resulting classes over all $k$ by $\mathcal P^d_{\rm low}$
+and $\mathcal P^d_{\rm high}$, suppressing the list in the notation.
+
+\begin{proposition}[Public statistics at the benchmark]\label{prop:benchmark}
+\normalfont
+Under either protocol, for each target separately,
+\begin{equation}
+ \mathcal E_g(\mathcal P^d_{\rm low};q,B)
+      \ge c(1+d+q+B)^{-2} .
+ \label{eq:public-controls}
+\end{equation}
+The constant is independent of the list and of $d,q,B$. Both
+restricted classes remain compact and the allowed perturbations
+are still exact translates. One can choose $d$ bounded continuous
+integrands for which the corresponding upper bound holds. For
+$d=0$ this gives \eqref{eq:compact-lower}.
+\end{proposition}
+
+All laws are dominated by $2\bar m$ since the perturbation in each
+type is bounded by the unperturbed component. The restrictions are
+homogeneous linear equations on the parameter, even for discontinuous
+integrands. Thus we work on
+\[
+ K=H\cap[-1,1]^k,\qquad H\subset\mathbb R^k\text{ a linear space},
+ \qquad h=\operatorname{codim}H\le2d,\quad p=k-h .
+\]
+Each $K$ is compact. The uniform limit as $k$ increases is still
+$\bar m$, which satisfies all equations. This proves compactness
+of the two classes without any weak continuity assumption on the
+additional integrals.
+
+For the upper bound choose as tests $1_{\{j=U\}}\min(a,r_i)$
+at the $d$ internal nodes of the equal partition of $[s^2,2s^2]$.
+For a retained low law the difference from $\bar m$ in this capped
+total as a function of the cap vanishes at all nodes, endpoints
+included, and outside this interval by mass and mean cancellation.
+Its derivative is Lipschitz with a uniform constant for fixed $s$
+by the density bound. Hence the function is $O((1+d)^{-2})$ by
+linear interpolation. The employed difference is the negative of
+the unemployed difference since the whole wealth marginal is fixed.
+In \eqref{eq:wealth-coordinate} the relevant cap is $28w^2$ and
+$w\ge s/\sqrt{28}$ whenever the difference is nonzero. Equations
+\eqref{eq:profile-stability} and \eqref{eq:forward} therefore give
+this same error order using $\bar m$ as the proxy. Take the better
+of this bound and the ordinary $O((1+q+B)^{-2})$ upper bound to obtain
+the claimed order. A redundant list need not attain this improvement.
+
+\subsection{Turning separation into a lower bound}
+
+Set $k=2048(1+d+q+B)$ unless specified otherwise.
+Fix $g\in\{\pi,C,\mu\}$. Write $G(\theta)=g(m^0_{k,\theta})$ as an
+element of $L^2(dt\,d\Pr^0)$ over the full year. We allow the receiver
+to observe all future innovations when forming a report. The initial
+record is still made before these innovations. Condition on all random
+seeds, including any private ones. A transcript then determines one
+function of time and innovations. Call the report a hit at $\theta$
+if its distance to $G(\theta)$ in this space is strictly less than
+\[
+ a_k=\frac{b_*}{2k^2}.
+\]
+A report outside $L^2$ cannot hit. By the triangle inequality two
+hits with the same report are at Euclidean distance at most
+$r_0=\sqrt{k}/8$ in parameter space. The hit criterion integrates
+over the entire innovation law, even when the report uses future
+innovations.
+
+The true paths admit jointly measurable versions by
+Appendix~\ref{app:continuation}. Hit events are measurable by the common
+reporting rule and Tonelli's theorem for the squared error. For either
+protocol we exhibit a prior independent of the seeds such that the
+probability of a hit is at most $1/2$ at every fixed seed. Integrating
+over the seeds then gives
+\begin{equation}
+ \sup_{\theta\in K}E\int_0^1|\widehat g_t-G_t(\theta)|^2\,dt
+ \ \ge\ \frac{a_k^2}{2}=\frac{b_*^2}{8k^4}.
+ \label{eq:packing-risk}
+\end{equation}
+The two protocols require different priors.
+
+\subsection{A common record for many separated populations}
+
+\begin{proposition}[Packing one continuous fiber]\label{prop:cube-packing}
+\normalfont
+Let $k\ge2048$, $h\le k/1024$ and $0\le D\le k/2048$ be integers.
+For any such section $K$, every continuous $F:K\to\mathbb R^D$
+has a fiber containing more than $2^{k/3-1}$ points at pairwise
+distances greater than $r=\sqrt{k}/7$.
+\end{proposition}
+
+For use here and below let $V_j(R)$ be the volume of a Euclidean
+$j$-ball of radius $R>0$. With $\pi_{\rm circ}$ the circle constant,
+$V_0(R)=1$ and
+\[
+ V_j(R)\le(2\pi_{\rm circ}\mathrm e R^2/j)^{j/2}\quad(j\ge1).
+\]
+Integrate $\exp(-j|x|^2/(2R^2))$ over $\mathbb R^j$ and use its
+lower bound on the ball. Among parallel sections of the cube the
+central one has largest volume. Indeed the midpoint set of opposite
+sections is in $K$, so apply Brunn--Minkowski in $H$ after translation.
+The orthogonal projection onto $H^\perp$ is in a ball of radius
+$\sqrt k$. Consequently
+\begin{equation}
+ |K|_p\ge 2^k/V_h(\sqrt k)\ge2^{k-k/128}.
+ \label{eq:section-volume}
+\end{equation}
+Here $|K|_p$ is Lebesgue volume in orthonormal coordinates on $H$.
+For $h>0$ use $(18k/h)^{h/2}\le (18\cdot1024)^{k/2048}\le2^{k/128}$
+by monotonicity on the stated range.
+
+Transport standard Gaussian measure on $H$ to the same measure
+conditioned on $K/2$. This convex set has nonempty relative interior.
+Its normalized indicator is log concave, so Caffarelli's contraction
+theorem in the form of \cite[Theorem 1]{FGP} gives a $1$-Lipschitz
+transport. The convex potential added to the Gaussian exponent is
+constant on $K/2$ and $+\infty$ outside. By continuity and full
+support the transport takes values in $K/2$ everywhere. Dilating
+the output by two gives a $2$-Lipschitz map $U:H\to K$ with image
+law $\nu$ of density proportional to $\exp(-|x|^2/8)$ on $K$.
+
+For $D>0$ apply Gromov's Gaussian waist inequality in
+\cite[Theorem 1.1]{Klartag} to $F\circ U$. A fiber has a closed
+$r/2$-neighborhood of Gaussian measure at least the standard
+$D$-dimensional Gaussian probability of the ball of radius $r/2$.
+By the second moment this is at least $1-4D/r^2>1/2$. For $D=0$
+use the whole space. The corresponding fiber in $K$ therefore
+has an $r$-neighborhood of $\nu$-probability greater than $1/2$.
+
+Take a maximal subset of that compact fiber at pairwise distances
+strictly above $r$. Its balls of radius $2r$ cover the neighborhood.
+Each has probability at most
+\[
+ \frac{\mathrm e^{k/8}V_p(2r)}{|K|_p}
+ \le 2^{k/4+k/128}\left(\frac{\sqrt{18k/p}}7\right)^p
+ < 2^{-k/3}.
+\]
+Indeed $p\ge .99k$, $\mathrm e<4$, $\sqrt{18k/p}/7<5/8$ and
+$(5/8)^3<1/4$. This proves the proposition.
+
+\paragraph{Application to simultaneous statistics.}
+The deterministic record restricted to these
+populations is a continuous $q$-vector. By
+Proposition~\ref{prop:cube-packing}, a single record is shared by at
+least $2^{B+2}$ parameters with pairwise distances greater than $r_0$.
+Use the uniform prior on that many such parameters. It may depend
+on the deterministic record map. At fixed seeds, fewer than $2^{B+1}$
+bit strings of lengths zero through $B$ are possible. Each gives one
+report and hence at most one hit. Thus \eqref{eq:packing-risk} holds.
+This reasoning also applies to any deterministic record, even a
+discontinuous one, once such a set in one fiber is known.
+
+\subsection{Adaptive linear information with interleaved bits}
+
+Use the uniform prior on the section $K$.
+Fix all seeds and a string of at most $B$ bits. Simulate the receiver
+by feeding it the successive bits of this string whenever it requests
+one. Use a default report if a requested bit is missing. Allow this
+simulation at every parameter, regardless of which string the sender
+would actually supply. The public schedule is determined at every
+step by past answers, bits and the fixed seed. Thus the true hit set
+is covered by the union of the simulated hit sets over all strings.
+There is no additional factor counting ways to interleave the actions.
+
+At a fixed transcript the next integral is an affine function
+$c+\langle v,\theta\rangle$ of $\theta$, including for conditional
+type laws since type shares are fixed. The coefficients are Borel
+functions of the preceding record and seed. To obtain them, evaluate
+at zero and the $k$ coordinate vectors in the original cube. Even
+outside $H$ these vectors define fixed laws for evaluating a kernel.
+Project the resulting coefficient onto $H$ and use fixed orthonormal
+coordinates there for the remainder of the simulation. Each evaluation integrates a
+jointly Borel kernel against a fixed probability law, with the choice
+of that law among the joint and conditional laws also Borel. Truncation
+followed by pointwise convergence handles bounds depending on the
+record. Use default actions on unused histories.
+
+\paragraph{Reduction to orthogonal projections.}
+For the fixed string and seed, simulate the linear questions with
+$q$ unit projections
+\[
+ t_i=\langle u_i(t_1,\ldots,t_{i-1}),\theta\rangle,\qquad
+ 1\le i\le q,
+\]
+orthogonal along each realized sequence. Suppose the previous actions
+have been reconstructed. Run the intervening bit requests until the
+next query or stop. For a new coefficient $v$, let $v_\perp$ be its
+residual after projection onto the span of the past directions.
+Use $u_i=v_\perp/|v_\perp|$ when $v_\perp\ne0$. The original answer is
+\[
+ c+\sum_{j<i}\langle v,u_j\rangle t_j+|v_\perp|t_i .
+\]
+For a zero residual or after stopping take instead the first standard
+basis vector with nonzero residual and normalize its residual. This
+supplies additional information that can be ignored. The same finite
+coordinate procedure completes the list to an orthonormal basis,
+measurably for every history. The induction works since $q<p$ and
+the total number of actions before stopping is bounded.
+
+\paragraph{Volume in the projected coordinates.}
+For each $t\in\mathbb R^q$ let
+$x(t)=\sum_{i=1}^q t_i u_i(t_1,\ldots,t_{i-1})$, and write $U(t)$
+for the matrix of the remaining $p-q$ basis vectors as columns.
+For every nonnegative Borel $f$ on $\mathbb R^p$,
+\begin{equation}
+ \int_{\mathbb R^p} f(\theta)\,d\theta
+  =\int_{\mathbb R^q}\int_{\mathbb R^{p-q}}
+        f\big(x(t)+U(t)z\big)\,dz\,dt .
+ \label{eq:adaptive-slices}
+\end{equation}
+First split Lebesgue measure along the fixed direction $u_1$ and
+its orthogonal complement. Given the first $i-1$ coordinates, the
+$i$th direction is fixed in the current residual space. The next
+orthogonal splitting there preserves volume. Iteration proves
+\eqref{eq:adaptive-slices} by Tonelli, since all coordinate choices are
+Borel. No derivative in a previous answer is required. For $q=0$
+the outer integral is evaluation at the empty vector.
+
+Use as $f$ the indicator of the simulated hits inside $K$.
+Only $|t|\le\sqrt{k}$ can contribute by orthogonality. On a fixed
+slice all reconstructed answers and the report are identical.
+Thus the hit set in the $z$ coordinates has diameter at most $r_0$,
+since $U(t)$ is an isometry. Its volume is at most $V_{p-q}(r_0)$
+by centering a ball at any one hit when nonempty. The bound is uniform,
+so no measurable choice of center is needed. Summing over strings
+bounds the hit probability by
+\[
+ 2^{B+1}\frac{V_q(\sqrt{k})V_{p-q}(\sqrt{k})}{|K|_p}\,8^{-(p-q)}
+ \le 2^{B+1+k/128}
+   (\pi_{\rm circ}\mathrm e\, k/p)^{p/2}8^{-(p-q)}
+ < 2^{-k/2}.
+\]
+The first inequality uses \eqref{eq:section-volume}, $2^{-k}\le 2^{-p}$
+and $p^p/(q^q(p-q)^{p-q})\le 2^p$ by binary entropy, with $0^0=1$.
+For the last use $\sqrt{\pi_{\rm circ}\mathrm e\, k/p}<4$ and
+$B+1+3q\le3k/2048$. Thus \eqref{eq:packing-risk} holds under a
+prior independent of the strategy. Taking square roots proves
+\eqref{eq:public-controls} in both protocols. In particular the pathwise tests used to prove separation
+in Appendix~\ref{app:contact} are never supplied to the receiver.

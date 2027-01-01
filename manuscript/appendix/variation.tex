@@ -1,0 +1,143 @@
+\section{Uniform response of constrained households}\label{app:variation}
+
+We bound the outside update $z^{c\prime}$ even at an initial atom
+on the borrowing constraint. The proof compares two optimal plans
+in a common feasible set and never differentiates a hitting time.
+
+Fix one initial label in $O$, including its scale $\chi$, and the
+same public and private innovations. Subscripts $1,2$ index the
+two environments induced by trial inputs at distance at most one.
+The variables $c_i$ in this appendix are the \emph{output} consumptions
+at those environments. Put $\Delta g=g_1-g_2$ and
+\[
+ v_i=c_i/\chi,\quad x_i=a_i/(\chi B_i),\quad
+ y_i=H_{i,T}/\chi,\quad
+ B_i U_i=(c_i-L_{j,i}-1_E k_i/c_i)/\chi .
+\]
+Each discounted expenditure satisfies $x_i=a_t/\chi-\int_t^\cdot U_i
+\ge0$. Test \eqref{eq:household-vi} in each direction against the
+other expenditure. The extended problem allows these tests, and the
+gradients are evaluated at true optima. Scaling both the objective
+and the expenditure direction by $\chi$ gives
+\[
+ 0\le E\int_t^T \Delta(D/v^2)\Delta U\,ds
+       +E[\Delta(16D_T/y^2)\Delta x_T] .
+\]
+Define
+\begin{align*}
+ \gamma&=(v_1+v_2)/(v_1^2v_2^2),\qquad
+ \beta=16(y_1+y_2)/(y_1^2y_2^2),\qquad w=1+1_E k_1/(c_1c_2),\\
+ S_0&=(\Delta L_j+1_E\Delta k/c_2)/\chi,\qquad
+ S=S_0+\Delta B\,U_2 .
+\end{align*}
+Here $\gamma$ is a secant coefficient local to this calculation.
+Then $B_1\Delta U=w\Delta v-S$ and
+$\Delta y=B_{1,T}\Delta x_T+\Delta B_T x_{2,T}$. Substitution gives
+\begin{equation}
+\begin{aligned}
+ Q^2&=E\int_t^T (D_1/B_1)\gamma w(\Delta v)^2\,ds+
+          E[D_{1,T}\beta B_{1,T}(\Delta x_T)^2]\\
+ &\le E\int_t^T\left[
+      (D_1/B_1)\gamma S\Delta v+
+      \frac{\Delta D}{B_1v_2^2}(w\Delta v-S)\right]ds\\
+ &\qquad+E\left[\left(\frac{16\Delta D_T}{y_2^2}
+             -D_{1,T}\beta\Delta B_T x_{2,T}\right)\Delta x_T\right].
+\end{aligned}\label{eq:outside-energy}
+\end{equation}
+
+\paragraph{Coercivity and income.}
+The identity $\gamma(\Delta v)^2=(v_1+v_2)(\Delta(1/v))^2$
+and $D_1/B_1\ge.95$ give
+$Q\ge q_0\|\Delta z^{c\prime}\|_2$. Use the following constants.
+\[
+\begin{array}{c|cccc}
+ &q_0&A_*&m_0&v_0\\ \hline
+ \chi=1&1.21&4.44&1/1.062&.363\\
+ \chi>1&1.08&2.90&0&.62
+\end{array}
+\]
+Indeed for $\chi=1$ the factor $(v_1+v_2)w$ in employment is at
+least $4\sqrt{.149}$ by the arithmetic-geometric mean inequality.
+In unemployment divide $.66$ by $\lambda_U^2$ for the corresponding
+bound in the inverse coordinate. For $\chi>1$ use $2\cdot.62$
+in both types. In employment $\sqrt{\gamma/w}\le A_*$, by
+$\gamma/w=(1/v_1+1/v_2)/(v_1v_2+k_1/\chi^2)$.
+Use $2/[.363(.363^2+.149)]$ or $2/.62^3$ for its square.
+In either type $\sqrt{\gamma/w}\le\sqrt{2/.33^3}<7.47$.
+
+In unemployment $S_0=0$. For workers compare, at the same actual
+$c_2$, the function
+\[
+ (C-r-ub)/e+k(1/c_2-A/e).
+\]
+Along the segment of public inputs $(C,A,R)$, holding $z$ fixed,
+its $A$ derivative is $-k(3/(Ac_2)-2/e)$. Its sign may change.
+The other derivatives use $|\partial_R\log Y|\le.802$.
+Since $m_0\le1/c_2\le1/v_0$ and $\chi\ge1$, we have
+\begin{align*}
+ b_k&=\max\{1/v_0-1.395/e,\ 1.526/e-m_0\},\\
+ b_A&=\max\{3/(1.395v_0)-2/e,\ 2/e-3m_0/1.526\},\\
+ \|S_0\|_2&\le I=(d_C+P)/e+
+  3\cdot.238 b_k(d_C/.703+.802P)+.238 b_A d_A .
+\end{align*}
+In particular the variation of payroll here carries the denominator
+$\chi c_2=\chi^2 v_2$. The lower endpoint $m_0=0$ allows arbitrarily
+large actual consumption.
+
+\paragraph{Discount factors.}
+For $J_s=\int_t^s|\Delta R_v|\,dv$ the triangular kernel and the
+mean value bound on exponential factors give
+\[
+ \|J\|_2\le.708P,\qquad \|J_T\|_2\le P,\qquad
+ |\Delta D|\le D_*J,\qquad |\Delta B|/B_2\le D_*^2J .
+\]
+The bound $|B_2U_2|\le1.062$ gives
+$\|\Delta B\,U_2\|_2\le.76P$. Apply Cauchy's inequality against
+the two squared terms of $Q^2$. The first term on the right of
+\eqref{eq:outside-energy} costs at most
+$(A_*I+7.47\cdot.76P)Q$.
+The flow discount, terminal discount and terminal wealth conversion
+terms have respective coefficients on $PQ$ bounded by
+\[
+ .708D_*\sqrt{\frac{D_*(1+.238/.363^2)1.062^2}{2\cdot.33^3}},
+ \qquad
+ \frac{4D_*^{3/2}\cdot4.24}{1.5\sqrt3},\qquad
+ \frac{4D_*^{5/2}\sqrt{2\cdot4.24}}{1.5} .
+\]
+Indeed
+\[
+ \frac1{v_2^2\sqrt\gamma}=\frac{v_1}{v_2\sqrt{v_1+v_2}},\qquad
+ \frac{16}{y_2^2\sqrt\beta}=\frac{4y_1}{y_2\sqrt{y_1+y_2}},\qquad
+ \sqrt\beta B_{2,T}x_{2,T}\le\frac{4\sqrt{y_1+y_2}}{y_1} .
+\]
+Use $1.5\le y_i\le4.24$. The displayed coefficients sum to less
+than 20. The remaining cross term has absolute expectation bounded
+by $.708 D_*P(I+.76P)/.33^2$. Consequently
+\[
+ Q^2\le[A_*I+(7.47\cdot.76+20)P]Q+6.55P(I+.76P) .
+\]
+The two rows of the table give $I\le2.7022284,2.4382243$,
+respectively. Substituting the positive root yields
+$\|\Delta z^{c\prime}\|_2/K\le.9008072,.6309441$ in that order.
+These substitutions are also checked in \texttt{response} in the
+domain calculation. The bound is uniform in the label.
+
+For arbitrary input distance multiply $d_C,d_A,P$ in the last
+estimates by that distance. Both sides scale quadratically in
+the differences. In particular for input distance $d_0$ and
+$z_0=\|\Delta z^{c\prime}\|_2/K$ the following weaker inequalities
+suffice for contraction.
+\[
+\begin{array}{c|cc}
+ &\text{coercivity}&\text{energy}\\\hline
+ \chi=1&14.52 z_0\le Q&Q^2\le13.03d_0 Q+.72 d_0^2\\
+ \chi>1&12.96 z_0\le Q&Q^2\le8.11d_0 Q+.65 d_0^2 .
+\end{array}
+\]
+These use only the rational bounds on $I$ and the coefficients above.
+The same argument applies to any two public
+environments in the box with identical public factor path, replacing
+$d_C,d_A,P$ by the actual norms of their differences in $C,A,R$.
+This gives a uniform Lipschitz estimate for the outside update at
+frozen public inputs. It will be used even when the population split
+changes.

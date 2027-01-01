@@ -1,0 +1,208 @@
+{
+  "B0": {
+    "checks": [
+      "verification17/domain/bounds.py",
+      "verification17/poollean/Pool.lean",
+      "verification17/pool/bounds.py",
+      "verification17/pool/localize.py",
+      "verification15/ceiling.py",
+      "verification15/osgood.py",
+      "verification17/domain/identities.py",
+      "verification17/pool/checks.py",
+      "aggregation/Annual.lean",
+      "aggregation/pareto.py"
+    ],
+    "proofs": [
+      "manuscript/appendix/extended.tex",
+      "manuscript/appendix/household.tex",
+      "manuscript/appendix/variation.tex",
+      "manuscript/appendix/pool.tex",
+      "manuscript/appendix/comparison.tex",
+      "manuscript/appendix/continuation.tex"
+    ],
+    "requires": [],
+    "scope": "Either mandate, weighted outside charge, finite mean wealth, Osgood candidate class. Continuous dependence, public restart and persistence of moment orders. W2 path continuity requires W2 starts.",
+    "title": "Annual equilibrium with borrowing and unbounded tails",
+    "coverage": {
+      "verification17/pool/localize.py": "Only opening() supplies the initial reconstruction. Use domain/bounds.py for the extended envelopes.",
+      "verification15/ceiling.py": "Shared initial scalar ceilings through the coarse price box only. The later interior iteration is historical.",
+      "verification15/osgood.py": "Scalar margins and finite examples only. Divergence and the comparison are analytic.",
+      "verification17/poollean/Pool.lean": "Use the shifted feedback estimate on finite lists and the improved scalar damping bound. Energy estimates in this file concern the historical two bands.",
+      "aggregation/Annual.lean": "Both outside scales. Conditional on the stated bounds, complete metric space and self-map.",
+      "aggregation/pareto.py": "Scalar inequalities after the analytic survival integrations."
+    }
+  },
+  "B0P": {
+    "checks": [
+      "verification17/spread/spread.py"
+    ],
+    "proofs": [
+      "manuscript/appendix/contrast.tex"
+    ],
+    "requires": [
+      "B0"
+    ],
+    "scope": "Two interior triangular populations at date zero, either mandate and any finite public start. No use of separate OU quadrature.",
+    "title": "Initial inflation contrast",
+    "coverage": {
+      "verification17/spread/spread.py": "opening(), solve for the two signs, contrast(). The independent controls test uses a finite example. The extra initial() calculation is unused."
+    }
+  },
+  "B0S": {
+    "checks": [
+      "verification17/stability/bounds.py",
+      "verification18/stability/check.py",
+      "aggregation/Mixtures.lean"
+    ],
+    "proofs": [
+      "manuscript/appendix/forward.tex",
+      "manuscript/appendix/reverse.tex"
+    ],
+    "requires": [
+      "B0"
+    ],
+    "scope": "Finite first moments at any common start. Forward component bounds, reverse joint norm and the geometry of mixtures. No componentwise reverse inequality.",
+    "title": "Frozen household responses and equilibrium flows",
+    "coverage": {
+      "aggregation/Mixtures.lean": "Ordered-field transfer and segment inequalities conditional on the five trial and household inequalities, linear frozen readings and common public norm."
+    }
+  },
+  "B1": {
+    "checks": [
+      "verification17/annual/bounds.py",
+      "aggregation/Gram.lean",
+      "aggregation/Margins.lean",
+      "aggregation/profile.py"
+    ],
+    "proofs": [
+      "manuscript/appendix/rich.tex",
+      "manuscript/appendix/secants.tex",
+      "manuscript/appendix/recovery.tex",
+      "manuscript/appendix/limits.tex"
+    ],
+    "requires": [
+      "B0",
+      "B0S"
+    ],
+    "scope": "Same initial employment shares and total debt. One bounded coordinate per wealth, first moments, all common starts. With no later prices and free innovations the receiver solves an admissible proxy exactly. The continuous extension at missing mean is a limit of flows only.",
+    "title": "One-time information upper bound",
+    "coverage": {
+      "verification17/annual/bounds.py": "Derivative bounds and replicated kernel margins. The earlier weighted record and cost calculation are separate.",
+      "aggregation/Gram.lean": "Arbitrary signed quadratic forms and prefix envelopes. The stochastic pairing and kernel transfer remain analytic.",
+      "aggregation/Margins.lean": "Real shifted consumption and numerical complex margins only.",
+      "aggregation/profile.py": "Rational margins and finite regressions. No verification of limits, all branches or measurable selection."
+    }
+  },
+  "B1N": {
+    "checks": [
+      "aggregation/Noise.lean",
+      "aggregation/profile.py"
+    ],
+    "proofs": [
+      "manuscript/appendix/noise.tex"
+    ],
+    "requires": [
+      "B0",
+      "B0P",
+      "B0S",
+      "B1",
+      "B2"
+    ],
+    "scope": "Both annual domains. No bits. Unit sensitivity to maximum conditional total variation or [0,1] queries. At each law noisy answers are Borel in seed and transcript. Lower bound proportional to noise and upper bound by noise plus inverse squared budget. The extra sharp exact-data term uses B2 separately. Independent household sampling with possible contamination has matching bounds without B2.",
+    "title": "Measurement precision and household sampling",
+    "coverage": {
+      "aggregation/Noise.lean": "Finite interaction, deterministic imitation oracles and a chain argument for the risk floor. Normalization, the population segment and joint path interpretation are analytic.",
+      "aggregation/profile.py": "Numerical margins for inverse readings and selected noise levels only."
+    }
+  },
+  "B2": {
+    "checks": [
+      "verification17/trace/Trace.lean",
+      "verification17/direction/Direction.lean",
+      "aggregation/Gram.lean",
+      "aggregation/arrival.py",
+      "aggregation/Margins.lean"
+    ],
+    "proofs": [
+      "manuscript/appendix/regularity.tex",
+      "manuscript/appendix/clock.tex",
+      "manuscript/appendix/contact.tex",
+      "manuscript/appendix/packing.tex"
+    ],
+    "requires": [
+      "B0P",
+      "B0",
+      "B1",
+      "B0S"
+    ],
+    "scope": "Both P2 and P1 information domains with W2 and W1 respectively. Full year. Inflation, consumption and mean inverse squared consumption separately. Two distinct information protocols. No attribution of the rate solely to the constraint. Jointly Borel kernels. Scheduling is determined by the seed and the public transcript. Compact lower bound with a uniform cost for additional integrals fixed at the common benchmark under both translations. Sign only for an event-restricted integrated product.",
+    "title": "Sharp minimax rate on the extended domain",
+    "coverage": {
+      "aggregation/arrival.py": "Scalar inequalities and the cubic derivative of the cell polynomial. Transport and measure arguments are analytic.",
+      "aggregation/Gram.lean": "Finite Gram inequality and supporting slope from three values. Convexity of the equilibrium marginal and its value expansion are analytic.",
+      "verification17/trace/Trace.lean": "Root coefficient, velocity correction to the drift and quotient cancellation only. The current slope estimate uses convexity.",
+      "verification17/direction/Direction.lean": "Conditional price and signal inequalities. The stochastic tests and integrated product sign are analytic.",
+      "aggregation/Margins.lean": "Affine moment transfer only."
+    }
+  },
+  "B3": {
+    "checks": [
+      "aggregation/Margins.lean",
+      "verification18/stability/check.py"
+    ],
+    "proofs": [
+      "manuscript/appendix/tail.tex"
+    ],
+    "requires": [
+      "B0P",
+      "B0",
+      "B1",
+      "B0S",
+      "B2"
+    ],
+    "scope": "Two translated families at the same fixed governance and public start. Wealth marginal, typed moments through two, and a positive contact lower bound agree. The fast upper allows arbitrary admissible finite-first-moment tails above a common joint low block. No free infinite moment sequence or counterfactual removal of the constraint.",
+    "title": "Location of uncertainty at a fixed wealth marginal"
+  },
+  "B4": {
+    "checks": [
+      "aggregation/profile.py",
+      "aggregation/arrival.py"
+    ],
+    "proofs": [
+      "manuscript/appendix/protocols.tex"
+    ],
+    "requires": [
+      "B0",
+      "B0S",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "scope": "P2 and P1 domains and the compact low class. Deterministic batches of continuous readings followed by B bits, or b bits selecting one fixed simultaneous vector from a menu then B bits. Exact answers. Public integral refinement on the restricted low class. The separate shared-seed result permits a null set per law. Checks are upstream only.",
+    "title": "Batches, menu choice and random continuous readings"
+  },
+  "B5": {
+    "checks": [
+      "aggregation/Caps.lean",
+      "aggregation/Gram.lean",
+      "aggregation/arrival.py"
+    ],
+    "proofs": [
+      "manuscript/appendix/smooth.tex"
+    ],
+    "requires": [
+      "B0",
+      "B0S",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "scope": "Fixed M>0 and normalized concave modulus omega of the two conditional densities below .95. Both annual domains, either B2 protocol, each of the three individual targets. Uniform order n^(-2) omega(1/n) for n=1+q+B. Fixed singular parts are also allowed in the upper bound. The lower construction rescales fresh cubes and retains uniform contact.",
+    "title": "Regularity of low-wealth densities and sharp recovery rates",
+    "coverage": {
+      "aggregation/Caps.lean": "For every length, quadratic extrapolation, residue separation and diameter at each threshold. Analytic inputs include the first nodes, Taylor error, the mesh and passage to all caps.",
+      "aggregation/Gram.lean": "Upstream signed sums only.",
+      "aggregation/arrival.py": "Upstream scalar checks only."
+    }
+  }
+}

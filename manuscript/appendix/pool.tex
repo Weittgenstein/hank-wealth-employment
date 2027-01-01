@@ -1,0 +1,362 @@
+\section{The central households and market clearing}\label{app:pool}
+
+We complete the fixed point of Appendix~\ref{app:extended} for
+either mandate. The obstacle in updating terminal wealth is that
+the employed households finance the transfer to the unemployed.
+A change in aggregate spending affects the transfers to workers.
+This redistribution acts through a nonorthogonal operator. We bound
+its quadratic form before damping the update. A separate
+argument shows that the auxiliary constraints on terminal wealth
+leave every household's budget intact at the solution.
+
+\subsection{The raw budget and the projection}
+
+Keep the groups $G,O$ fixed at the starting date $t$. All population
+integrals below include the private histories given the public path
+and retain the original population weights. On $G$ use the input
+consumption from the conditional marginal formula. Integrate the
+budget at these inputs, writing $x_s=H^r_s-2.5$ for the resulting
+wealth deviation and $X^r=H^r_T$. Since $L_U=b$, we have
+\begin{equation}
+ \begin{aligned}
+ \frac{d x_s}{ds}&=r_s x_s+f_s,\qquad x_t=H_t-2.5,\\
+ f_U&=r+b-c,\qquad
+ f_E=\frac{C-u(r+b)}{e}-c+k(1/c-A/e).
+ \end{aligned}
+ \label{eq:pool-budget}
+\end{equation}
+Here $e=.9$, $u=.1$, and the currently applicable type determines $f$.
+Use the joint $L^2$ projection $\Pi$ on terminal variables in $[l,h]$
+on $G$ satisfying \eqref{eq:projected-mean}. The update is
+\begin{equation}
+ X'=\Pi\big((3X+X^r)/4\big).
+ \label{eq:pool-update}
+\end{equation}
+
+\paragraph{A bound also valid at frozen prices.}
+At any public environment in the stated bounds, even a trial
+terminal wealth in $[2.04,2.93]$ gives consumption in $[.509,.734]$
+by $D_{s,T}^{\pm1}\le D_*$. Therefore $f_-\le f\le f_+$ with
+\begin{align*}
+ f_-&=\min\left\{.378-.734,\
+   \frac{.603-u\cdot.390}{e}-.734+.238(1/.734-1.526/e)\right\},\\
+ f_+&=\max\left\{.390-.509,\
+   \frac{.634-u\cdot.378}{e}-.509+.238(1/.509-1.395/e)\right\}.
+\end{align*}
+The respective parentheses multiplying $.238$ are negative and
+positive. Since $f_-\le-.300$ and $f_+\ge.047$, the starting band
+$I_t$ and the integrating factor in \eqref{eq:pool-budget} imply
+\[
+ 2.04<2.5+B_*(f_--.05)\le H_s^r
+        \le 2.5+B_*(.13+f_+)<2.93 .
+\]
+For instance the upper deviation is at most
+$\exp(.052s)(.13+.047t+f_+(s-t))$. This proves
+$|H_s^r-2.5|<.55$ for every input used in \eqref{eq:pool-update}.
+
+This wider interval also gives a single household construction at
+frozen prices, useful when changing the initial law. On that interval
+the raw terminal map is a contraction in essential supremum norm.
+Indeed consumption is increasing and positively homogeneous in the
+trial terminal variable. For input distance $\delta$ the larger
+consumption is at most $1+\delta/2.04$ times the smaller. Write
+$d_j(c)=c-1_{\{j=E\}}k/c$. At a common type, if $c_1\ge c_2$,
+\[
+ d_j(c_1)-d_j(c_2)
+ =(c_1-c_2)(1+1_{\{j=E\}}k/(c_1c_2))
+ \le (.734+.238/.509)\delta/2.04 .
+\]
+Multiplication by $B_*$ gives a contraction factor below $.63$.
+The fixed point stays strictly above the borrowing limit. The
+martingale verification below proves it is the unique optimum.
+
+\paragraph{Form of the projection.}
+The constraint set is nonempty, closed and convex. The population
+average is a bounded linear map to public $L^2$, so the interval
+constraint on it is closed as well. For a terminal variable $Y_0$
+on $G$, the projection has the form
+\begin{equation}
+ \Pi Y_0=[Y_0+\alpha]_{[l,h]},
+ \label{eq:pool-shift}
+\end{equation}
+where $\alpha$ is a public terminal scalar and brackets denote
+clipping. On each public history the integral of this right side
+is continuous nondecreasing in $\alpha$, with limits $l(1-p)$ and
+$h(1-p)$. These strictly straddle the two allowed mean endpoints.
+Use zero if feasible. If the mean is too low, choose a positive
+shift reaching the lower endpoint, and if too high, a negative
+shift reaching the upper endpoint. For a low mean take the infimum of
+nonnegative rational shifts reaching or exceeding the lower endpoint.
+For a high mean take the supremum of nonpositive rational shifts
+reaching or falling below the upper endpoint. Continuity gives
+measurable shifts even when the endpoints coincide. For $Z=[Y_0+\alpha]_{[l,h]}$ and feasible $Y_1$,
+the interval projection gives
+\[
+ \int_G(Y_0-Z)(Y_1-Z)\le-\alpha\int_G(Y_1-Z)\le0 .
+\]
+The last sign follows from the active endpoint. Averaging gives
+the Hilbert projection inequality. In particular $\Pi$ is
+nonexpansive, and the same inequality gives
+\[
+ X=\Pi\big((3X+X^r)/4\big)\quad\Longleftrightarrow\quad X=\Pi X^r .
+\]
+
+\subsection{Contraction of the damped terminal update}
+
+Differentiate along an input segment, denoting its direction by
+$\delta$ and normalizing its norm to one. Norms include time for
+flows and use unnormalized population weights on $G$. Recall the
+bounds from Appendix~\ref{app:extended}. With $w=\delta X$ extended
+by zero outside $G$, $t_s=E_s w$, $\tau=\|t_\cdot\|_2$,
+$\nu=(1-\tau^2)^{1/2}$, they give on $G$
+\begin{align*}
+ \delta c_s&=\lambda_s t_s+\epsilon_s,\qquad
+ .249\le\lambda_s\le.256,\\
+ \|\epsilon\|_2&\le .110\nu+.246P,\qquad
+ \|\delta c\|_2\le V=.272+.246P ,
+\end{align*}
+where $P=.04$ and $K=12$. The coefficient $\lambda_s$ here is
+the conditional derivative for a common terminal shift. We use
+$\lambda_j$ for the type weights in the outside coordinates.
+
+Fix time and public history. Write $\rho=1_E/e$,
+$m_c=1+1_E k/c^2$ for both groups and define on $G$
+\[
+ \mathcal T z=z-\rho\int_G z .
+\]
+On the full population the corresponding operator preserves the
+part centered within each type. It sends a pair of type means
+$(x_E,x_U)$ to $(-u x_U/e,x_U)$, of squared norm $u x_U^2/e$.
+Its norm is at most $1/\sqrt e$. On inputs supported in employment
+it simply subtracts the employed mean within employment, with norm
+at most one. Extending by zero then restricting to $G$ gives
+\[
+ \|\mathcal T(m_c z)\|_2\le m\|z\|_2,\qquad
+ m=1.055+.238/a_-^2<1.9 .
+\]
+
+Differentiating \eqref{eq:pool-budget}, the source for the
+variation of raw wealth is
+\begin{align*}
+ \xi&=\delta f+(H^r-2.5)\delta R
+      =-\mathcal T(m_c\,\delta c|_G)+\mathcal R,\\
+ \mathcal R&=(1_U-u1_E/e+H^r-2.5)\delta R
+       +\rho\int_O m_c\,\delta c
+       +1_E(1/c-A/e)\delta k .
+\end{align*}
+Indeed $\delta C-k\delta A=\int_{G\cup O}m_c\,\delta c$.
+The first term in $\mathcal R$ has norm at most $(.334+.55)P$
+since the full population norm of $1_U-u1_E/e$ is $\sqrt{u/e}$.
+For the second use the pointwise outside bound
+\[
+ m_c|\delta c|
+ =\frac{c^2+1_E k}{\lambda_j\chi}|\delta z^c|
+ \le (a_-^2+.238)(1+1.5d)|\delta z^c|.
+\]
+Here $c\le a_-\ell$, $\ell^2/\chi\le1+1.5d$ and
+$a_-^2/.65<a_-^2+.238$. The norm of $\rho$ is at most $1/\sqrt e$.
+Minkowski's inequality, applied first over the initial labels,
+uses $\|\delta z^c\|_{2\mid i}\le K$ for almost every outside label
+$i$ and $\int_O(1+1.5d)\le.05$ by \eqref{eq:outside-charge}.
+
+For the last term let $q_G$ be the mean of $1/c$ over employed
+central households, whose mass $e_G$ is at least $e-.05$. For an
+employed outsider,
+\[
+ |q_G-1/c|\le 1/.363-1/a_++d/(2a_-).
+\]
+First clip $c$ from above at $a_-$. Restoring the excess costs at
+most $(c-a_-)_+/a_-^2\le d/(2a_-)$. Since
+$1/(2a_-)<2(1/.363-1/a_+)$, the outside integral of this bound
+over the employed is at most $.05(1/.363-1/a_+)$. The difference
+$q_G-A/e$ equals $e^{-1}\int_{O\cap E}(q_G-1/c)$. Orthogonality
+to the centered term and the variance bound for a bounded variable
+now give
+\[
+ \int_{G\cap E}(1/c-A/e)^2
+ \le \frac e4(1/a_--1/a_+)^2+
+       \frac{.05^2(1/.363-1/a_+)^2}{e-.05}<.203^2 .
+\]
+Combining the three terms with $\|\delta k\|_2\le d_k\le1.36773$,
+\begin{align*}
+ \|\mathcal R\|_2&\le L_*=(.334+.55)P+
+          1.055\cdot.05(a_-^2+.238)K+.203 d_k\le.6422,\\
+ \|\xi\|_2&\le N_*=mV+L_*,\qquad B_*N_*<1.25 .
+\end{align*}
+The derivatives used here can be integrated on the segment.
+On $G$ the marginal formula has denominators bounded away from zero.
+On $O$ the preceding integrable bound controls the population
+integral of the derivatives. The integrating factor for the raw
+budget is uniformly bounded.
+
+\paragraph{A signed bound for the redistribution term.}
+We need a better estimate for its inner product with $t_s$.
+Set $D=m_c\lambda_s$ locally. For employment,
+$.3305\le D\le.4721$, using
+$.249(1+.149/a_+^2)$ and $.256(1+.238/a_-^2)$.
+For unemployment $0<D\le.256$. On both intervals,
+\[
+ (D+.3735\rho)^2\le (D+.01)(.247+1.247\rho).
+\]
+The left side minus the right is convex in $D$. Substitution at
+$.3305,.4721$ for $\rho=1/.9$ and at $0,.256$ for $\rho=0$
+suffices. For $x\in L^2(G)$ put $A_x=\int_G\rho x$ and
+$B_x=\int_G D x$. Since $\int_G1,\int_G\rho\le1$, Cauchy gives
+\[
+ 1.494 A_x B_x\le(.3735 A_x+B_x)^2
+ \le 1.494\int_G(D+.01)x^2 .
+\]
+Consequently $\langle x,-\mathcal T(Dx)\rangle_G\le.01\|x\|_G^2$.
+This estimate allows a positive inner product.
+
+The terminal derivative is $\delta X^r=\int_t^T B_{s,T}\xi_s\,ds$,
+so $\|\delta X^r\|_2\le B_*N_*$. In its inner product with $w$,
+replace $B_{s,T}$ by the deterministic $\exp(.05(T-s))$ at a cost
+at most $.0022N_*$, since $B_*(D_*-1)<.0022$. In the resulting
+integral $\xi_s$ is adapted, so $w$ can be replaced by $t_s$.
+Using the signed bound on $t_s$ and Cauchy on the other terms gives
+\begin{align*}
+ E[w\,\delta X^r]
+ &\le B_*\tau\big[.01\tau+m(.110\nu+.246P)+L_*\big]+.0022 N_*\\
+ &\le 1.054(.01+.210\nu+.661\tau)+.0022\cdot1.25<.745 .
+\end{align*}
+Here $\tau^2+\nu^2=1$ and $.210^2+.661^2<.694^2$.
+The squared norm of the derivative before projection is at most
+\[
+ .75^2+2\cdot.75\cdot.25\cdot.745+.25^2\cdot1.25^2
+   =.93953125<.97^2 .
+\]
+Integrate first, then use nonexpansiveness of $\Pi$.
+Together with the spread and outside estimates in
+Appendices~\ref{app:extended} and \ref{app:variation}, this gives
+a contraction with constant $.97$ in the stated maximum norm.
+The map preserves the complete input set, so there is a unique
+fixed point.
+
+\subsection{Why the auxiliary constraints leave the solution unchanged}
+
+\paragraph{Comparison at the fixed point.}
+The marginal process on $G$,
+\[
+ q_s=D_{t,s}/c_s^2=16E_s[D_{t,T}/X^2],
+\]
+is a bounded martingale. At this stage its terminal variable uses
+the shifted, clipped $X$ of \eqref{eq:pool-shift} with $Y_0=X^r$.
+Fix an intermediate date and condition on the public past.
+Draw two independent central private prefixes conditional on the
+same current type.
+Give them identical future public increments and identical future
+private clocks. For almost every pair of such prefixes each marginal
+remains a martingale in the joint continuation filtration. Indeed
+each plan uses only its own prefix and the fresh innovations, whose
+conditional law is unchanged by the other prefix. It suffices to check on
+rational dates against a countable generating algebra of the two
+observed prefixes and joint subsequent history, then use right
+continuity of the martingales. The public terminal shift is common
+to both households.
+
+Write $y_s=(H^r_{1,s}-H^r_{2,s})/B_{t,s}$ along the coupled continuation.
+Both types evolve together. Hence
+\[
+ \frac{dy}{ds}=-\frac{d_j(c_1)-d_j(c_2)}{B_{t,s}},\qquad
+ (q_1-q_2)\frac{dy}{ds}\ge0,\qquad
+ (q_{1,T}-q_{2,T})y_T\le0 .
+\]
+The last sign follows from monotonicity of \eqref{eq:pool-shift}.
+The product $(q_1-q_2)y$ is a submartingale by integration by
+parts, since $y$ is continuous of bounded variation and both
+factors are bounded. It is therefore nonpositive throughout.
+As $dy/ds$ has the sign of $q_1-q_2$, $y^2$ cannot increase.
+This also rules out crossing after equality. Terminal clipping
+is $1$-Lipschitz, so for a pair starting comparison at $s$,
+\[
+ |X_1-X_2|\le B_*|H^r_{1,s}-H^r_{2,s}|.
+\]
+The conditional formula then gives equal consumption at equal
+wealth and nondecreasing consumption in raw wealth. By the same
+homogeneity argument as at frozen prices, $d_j(c)$ has a uniform
+Lipschitz bound $L_d=B_*(a_++ .238/a_-)/l$ in that wealth.
+At each fixed date the comparison holds almost everywhere under
+the product of the two conditional population laws. Conditional
+disintegration and Fubini suffice to use it under the budget integral.
+
+\paragraph{The moving band.}
+The lower drift bound $f\ge-.300$ follows directly from
+\[
+ f_U\ge.378-a_+,\qquad
+ f_E\ge\frac{.603-u\cdot.390}{e}-a_+
+                       +.238(1/a_+-1.526/e).
+\]
+Integration as above proves the lower edge of $I_s$. For the upper
+edge put $b_s^+=2.5+\exp(.052s)(.13+.047s)$ and let $p_s^+$ be the
+essential supremum of $(H_s^r-b_s^+)_+$ over the central labels
+and private histories at the given public path. It is measurable
+by population integration of level sets, and the raw budget gives
+a common Lipschitz bound in time.
+
+The unemployed drift $f_U$ is negative. For workers write bars
+for averages within a type over the entire population. Then
+\[
+ f_E=\frac u e(\bar c_U-r-b)+\bar d_E-d_E(c).
+\]
+For a central worker above the edge, the contribution to this
+difference from other central workers is at most $L_d p_s^+$.
+An outside worker can exceed that worker's net spending by at most
+$(1+.238/a_-^2)a_-d/2$ since $c_O\le a_-(1+d/2)$.
+An outside unemployed household can exceed $a_+$ in consumption
+by at most $a_-d/2$. Each outside label contributes to just one
+of these terms at a time. By \eqref{eq:outside-charge} we obtain
+\[
+ f_E\le L_d p_s^+
+   +\frac{u(a_+-.378)+(1+.238/a_-^2)a_-W/2}{e}
+ \le L_d p_s^+ +.0464891 .
+\]
+The edge has derivative $.052(b_s^+-2.5)+.047\exp(.052s)$.
+Integrating the positive part of the excess, then taking the
+essential supremum, gives
+$p_s^+\le(.052+L_d)\int_t^s p_v^+\,dv$.
+Gronwall's inequality proves $H_s^r\in I_s$ throughout, almost
+surely. In particular
+\[
+ l<2.5-B_*(.05+.300)\le X^r\le 2.5+B_*(.13+.047)<h .
+\]
+
+\paragraph{Clearing and individual optimality.}
+At the fixed point the outside households use their true optimal
+budgets by Appendix~\ref{app:household}. Combine these with the raw
+central budgets. The outside bounds on $H,c$ grow at most linearly
+in starting wealth, and consumption has a uniform positive lower
+bound. Thus all population averages in the integrated budgets are
+legitimate. In \eqref{eq:pool-budget} the integral of $f$ is zero
+by the definitions of $C,A$ and the type shares. The population
+mean of $H$ remains $2.5$. Since $1.5\le H_T\le o+d$ outside,
+the raw central mean satisfies \eqref{eq:projected-mean}. Hence
+$X^r$ is feasible and $X=\Pi X^r=X^r$.
+
+Central assets stay strictly positive. Choose hours
+$n=1_E\sqrt{\omega/\psi}/c$ and write
+$v_s^b=(c_s-L_{j_s,s}-1_E\omega_s n_s)/B_{t,s}$.
+For a feasible deviation with finite expected loss, hours have
+finite integrated third moment. Bounded wages and transfers and the
+discounted budget with nonnegative assets give integrability of
+consumption and terminal assets. For the deviation minus the proposed
+plan, concavity and $\psi n^2=\omega/c^2$ in employment bound the
+gain in date-$t$ utility units by
+\[
+ E_t\left[\int_t^T q_s\,\Delta v_s^b\,ds
+                +q_T\,\Delta(a_T/B_{t,T})\right]=0 .
+\]
+Here $q_T=16D_{t,T}/H_T^2$, and the equality follows by conditional
+Fubini, the martingale property and the discounted budget. Strict
+concavity gives uniqueness of the optimum. The same verification
+applies to the frozen single household above.
+
+Labor demand clears by the hours formula. The resource equation,
+transfers and the mean wealth identity clear goods, the budget of
+the government, bonds and liquidation. The spread fixed point gives
+\eqref{eq:pricing} with $\mathcal Q=100Y\pi$. The global price
+deviation bound in the model applies by \eqref{eq:extended-box}
+and the induced bounds on $M,Y$. This establishes an equilibrium.
+The contraction establishes uniqueness among fixed points of this
+construction. Identifying other candidate implementations with such
+fixed points requires the separate bounds on candidates.

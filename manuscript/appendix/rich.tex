@@ -1,0 +1,251 @@
+\section{Household responses at high wealth}\label{app:rich}
+
+Freeze any equilibrium environment of
+Proposition~\ref{prop:extended} on $[t,T]$. For a fixed starting
+type use the same private switches for all initial wealths $a$ and
+write $J_s=1_{\{j_s=E\}}$. The common public innovations couple all
+households. We show that the leading consumption response to large
+initial wealth has a public slope $\tau$, identical for the two
+types. Removing it permits bounded measurements of the wealth distribution
+at arbitrarily high wealth. Only a
+first moment is required to integrate the removed term. For two
+laws in Appendix~\ref{app:forward} the term cancels by equality of
+aggregate initial debt.
+
+\subsection{A uniform neighborhood of reciprocal shifted wealth}
+
+For $a\ge.95$ use
+\[
+ H_t=1.5+a,\qquad x=1/H_t,\qquad x_*=1/2.45,\qquad
+ X=H_T/H_t,\qquad V_s=c_s/H_t .
+\]
+The following household update also defines an auxiliary problem
+at $x=0$. With $B,D$ as in Appendix~\ref{app:extended}, set
+\begin{align}
+ V_s&=\mathcal C_s(X)=\tfrac14(E_s[D_{s,T}X^{-2}])^{-1/2},\nonumber\\
+ U_v(X,x)&=B_{t,v}+\int_t^v B_{s,v}
+ \left[x(L_{j_s,s}-1.5r_s)+J_s k_s x^2/V_s-V_s\right]ds .
+ \label{eq:normalized}
+\end{align}
+The map on terminal variables is $X\mapsto U_T(X,x)$.
+For $x>0$ assets at a fixed point are $U_v/x-1.5$.
+
+On the real terminal $L^\infty$ interval $[.68,1.27]$ the bounds
+of Appendix~\ref{app:extended} give $.169\le V\le.318$. In particular
+$B_{s,v}\le B_*=1.054$, $D_{s,v}^{\pm1}\le D_*=1.00201$,
+$.048\le r\le.052$, $k\le.238$ and $.18\le L_j\le.384$.
+For the last upper bound use $L_U=b$ and
+$L_E\le(.634-.149\cdot1.395-.048-.033)/.9$.
+While $U$ is nonnegative its time derivative is at least $-.318$
+almost everywhere, because $L_j-1.5r>0$. Thus $U\ge.682$ throughout
+and assets stay strictly positive for $x>0$. For $x>0$ we have
+$c=V/x\ge.169\cdot2.45>.414$ and
+$L_j+J k/c-c\le.384+.238/.414-.414<.55$.
+It follows, also at $x=0$ by direct substitution, that
+\[
+ U_v\le1.054[1+.409(.55-1.5\cdot.048)]<1.27 .
+\]
+The derivative of $V_s$ in terminal direction $h$ is $V_s$ times
+the conditional average of $h/X$ under weights proportional to
+$D_{s,T} X^{-2}$. The Lipschitz factor for the update is at most
+\[
+ 1.054(.318+.238\cdot.409^2/.169)/.68 < .86 .
+\]
+The unique fixed point gives the optimum for each $x>0$ by the
+martingale verification in Appendix~\ref{app:pool}. Write $X(x),V(x)$
+for the solution. At $x=0$ iteration from $X=1$ uses public processes
+alone, by independence of the private switches. Hence
+$\tau=V(0)$ is public and common to both starting types. For this
+problem the smaller interval $[.70,B_*]$ is invariant. Indeed on
+it $.174<V_s<.264$ and $B_{s,v}\le B_{t,v}$, so that
+$B_{t,v}(1-.264)\le U_v\le B_{t,v}$. Thus $.174<\tau<.264$.
+
+\paragraph{Analytic extension.}
+Work in complex $L^\infty$ of terminal variables and of progressive
+flows in time and probability. The map taking terminal $Y$ to
+$E_s[D_{s,T}Y]$ is bounded linear into the latter space. Use
+the regular martingale of $D_{t,T}Y$ divided by $D_{t,s}$.
+Fix $x_0\in[0,x_*]$ and write $X_0=X(x_0)$, $V_0=V(x_0)$.
+For $\|X/X_0-1\|_\infty\le r_*=.1$ one has
+$\|\mathcal C(X)/V_0-1\|_\infty\le r_*$.
+To verify this, the inverse square maps the complex disk about one
+of radius $r_*$ onto a convex set. Inversion produces a positive
+multiple of the same disk. For the remaining squaring map
+$f(u)=(1+r_*u)^2$ on $|u|\le1$, the image is bounded by a simple
+curve since $f$ is injective there. For $|v|=1$ we have
+\[
+ \Re\frac{f(u)-f(v)}{vf'(v)}
+ \le\Re(u/v-1)+\frac{r_*}{2(1-r_*)}|u/v-1|^2\le0 .
+\]
+Every boundary point has a supporting line, proving convexity.
+Averaging $(X/X_0)^{-2}$ with positive conditional weights
+proportional to $D_{s,T}X_0^{-2}$ preserves that set. The inverse
+branch returning to the original disk agrees with the positive
+real root. All pointwise operations are holomorphic on a neighborhood
+of the relative ball by uniform separation from zero and the branch cut.
+
+Start the complex iteration at $X_0$ and let $|x-x_0|\le h=.003$.
+Splitting the change in $x^2/V$ at $x_0^2/V$ in \eqref{eq:normalized}
+gives
+\[
+ \|U_T(X,x)-X_0\|_\infty\le
+ 1.054\left[.4h+
+ .238\frac{h(2\cdot.409+h)+.409^2r_*}{.169(1-r_*)}
+ +.318r_*\right]<.068 .
+\]
+The iterates stay inside the relative ball. On the real intersection
+with $[0,x_*]$ they converge in norm by the real contraction. They
+are locally uniformly Cauchy in norm on the open complex disk.
+Otherwise two subsequences would differ by a fixed positive amount
+at points of a compact subdisk. For each difference at its selected
+point take a norm-one linear functional attaining its norm. The
+resulting scalar holomorphic differences are uniformly bounded,
+tend to zero on the real intersection and admit a locally uniformly
+convergent subsequence by Cauchy estimates. Its limit vanishes by
+the identity theorem, a contradiction. The holomorphic limits agree
+on overlaps since the overlapping disks have a common real
+subinterval in $[0,x_*]$. Throughout the tube of radius $.003$
+the resulting solution satisfies
+$\|V\|_\infty<.35$ and $\|1/V\|_\infty<6.6$.
+
+\paragraph{A bounded kernel for each type.}
+In these coordinates consider the vector of processes
+\begin{equation}
+ G(x)=\left(\frac{V(x)-\tau}{x},\quad
+          \frac{J x}{4V(x)},\quad
+          \frac{x^2}{40V(x)^2}\right).
+ \label{eq:rich-kernel}
+\end{equation}
+Its first coordinate has a removable singularity at zero.
+On the tube of radius $.0015$ about $[0,x_*]$ all three coordinates
+are bounded in norm by $350$. For the first, apply Cauchy's estimate
+on circles of radius $.001$ along the segment from zero to $x$.
+Rescale to $y=2x/x_*-1$. The closed Bernstein ellipse of parameter
+$\rho=1.007$ fits inside the tube since the parametrization
+$y=(v+v^{-1})/2$ gives distance to the real interval in the
+original coordinates at most $x_*(\rho-1)/2<.0015$.
+The Laurent expansion on $|v|=\rho$ bounds the Chebyshev coefficient
+of order $i\ge1$ by $700\rho^{-i}$ in norm. All bounds apply before
+private averaging. These continuous maps of the real parameter have
+separable range. Integrating them as Banach-valued functions agrees
+with population integration by simple approximation and Fubini,
+using the measurable individual optima of Appendix~\ref{app:household}.
+
+\subsection{Quantitative bounds in reciprocal wealth}
+
+Write $L=7$ for a wealth threshold in this subsection, retaining
+$L_j$ for transfers. Use $z$ locally for the coordinate $L/a$ on
+$a\ge L$. Define the household readings and their tail correction by
+\begin{equation}
+ \begin{aligned}
+ F(a)&=\left(c(a)-\tau a,\ \frac{J}{4c(a)},\
+                             \frac1{40c(a)^2}\right),\qquad a\ge0,\\
+ G_L(z)&=F(L/z),\qquad 0<z\le1 .
+ \end{aligned}
+ \label{eq:rich-readings}
+\end{equation}
+Here $F$ denotes a vector of readings, separate from the firm's
+pricing flow. Since $G_L(z)=G(z/(L+1.5z))+(1.5\tau,0,0)$,
+$G_L$ extends analytically through $z=0$.
+In particular $c-\tau a$, $1/c$ and $1/c^2$ on $a\ge L$ admit
+uniformly bounded derivatives through order two in $z$, including
+at zero. For $1/c$ alone use $x/V(x)$, without the indicator.
+The following more precise bounds hold coordinate by coordinate in
+the process norm, uniformly over laws and both types.
+\begin{equation}
+ \sup_{a\ge0}\|F(a)\|_\infty\le3,\qquad
+ \sup_{[0,1]}\|G_L'\|_\infty\le27,\qquad
+ \sup_{[0,1]}\|G_L''\|_\infty\le968.
+ \label{eq:rich-bounds}
+\end{equation}
+
+\paragraph{Quantitative derivative estimates.}
+To obtain these constants set
+$\widetilde X=H_T/a$, $\widetilde V=c/a$ for $a=L/z$.
+They equal $X(x),V(x)$ multiplied by $1+1.5z/L$ and thus extend
+through zero, with $\widetilde V(0)=\tau$. The budget and homogeneity
+of the marginal operator in \eqref{eq:normalized} give
+\begin{align*}
+ \widetilde V&=\mathcal C(\widetilde X),\\
+ \widetilde X&=B_{t,T}+\frac{1.5z}{L}
+ +\int_t^T B_{s,T}\left[L_{j_s,s}\frac zL+
+      \frac{J_s k_s z^2}{L^2\widetilde V_s}-\widetilde V_s\right]ds .
+\end{align*}
+At real $z\in[0,1]$ we have
+$\ell=.625\le\widetilde X\le B_*+2.12/L$ by $X(x)\ge.68$
+and the single-household bound $H_T\le2.12+B_*a$.
+Consequently $q=.156\le\widetilde V\le Q=.34$.
+With $\beta=.238/L^2$ and $B=B_*$ the norm of the derivative
+of the terminal update in $\widetilde X$ is bounded by
+\[
+ \gamma=\frac B\ell\max_{v\in\{q,Q\}}(v+\beta/v)<.61 .
+\]
+Use $|\mathcal C'(\widetilde X)h|\le
+\widetilde V\|h\|_\infty/\ell$ pointwise and convexity in $v$.
+
+For the zeroth-order bound on the first coordinate in
+\eqref{eq:rich-readings}, compare the last terminal identity at
+$z$ and at zero. Both terminal values lie in the same real interval.
+Hence with $d_V=\|\widetilde V(z)-\tau\|_\infty$,
+\[
+ d_V\le\frac Q\ell\|\widetilde X(z)-\widetilde X(0)\|_\infty
+ \le\frac Q\ell\left[\frac{1.5+B(.384+.238/(Lq))}{a}+B d_V\right] .
+\]
+Solving gives $a d_V<3$. Below $L$,
+$.33\le c\le(2.12+B L)\sqrt{D_*}/4<.34 L$
+and $0<\tau<.264$, which imply the same absolute bound.
+The reciprocal coordinates use $c\ge.33$ directly.
+
+For higher orders let the bar denote conditional averaging with
+weights proportional to $D_{s,T}\widetilde X^{-2}$ and set
+$w=h/\widetilde X$. The first three directional derivatives of
+$\mathcal C$ divided by $\widetilde V$ are
+\[
+ \bar w,\qquad -3(\overline{w^2}-\bar w^2),\qquad
+ 12\overline{w^3}-27\bar w\,\overline{w^2}+15\bar w^3 .
+\]
+These follow by expanding $(\overline{(1+\epsilon w)^{-2}})^{-1/2}$.
+The mixed second derivative uses the corresponding conditional
+covariance. Let $X_i,V_i,W_i$ denote bounds for the $i$th derivatives
+in $z$ of $\widetilde X,\widetilde V,1/\widetilde V$. At each order
+the term containing the highest derivative of $\widetilde X$ in
+the differentiated terminal update is bounded by $\gamma X_i$.
+With $U=1-\gamma$, product differentiation gives the following
+choices, using the loose bound $L_j\le.586$.
+\begin{align*}
+ X_1&=[(1.5+.586B)/L+2B\beta/q]/U,\quad
+ V_1=QX_1/\ell,\quad W_1=V_1/q^2,\\
+ E_2&=3Q(X_1/\ell)^2,\\
+ X_2&=B[(1+\beta/q^2)E_2+\beta(2/q+4W_1+2V_1^2/q^3)]/U,\\
+ V_2&=E_2+Q X_2/\ell,\qquad W_2=V_2/q^2+2V_1^2/q^3,\\
+ E_3&=Q[54(X_1/\ell)^3+9X_1 X_2/\ell^2],\\
+ X_3&=B[(1+\beta/q^2)E_3+
+   \beta(6W_1+6W_2+6V_1V_2/q^3+6V_1^3/q^4)]/U,\\
+ V_3&=E_3+Q X_3/\ell .
+\end{align*}
+In these formulas $E_i$ bounds the contribution to the $i$th
+derivative of $\widetilde V$ left after removing the term linear
+in the $i$th derivative of $\widetilde X$. For instance, differentiating
+$z^2/\widetilde V$ three times gives $6(1/\widetilde V)'$,
+$6z(1/\widetilde V)''$ and $z^2(1/\widetilde V)'''$.
+The last term contributes at most
+$V_3/q^2+6V_1 V_2/q^3+6V_1^3/q^4$, with its highest terminal
+derivative already charged to $\gamma$.
+Substitution gives $V_1<.498$, $V_2<7.474$, $V_3<413$.
+
+The first component of $G_L$ is
+$L\int_0^1\widetilde V'(\theta z)\,d\theta$.
+Its first and second derivative norms are bounded by $LV_2/2$ and
+$LV_3/3$. For the other two components differentiate the explicit
+factors in \eqref{eq:rich-readings}. The respective first derivative
+bounds are
+\[
+ \frac{1/q+W_1}{4L},\qquad
+ \frac{2/q^2+2W_1/q}{40L^2}.
+\]
+The second derivative bounds are
+\[
+ \frac{2W_1+W_2}{4L},\qquad
+ \frac{2/q^2+8W_1/q+2W_1^2+2W_2/q}{40 L^2}.
+\]
+Substitution proves \eqref{eq:rich-bounds}.

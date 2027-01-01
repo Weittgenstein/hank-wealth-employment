@@ -1,0 +1,271 @@
+\section{One wealth coordinate for the entire population}
+\label{app:recovery}
+
+What should a data provider measure before knowing equilibrium prices?
+We use the same transformation for all prices, initial laws and
+employment histories. Near zero, spacing households by the square
+root of wealth accommodates steep changes in their saving decisions.
+At high wealth, reciprocal wealth makes the remaining response smooth
+once the common linear term has been removed. The two parts meet at
+a fixed wealth, independent of the population.
+
+\subsection{A distance based on capped wealth}
+
+For each initial type $j$ let $m_j$ denote the conditional law of
+initial wealth. Use $v$ for the following coordinate, reserving $u$
+for the unemployment share. Put
+\begin{equation}
+ v(a)=
+ \begin{cases}
+ \sqrt{a/28},&0\le a\le 7,\\
+ 1-7/(2a),&a>7 ,
+ \end{cases}
+ \qquad
+ f_w(v)=\frac{\min(v^2,w^2)}{w}\quad (0<w\le1),\quad f_0=0 .
+ \label{eq:wealth-coordinate}
+\end{equation}
+Write
+\[
+ P_j(y)=\int\min(v(a)^2,y)\,d(n_j-m_j)(a),\qquad
+ \delta(m,n)=\max_j\sup_{0<w\le1}|P_j(w^2)|/w .
+\]
+These are bounded tests, with $0\le f_w\le w$. On laws of fixed
+type shares, $\delta$ metrizes relative weak convergence. Indeed,
+the right derivative of the integrated minimum recovers the survival
+function of $v^2$ on $[0,1)$. This separates even probabilities on
+the compactified interval $0\le v\le1$. Joint continuity in $(v,w)$
+gives uniform convergence over tests under weak convergence, by a
+finite net. Conversely compactness and separation imply weak convergence
+of the transformed laws. When the limit has no mass at $v=1$, inversion
+gives weak convergence on the original domain. On the mean-one
+domain this is equivalent to $W_1$ convergence by convergence of
+first moments. The metric need not control second moments.
+
+\begin{proposition}[Public error from capped wealth]\label{prop:profile}
+\normalfont
+At any common start of Proposition~\ref{prop:extended},
+\begin{equation}
+ \eta_m(n)\le1100\,\delta(m,n).
+ \label{eq:profile-stability}
+\end{equation}
+In particular each equilibrium flow in \eqref{eq:forward} is uniformly
+Lipschitz in this distance.
+\end{proposition}
+
+Freeze the prices of $m$. For each type, write $y=v(a)^2$ and
+integrate the vector $F$ of \eqref{eq:rich-readings} against
+$n_j-m_j$. First replace wealth by $\min(a,7)=28\min(y,1/4)$.
+For any $0\le b\le7$ the integral of wealth capped again at $b$
+is $28P_j(b/28)$, bounded by $\sqrt{28b}\,\delta$.
+Equation~\eqref{eq:prefix-integral} therefore bounds the three
+coordinate norms by
+$(2.76\sqrt{9.2\cdot28}+.264\cdot14)\delta$ each.
+
+Restore the high part by adding the continuous function
+\[
+ H(y)=\begin{cases}0,&0\le y\le1/4,\\
+ G_L(2-2\sqrt y)-G_L(1),&1/4<y\le1.\end{cases}
+\]
+For each coordinate $\|H'(1-)\|\le27$. The derivative has a jump
+of norm at most $54$ at $1/4$. Above it,
+$\|H''(y)\|\le968/y+27/(2y^{3/2})$ by \eqref{eq:rich-bounds}.
+Integrating the derivative, including its jump, gives
+\[
+ H(y)=H(0)+yH'(1-)-\int_{(0,1)}\min(y,r)\,dH'(r).
+\]
+Indeed the right side has the same right derivative and initial
+value. Integrate against the signed law and use
+$|P_j(r)|\le\sqrt r\,\delta$. The extra cost is at most
+\[
+ \left[27+\tfrac12\cdot54+
+ \int_{1/4}^1\left(\frac{968}{\sqrt r}+\frac{27}{2r}\right)dr\right]\delta
+ =(54+968+27\log 2)\delta<1041\delta
+\]
+when $\delta>0$, and zero at equality of laws. The bounds sum to
+less than $1100\delta$ for positive $\delta$. Average over private
+switches by conditional Jensen and then over types with their common
+shares. The removed consumption term $\tau a$ cancels after this last
+average since $\tau$ is public and aggregate debt is fixed. This proves
+\eqref{eq:profile-stability}. No within-type mean is given to the
+receiver.
+
+\subsection{Three ways of sending initial information}
+
+\begin{proposition}[Recovery from one record]\label{prop:record}
+\normalfont
+Take $N\ge2$, $\varepsilon=N^{-2}$. For every law of
+Proposition~\ref{prop:extended} a legal finitely supported proxy $n$
+can be selected from any one of the following records.
+\begin{enumerate}
+\item $2N$ simultaneous continuous readings, each accurate to
+$\varepsilon$ in absolute value.
+\item $6N$ bits, with no real readings.
+\item At most $22N$ adaptive linear queries with kernels in $[0,1]$,
+each answer accurate to $\varepsilon$, for $N$ a power of two.
+\end{enumerate}
+All choices occur before future innovations. In every case
+$\delta(m,n)\le32\varepsilon$ and hence $\eta_m(n)\le35200\varepsilon$.
+The same proxy works for all targets and both mandates. Reports
+use its equilibrium at the specified mandate.
+\end{proposition}
+
+\paragraph{Continuous readings.}
+For each type mix the law of $v$ in equal parts with the uniform
+probability on $[0,1]$. Its quantile $Q$ is nondecreasing and
+$2$-Lipschitz, since every open interval has mass at least half
+its length. Use $Q(0)=0,Q(1)=1$. If the original CDFs differ by at
+most $d$ uniformly, the mixed CDFs differ by at most $d/2$. Sandwich
+the second quantile between the first evaluated at probabilities
+shifted by $\pm d/2$, clipped at zero and one. Thus their uniform
+distance is at most $d$. Weak convergence also gives uniform
+convergence of the mixed quantiles by continuity of the limit and
+monotonicity, including the fixed endpoints.
+
+On $I_i=[(i-1)/N,i/N]$ record
+$s_i=(N\int_{I_i}Q^2)^{1/2}$ for $1\le i\le N$.
+The list is sorted and continuous in the law. For two such records
+let
+\[
+ \rho(s,s')=\max_{j,k}\frac1N
+       \left|\sum_{i=1}^k(s_i-s'_i)\right|,
+\]
+with each sum taken inside one type. We claim
+\begin{equation}
+ \delta(m,n)\le8\big(N^{-2}+\rho(s(m),s(n))\big).
+ \label{eq:profile-record}
+\end{equation}
+For a fixed $w>0$, replacing $Q$ by $s_i$ in the integral of
+$\min(Q^2,w^2)$ increases it by concavity in $Q^2$. Only an
+interval straddling $w$ strictly can contribute. There is at most
+one such interval. There the increase is at most the integral of
+$(w^2-Q^2)_+$, at most $4w/N^2$ by the oscillation of $Q$. The
+difference of two such increases has the same absolute bound.
+Next interpolate linearly between the two sorted lists. Along this
+segment the derivative weights of the capped square are
+$2s_i1_{\{s_i<w\}}$ at the interpolated list, almost everywhere in
+the interpolation parameter. Constant coordinates at the kink do
+not move. The variation of the weights including a final step to
+zero is at most $4w$, by monotonicity up to the cutoff. Summation
+by parts bounds the change of the average by $4w\rho$.
+Integrate along the segment, divide by $w$ and double to remove
+the uniform component. This proves \eqref{eq:profile-record}.
+
+\paragraph{Bits and rounding.}
+Clip each reported block to $[0,1]$ and sort it into $y_1,\ldots,y_N$.
+This preserves the error bound in maximum norm, as follows by
+counting entries below and above each true order statistic shifted
+by $\varepsilon$. With bits alone use the exact list. Set
+\[
+ d_i=\lfloor Ny_i\rfloor,\qquad
+ R_k=\left\lfloor N\sum_{i=1}^k y_i+1/2\right\rfloor,\qquad R_0=0 .
+\]
+Mark the strictly increasing positions $i+d_i$ in a mask of length
+$2N$ and store the $N$ bits $R_i-R_{i-1}-d_i$ per type. Each is
+zero or one by the floor identity. From this code recover the
+increments $(R_i-R_{i-1})/N$ in their original order. Their distance
+$\rho$ to the true record is at most $3\varepsilon/2$ by telescoping,
+even though the increments need not be sorted. Thus any two laws
+consistent with the code have $\rho\le3\varepsilon$ between their
+true records. Apply \eqref{eq:profile-record}. For real readings
+this code is formed locally by the receiver.
+
+\paragraph{Adaptive linear queries.}
+Work separately for each conditional law of $v$. Write $N=2^J$.
+On each dyadic cell at level $r$ of length $2^{-r}$ take the
+continuous piecewise linear hat of height one at its midpoint,
+vanishing at its endpoints and outside. Use steps
+\[
+ h_r=\varepsilon\,2^{\max(0,r-\lfloor |r-J|/2\rfloor)}
+ \qquad(0\le r<2J).
+\]
+For any reported integral $y$ let $b(y)=[y-\varepsilon]_{[0,1]}$
+denote clipping. It is a lower bound on the true integral with
+error at most $2\varepsilon$. Record $\lfloor b(y)/h_r\rfloor$
+for a hat. First ask for the mean of $v$ using step $\varepsilon$
+and all hats at levels $0,\ldots,J-1$ using their respective steps.
+This costs $N$ queries.
+
+At level $J$ visit every cell. At a visited cell of level
+$J\le r<2J$ ask for its mass, using a disjoint partition with
+the right endpoint assigned to the next cell except at one. If
+$b(y)\ge h_r$, ask for the hat there and visit both children if
+their level is less than $2J$. Otherwise record zero for the entire
+subtree. The heavy cells at level $J+d$ number at most
+$1/h_{J+d}=N2^{-\lceil d/2\rceil}$. This sums to at most $3N$.
+Hence there are at most $7N$ mass queries and $3N$ extra hats.
+Use a fixed order and stop with a default at the cap of $11N$ per
+type on impossible transcripts. All kernels and branches are Borel.
+
+For any recorded integer $k$ the true coefficient (the integral of
+the queried function) belongs to $[kh,kh+3h]$ for the indicated
+step $h$. This holds also for skipped hats by the ancestor mass
+bound and the nondecreasing steps. Only these finitely many integers
+are used in decoding. The answers generate them without a message
+from the sender. Two laws producing the same integers can visit
+different cells. On either branch the interval bound applies to every
+coefficient, including those set to zero without a query.
+
+To bound the discrepancy, interpolate $f_w$ successively on dyadic
+grids. The initial line is $wv$. On a level $r$ cell, the coefficient
+of its hat in the refinement is the midpoint value minus the average
+of the endpoints. This equals $2^{-r}/4$ times the difference of the
+averages of $f_w'$ on the two halves. Its absolute value is at most
+$2^{-r}/4$ times the variation of $f_w'$ in the open cell. The
+derivative $2v1_{\{v<w\}}/w$ has total variation at most four,
+including its downward jump. Hence the sum of absolute coefficients
+at that level is at most $2^{-r}$. The interpolants converge uniformly.
+Two laws with the same integers therefore differ on every test by at most
+\[
+ 3\varepsilon+3\sum_{r=0}^{2J-1}2^{-r}h_r+
+ \sum_{r\ge2J}2^{-r}\le32\varepsilon .
+\]
+Indeed the middle sum before its factor three, in units of
+$\varepsilon$, is bounded by
+$\sum_{r\ge0}2^{-r}+1+2\sum_{d\ge1}2^{-\lfloor d/2\rfloor}=9$.
+
+\paragraph{Legal representatives.}
+Use one witness for each possible code, including codes attainable
+only with errors of the allowed size. Give unused codes a fixed
+admissible default. This finite selection is measurable. To obtain
+finite support, preserve separately for each type the conditional
+mean, expected charge and the integrals of the at most $11N$ queries
+on one chosen witness branch, including the cell masses. The same
+reported answers then remain legal
+step by step. For the sorted records it suffices, in addition to mean
+and charge, to preserve three integrals at each cut $r=Q(i/N)$.
+These are the mass and integral of $v^2$ strictly below $r$, and
+the mass at $r$. The uniform component is known. For the mixed law
+$\nu$ the squared quantile integral up to $i/N$ is
+\[
+ \int_{[0,r)} v^2\,d\nu+r^2(i/N-\nu[0,r)).
+\]
+The two CDF inequalities defining the cut are preserved, including
+at ties. The record is therefore unchanged.
+
+For completeness, the barycenter of any integrable finite vector
+belongs to the convex hull of its range on any full measure set.
+It lies in the closure by separation. If it lies on a relative
+boundary, a supporting functional must be constant almost surely.
+Restrict to this hyperplane and iterate in smaller affine dimension.
+In the relative interior, a small surrounding simplex in the closure
+can be approximated by vertices in the convex hull while still
+containing the barycenter. Carath\'eodory's theorem now gives at most
+$11N+3$ atoms per type for the queries and $3N+3$ for the other two
+records. This also preserves the restrictions when the starting law
+has infinite variance. No algorithm for solving the finite support
+economy at zero numerical cost is asserted.
+
+\paragraph{Optional continuous decoding.}
+For real readings the proxy itself can depend continuously on the
+reported vector. Choose a finite $\varepsilon/2$ net of attainable
+records in $\rho$, with centers $s^i$ in the range and admissible
+finite support representatives $n^i$ as above. For the clipped and
+sorted vector $y$ assign weights $(2\varepsilon-\rho(y,s^i))_+$.
+If their sum falls below $\varepsilon/2$, add the deficit to the
+first weight, then normalize. For legal errors no addition is needed
+and each active center is within $3\varepsilon$ of the true record.
+The mixture of the $n^i$ is legal by convexity and has the same
+distance guarantee by linearity of the tests. The union of the
+supports is finite, with no assertion of a linear bound on its size.
+The proxy is continuous in $W_2$ and the resulting public flows
+are continuous in progressive $L^2$ by B0.

@@ -1,0 +1,201 @@
+\section{Regularity of the low-wealth distribution}\label{app:smooth}
+
+How much of the lower bound survives a restriction on how quickly
+the composition of the population changes with wealth? We can
+vary this restriction while holding fixed the region in which the
+households run out of assets, the economic environment and the loss.
+
+Let $a_c=.95$ and $M>0$. Let $\omega:[0,1]\to[0,1]$ be continuous,
+nondecreasing and concave, with $\omega(0)=0$ and $\omega(1)=1$.
+Write $\mathcal D(M,\omega)$ for the annual laws in $\mathcal P^+$
+whose conditional wealth law in each type has a density $g_j$ on
+$[0,a_c)$ satisfying
+\begin{equation}
+ 0\le g_j\le M,\qquad
+ |g_j(a)-g_j(a')|\le M\omega(|a-a'|).
+ \label{eq:low-density}
+\end{equation}
+The entire restriction to that interval must have this density,
+including at zero. There is no extra restriction at or above $a_c$.
+The same notation with a finite second moment restriction uses the
+relative $W_2$ topology.
+
+\begin{proposition}[Composition at low wealth]\label{prop:smooth}
+\normalfont
+For either annual domain, either mandate and either protocol of
+Section~\ref{sec:budget}, with $n=1+q+B$, one has
+\begin{equation}
+ \mathcal E_g(\mathcal D(M,\omega);q,B)
+    =\Theta\big(n^{-2}\omega(1/n)\big),\qquad g\in\{\pi,C,\mu\}.
+ \label{eq:modulus-rate}
+\end{equation}
+Constants can depend on $M$ and the fixed economy but are uniform
+in the normalized modulus and the budgets. The lower bound holds
+on compact families with a common wealth marginal and a positive
+mass reaching zero. The upper bound also applies if the two
+conditional laws have additional \emph{fixed} singular components
+below $a_c$, including atoms at zero, and the varying densities
+still satisfy \eqref{eq:low-density}.
+\end{proposition}
+
+\subsection{Splitting at the threshold}
+
+For a common start freeze prices at the true law. Use $F$ from
+\eqref{eq:rich-readings}, subtracting the same linear consumption
+term for both types. It cancels after averaging because the mean
+is fixed. To compare the true and proxy populations, let $\lambda$
+be the difference of their conditional laws within a type. For
+each realization of the private switches decompose the integral using
+\[
+ F(a)=F(\min(a,a_c))+F(\max(a,a_c))-F(a_c).
+\]
+Each projected signed measure has mass zero and the last term
+integrates to zero. The two projections need not themselves be
+admissible economies. This step requires no observation of how much
+mass lies exactly at $a_c$.
+
+Fix an integer $N\ge3$ and put $E_N=N^{-2}\omega(1/N)$. Throughout,
+$\omega(v)\ge v$ and $\omega(c v)\le c\omega(v)$ for $c\ge1$
+and $cv\le1$ by concavity. In particular $E_N\ge N^{-3}$.
+For the upper projection the argument of Appendix~\ref{app:tail}
+applies to the integral of $F$ itself. Its difference from the
+analytic kernel there is constant in wealth. Use the Chebyshev
+readings with the argument extended by one below $a_c$.
+Choose order $\lceil 3\log N/\log\rho\rceil$ and
+$\lceil 3\log_2 N\rceil$ bits per coordinate as in that appendix.
+The sum of the geometric tail and quantization terms is $O(E_N)$.
+The cost for both types is $O(\log N)$ exact readings or
+$O((\log N)^2)$ bits.
+
+For the lower projection Proposition~\ref{prop:prefix-integral}
+reduces the problem to showing
+\begin{equation}
+ |P(r)|\le K E_N\sqrt r\quad(0\le r\le a_c),\qquad
+ P(r)=\int\min(a,r)\,d\lambda(a).
+ \label{eq:cap-weight}
+\end{equation}
+Above $a_c$ the projected capped difference is constant.
+The mass cancellation and absence of any difference in atoms at
+zero give $P(0)=P'(0+)=0$. On this interval $P''$ is the negative
+density difference, using the continuous extensions to the endpoints
+and one-sided derivatives. Indeed the right derivative below $a_c$
+is $\lambda((r,\infty))$. Thus $|P''|\le 2M$ and the modulus of
+$P''$ is bounded by $2M\omega$. In particular $|P(r)|\le Mr^2$.
+On any interval of length $l$ the quadratic Taylor polynomial at
+the left endpoint has uniform error at most $Ml^2\omega(l)$, by
+integrating the variation of the second derivative twice.
+
+\subsection{Ten bits at each positive threshold}
+
+Use the nodes $r_i=a_c(i/N)^2$ for $0\le i\le N$. For each type
+read the conditional capped totals $p_i=\int\min(a,r_i)\,dm_j(a)$.
+These are bounded continuous linear readings and $p_0=0$.
+For a message alone use only the ten lowest binary digits of
+\begin{equation}
+ \left\lfloor p_i/u_i\right\rfloor,\qquad
+ u_i=256(1+M)E_N\,i/N,\qquad i=1,\ldots,N .
+ \label{eq:ten-bits}
+\end{equation}
+Encoding a smooth function by residues has precedents in signal
+processing. Bhandari, Krahmer and Raskar \cite[Theorem 2]{BKR}
+give a sufficient sampling condition for recovery of a bandlimited
+signal up to an additive integer multiple of the modulus. Their
+algorithm uses a known amplitude bound. Here the thresholds
+and precision both vary with the index and the function need only
+admit a local quadratic approximation. For the proof put $u_0=0$. We show that two laws sending the same
+digits satisfy $|P(r_i)|\le u_i$ at every node. The same conclusion
+holds when the receiver makes the quantization from exact readings.
+
+Here is the interpolation estimate used in the induction. Normalize
+three ordered nodes to $0,a,1$ where $1/4\le a\le1/2$ and consider
+any fourth point $0\le t\le3$. Suppose the four values differ from
+a common quadratic $p(z)=b+cz+dz^2$ by at most $u$, and the first
+three values have magnitude at most $u$. Then $|p(0)|,|p(a)|,|p(1)|$
+are at most $2u$. Consequently
+\[
+ |d|a(1-a)=|(1-a)p(0)+ap(1)-p(a)|\le4u,
+ \qquad |d|\le32u,\qquad |c|\le36u .
+\]
+This gives $|p(t)|\le398u$ and the fourth value has magnitude at
+most $399u$.
+
+For $i\le2$, $Mr_i^2\le u_i$ by $E_N\ge N^{-3}$. For $i\ge3$
+use the preceding three nodes $r_{i-3},r_{i-2},r_{i-1}$.
+Writing $j=i-3$, the normalized middle node and prediction point are
+\[
+ a=\frac{2j+1}{4j+4}\in[1/4,1/2],\qquad
+ t=\frac{6j+9}{4j+4}\le3 .
+\]
+The full interval has length
+$l=a_c(6i-9)/N^2\le\min(a_c,6i/N^2)<1$. If $l<1/N$, monotonicity
+gives $\omega(l)\le\omega(1/N)$. Otherwise apply concavity with
+$c=Nl\in[1,6]$ and $c/N=l<1$ to obtain
+$\omega(l)\le6\omega(1/N)$. The quadratic error is at most
+$216M E_N(i/N)^2\le u_i$. Induction gives a bound of $u_i$ at all
+three previous nodes. Hence $|P(r_i)|\le399u_i$. Equal residues
+modulo $1024$ imply that the two cell indices agree or differ by
+at least $1024$. In the latter case the totals differ by at least
+$1023u_i$, which is impossible. This proves the induction.
+
+The same quadratic estimate applies at every $r\in[r_{i-1},r_i]$
+for $i\ge3$, using the preceding three nodes and a fourth point
+between $1$ and the indicated $t$. Thus $|P(r)|\le399u_i$, and
+$i/N\le(3/2)\sqrt{r/a_c}$. On $[0,r_2]$ use
+$|P(r)|/\sqrt r\le Mr^{3/2}\le8M N^{-3}$ for positive $r$.
+This proves \eqref{eq:cap-weight}.
+
+Combining the two finite codes, choose one law in the class per
+occupied cell and solve its equilibrium at the specified mandate.
+This selection is finite and the cells are Borel. The two integral
+bounds give $\eta$ of order at most $E_N$ by private averaging.
+Use \eqref{eq:forward} for the equilibrium loss. The entire cost is
+at most $K N$ bits or $K N$ exact readings, with an absolute constant.
+Choose $N$ proportional to the larger budget when large enough.
+Concavity transfers the rate to $n$, with bounded reports at the
+remaining budgets.
+
+\subsection{How much variation can be hidden in each cell?}
+
+Use the low population of Appendix~\ref{app:contact} with the
+single change $f_\theta\mapsto\omega(1/k)f_\theta$. Its unperturbed
+part is unchanged. The bottom benchmark peak starts at $a_c$.
+Only the small trapezoid and the perturbation therefore matter for
+\eqref{eq:low-density}. On the $y$ scale the perturbation before
+multiplication is uniformly bounded and $Kk$-Lipschitz across cells,
+including the endpoints, because $h$ has bounded derivative and
+vanishes at both ends. For $\delta=|a-a'|$ we have
+\[
+ \omega(1/k)\min(1,k\delta/s^2)\le s^{-2}\omega(\delta).
+\]
+For $\delta\ge1/k$ use monotonicity. For $\delta<1/k$ use
+concavity at $1/k$. The density change of variable contributes
+$s^{-2}$ and the conditional share normalization at most ten.
+The trapezoid is Lipschitz on the same scale. Thus the density
+and modulus bounds hold by first fixing $s$ as in the separation
+proof and then taking a sufficiently small positive $\varepsilon$
+depending on $M,s$ and independent of $k,\omega$. The total low
+unemployed mass, moment identities, domination, compactness and
+arrival lower bound are unchanged. Translating the scaled change
+to the high interval still gives the fast bound of Appendix~\ref{app:tail}.
+
+For clarity, \eqref{eq:compact-separation} alone cannot be applied
+to the shrunken parameter differences. Instead run the test
+\eqref{eq:compact-test} with the \emph{unscaled} difference
+$\lambda=\theta'-\theta$ in the new frozen economy. The signed
+estimates through \eqref{eq:compact-signal} hold without change.
+They use the uniform public and household bounds, the initial
+pricing margin and $|\lambda|>\sqrt{k}/8$. At market clearing
+the two signed sublaw differences now have factor
+$\varepsilon\omega(1/k)/800$. Thus every frozen error gains
+$\omega(1/k)$, as do the forward price differences and the
+changes of each tagged plan. The population weight in the cost of
+restoring the outside plans remains $\varepsilon/2$. In
+\eqref{eq:compact-cleared} replace $\varepsilon$ multiplying $X$
+and the prefactor on the right by $\varepsilon\omega(1/k)$,
+retaining $\sqrt s+\varepsilon$ inside the parentheses. The
+directional derivative argument gives separation at least
+$c k^{-2}\omega(1/k)$ for each target, uniformly over the moduli.
+The affine map of each parameter cube still allows both counting
+arguments of Appendix~\ref{app:packing}. Take $k=2048n$ and
+use $\omega(1/k)\ge\omega(1/n)/2048$. This proves
+\eqref{eq:modulus-rate}.

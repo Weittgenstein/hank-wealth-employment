@@ -1,0 +1,213 @@
+\section{Measurement error and household samples}\label{app:noise}
+
+The cost of a small error in a data source can be studied independently
+of the sharp lower bound for exact information. We give two experiments
+with no additional bits. In each, future public innovations remain free
+as they occur. The loss is the root mean integrated squared error of
+Section~\ref{sec:budget}. We take the worst case over initial laws and
+allowable observation errors, with expectations over innovations,
+samples when present and independent randomization. All initial data
+and errors are generated independently of future innovations.
+
+\subsection{Two populations with different public flows}
+
+For each $g=\pi,C,\mu$ there are two compactly supported
+admissible laws whose public $g$ paths differ in $L^2$.
+For inflation take the populations of Appendix~\ref{app:contrast}.
+The initial gap in \eqref{eq:initial-contrast} and right continuity
+from Appendix~\ref{app:continuation} imply positive distance in
+integrated loss. The other two targets admit a simpler argument
+based on the constraint.
+
+Consider a benchmark in which all households start at wealth one.
+Compare it with a law having mass $.05$ at zero, all unemployed,
+and the other $.95$ at wealth $1/.95$ with the remaining type masses.
+The latter wealth is in the central band, so the charge is exactly
+$.05$. The zero group consumes $b_s$ until reemployment by
+Appendix~\ref{app:household}. At date zero Jensen's inequality
+for the rest and the public bounds give
+\[
+ \mu_0\ge .05/.338^2+.95^3/(.634-.05\cdot.33)^2>2.68.
+\]
+In the benchmark the central marginal formula and the chord for
+$H_1^{-2}$ give
+$\mu_0\le16D_*(.19/2.13^2+.37/2.69^2)/.56<2.67$.
+Again right continuity suffices.
+
+For consumption, write $c_{1-}$ for the household's left limit.
+The predictable compensator in Appendix~\ref{app:household} satisfies
+\[
+ q_{1-}=q_1+\Delta K_1,\qquad \Delta K_1\ge0,\qquad a_1\Delta K_1=0 .
+\]
+Indeed $q_1=16D_1/H_1^2$ is measurable just before liquidation
+by continuity of wealth and $D$. The terminal value of $K$ is
+measurable there by predictability. Thus the terminal value of the
+martingale $q+K$ is measurable there too, and the martingale has
+no terminal jump by conditional convergence. The last equality is
+\eqref{eq:household-contact}. Since aggregate $H_1$ is $2.5$,
+averaging over private histories at a fixed public path gives
+\begin{equation}
+ .625-C_{1-}=\big\langle(.375-c_{1-})1_{\{a_1=0\}}\big\rangle\ge0.
+ \label{eq:terminal-gap}
+\end{equation}
+Pass the left limit through the average using the consumption bound
+by a constant times one plus initial wealth. The gap vanishes in
+the benchmark. In the other population it is at least
+$.05e^{-1.8}(.375-.338)>0$ because the fraction of the zero group
+with no switch is $e^{-1.8}$. This is a difference over positive
+time in the integrated norm, even though the formula uses a left
+limit. It also illustrates why the terminal convention alone cannot
+determine the consumption path.
+
+\subsection{Errors in normalized measurements}
+
+For simultaneous continuous readings require each statistic to be
+$1$-Lipschitz in
+\[
+ d_{\rm TV}(m,n)=\max_j\sup_A |m_j(A)-n_j(A)|
+\]
+in addition to its usual continuity. For adaptive linear measurements
+require kernels in $[0,1]$. Each scalar answer can have an arbitrary
+absolute error at most $\sigma\in[0,1]$. For each fixed true law, at a query node
+the adversary may give any Borel function of the seed and the
+preceding public transcript within this tolerance of the exact
+answer. For simultaneous readings allow a Borel vector of errors
+depending on the seed, with the same bound in each coordinate.
+Take the supremum over such mechanisms for each law. This specifies
+the experiment directly on the seed and answer spaces.
+Denote the optimal
+risk with at most $q$ readings by $R_g(q,\sigma)$ for either protocol.
+Normalization matters because an unbounded rescaling of the question
+could otherwise remove the error.
+
+\begin{proposition}[Precision of initial data]\label{prop:precision-data}
+\normalfont
+On $\mathcal P$ or $\mathcal P^+$, for each $g=\pi,C,\mu$ separately,
+there are constants $c_g,K_g>0$ independent of $q,\sigma$ such that
+\begin{equation}
+ c_g\sigma\le R_g(q,\sigma)
+ \le K_g\big((1+q)^{-2}+\sigma\big).
+ \label{eq:noise}
+\end{equation}
+\end{proposition}
+
+The mixed quantile bound of Appendix~\ref{app:recovery} and the reverse
+triangle inequality for each root mean square give the required
+Lipschitz normalization. For both protocols choose the largest dyadic
+$N\le\min(q/22,\sigma^{-1/2})$, omitting the second limit at zero.
+If $N\ge2$, Proposition~\ref{prop:record} applies. If no such $N$
+exists, use bounded reports and increase the constant.
+
+For the lower bound take $\sigma>0$ and two laws with public distance
+$L_g>0$ in the target. Divide their mixture segment into
+$M=\lceil 1/(2\sigma)\rceil$ equal parts. Some adjacent pair has
+distance at least $L_g/M$ by the triangle inequality. For either
+member, answer every question exactly as for the midpoint law of
+this pair. At fixed history each answer changes by at most $1/(2M)$.
+For linear sampling use the range bound and fixed type shares, so
+conditional laws mix in the same proportions. Integrating the jointly
+Borel kernel against any of the three fixed midpoint measures (joint
+or conditional on either type) gives a Borel function of seed and
+transcript. The choice among them is Borel too. The same rule works
+for every seed and keeps both transcripts identical by induction,
+including stopping decisions. The receiver must use the same report
+under a common seed and common innovations. By the triangle inequality
+in joint $L^2$ the larger risk is at least $L_g/(2M)\ge L_g\sigma/3$.
+This argument does not require existence of a nonzero directional
+derivative.
+\paragraph{Adding the exact-data lower bound.}
+Zero observation error is allowed in the supremum. At zero error
+each normalized protocol is a subclass of its exact counterpart with
+$B=0$. Apply \eqref{eq:compact-lower}, proved by path separation in
+Appendix~\ref{app:contact} and the counting bound
+\eqref{eq:packing-risk} in Appendix~\ref{app:packing}.
+This gives a lower bound proportional to $(1+q)^{-2}$. Taking the
+maximum of that bound and the lower bound in \eqref{eq:noise}
+gives the sharp order $(1+q)^{-2}+\sigma$. The sampling argument
+below uses only \eqref{eq:profile-stability}, forward stability and
+the distinguishing populations.
+
+\subsection{A sample in place of a data provider}
+
+Suppose the receiver is given $l\ge1$ independent draws of the joint
+label from $(1-\alpha)m+\alpha h$. Here $m$ is the true law,
+$0\le\alpha\le1$, and $h$ is any probability on the same label
+space. The receiver knows the shares and debt of $m$ but need not
+know $h$. The case $\alpha=0$ is ordinary household sampling.
+
+\begin{proposition}[Samples with possible contamination]\label{prop:sampling}
+\normalfont
+On either class the optimal risk for each $g=\pi,C,\mu$ separately is
+$\Theta(l^{-1/2}+\alpha)$, uniformly in $l,\alpha$. This conclusion
+does not use the compact lower bound for exact measurements.
+\end{proposition}
+
+For an upper bound let $\widehat P$ be the empirical probability.
+Use the tests $1_{\{j\}} f_w(v)/p_j$, where $p_E=.9,p_U=.1$.
+Their maximal discrepancy between $\widehat P$ and $m$ is bounded
+by ten times the sum of $\alpha$ and the maximal empirical error
+on the events $\{j,\ v^2>y\}$ about the sampling law. Indeed
+$f_w(v)=w^{-1}\int_0^{w^2}1_{\{v^2>y\}}dy$. The latter maximal error
+has mean square at most $16/l$. To see this, replace the sampling
+expectations by a second independent sample using conditional Jensen.
+By swapping each pair independently, the difference of the two
+empirical sums has the law of the difference with independent random
+signs on the pairs. For one sample and one type, sort the observations
+by decreasing $v^2$. The signed sums on these events are among partial
+sums of independent signs on the observations of that type. Conditional
+on the observations, Doob's squared maximal inequality bounds the
+expected squared maximum by four times their count. Sum over types,
+use $(x+y)^2\le2(x^2+y^2)$ for the two samples and divide by $l^2$.
+The suprema over events are measurable by rational thresholds and
+one-sided limits.
+
+Take $N=\max(2,\lceil(32\sqrt l)^{1/2}\rceil)$. The finitely
+supported representatives of the $6N$-bit code of
+Proposition~\ref{prop:record} form a finite $\delta$ net of radius
+$32N^{-2}\le l^{-1/2}$ for both classes. Choose a closest member
+to the empirical test vector in the supremum norm, breaking ties by
+index. For each representative the discrepancy is a Borel function
+of the sample. Indeed the integrals are continuous in $w$ even at zero
+by $\|f_w\|_\infty\le w$, so it suffices to take a countable supremum
+over rational $w$ for each type.
+The chosen law's distance from $m$ is at most the net radius plus twice the
+empirical test discrepancy. This measurable rule never requires the
+sample to have the correct mean or to satisfy the charge constraint.
+Apply \eqref{eq:profile-stability} and \eqref{eq:forward} conditional
+on the sample, then integrate the squared error.
+
+For the sampling lower bound take $h=m$. By continuity in B0 the
+two distinguishing endpoint laws can be moved to two fixed interior
+shares on their mixture segment while retaining positive target
+distance. Partition that shorter segment into $M=\lceil K\sqrt l\rceil$
+equal parts. As before some adjacent pair has target distance at
+least a positive constant divided by $M$. Both samples can be produced
+from $l$ Bernoulli choices of the original endpoint population,
+followed by the same conditional sampling rule. For adjacent shares
+$p,p'$ in the fixed interior interval, the squared likelihood ratio
+of the Bernoulli experiment has expectation under $p$ equal to
+\[
+ \left(1+\frac{(p'-p)^2}{p(1-p)}\right)^l\le\exp(C/K^2).
+\]
+This follows by multiplying the one-draw second moments.
+Cauchy's inequality applied to the likelihood ratio minus one gives
+total variation at most $\frac12\sqrt{\exp(C/K^2)-1}\le1/2$ for
+fixed sufficiently large $K$. The same bound holds after drawing
+the labels by the common rule. Couple the two samples to coincide
+with probability at least half, using the common part of their laws.
+On that event give the receiver identical independent randomization
+and innovations. The sum of the two squared errors in expectation
+is at least one fourth of the squared target distance by the triangle
+inequality. This gives the claimed sampling term.
+
+Finally, use the contamination argument of
+\cite[Theorem 3.2]{ChenGaoRen}. For $\alpha>0$ partition the original segment into
+$\lceil 1/\alpha\rceil$ parts and take an adjacent pair as before.
+The joint total variation distance between its laws is at most
+$\alpha$. Their densities relative to their sum have pointwise
+maximum of integral at most $1+\alpha$. Multiply that maximum by
+$1-\alpha$ and fill the missing mass arbitrarily to obtain a common
+probability dominating both scaled laws. Choosing the two contaminating
+probabilities from the remaining masses gives identical sample
+distributions and a risk at least a positive constant times $\alpha$.
+Taking the larger of the two lower bounds proves the result.

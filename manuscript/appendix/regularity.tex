@@ -1,0 +1,240 @@
+\section{How fast can prices and household readings move?}
+\label{app:regularity}
+
+A household close to its borrowing limit can exhaust its assets on a
+short interval. To compare such households we need to control the news
+about future profits and the change in the consumption opportunity at
+reemployment over that interval. The estimates below use only the
+first moment and charge of Proposition~\ref{prop:extended}. Write
+$J=\gamma p$ with $p=100Y\pi$ as in \eqref{eq:pricing}. For a fixed
+type $j$ and wealth $a$, write $c_j(t,a)$ for the current household
+reading at the public state $(t,z_t,m_t)$, and $q_j(t,a)=c_j(t,a)^{-2}$.
+These are readings of a fixed label, even one absent from the population.
+Use $db_t=\alpha_t\,dt+\sigma_t\,dW_t^0$. Constants $K$ are uniform in
+the initial state and either mandate. A subscript $d$ permits dependence
+on a lower bound $d>0$ for the remaining horizon.
+
+\begin{proposition}[Public variation before liquidation]
+\label{prop:regularity}
+\normalfont
+Fix the mandate and dates $t<T$. Couple innovations.
+For starts $(z,m)$ and $(z',n)$ put
+$\theta=|z-z'|+W_1(m,n)^{1/2}$. Then
+\begin{equation}
+ \left(E\sup_{t\le v\le T}|\Delta J_v|^2\right)^{1/2}
+ \le\begin{cases}
+ K\theta &\text{for any two starts},\\
+ K\eta_m(n)&\text{if }z=z'.
+ \end{cases}
+ \label{eq:regularity-J}
+\end{equation}
+In a single equilibrium there is a predictable process $\zeta$ with
+\begin{equation}
+ \begin{aligned}
+ dJ_v&=(r_v^* J_v-\gamma_v F_v)\,dv+\zeta_v\,dW_v^0,\\
+ |r_v^* J_v-\gamma_v F_v|+|\zeta_v|&\le K
+ \quad\text{in flow measure}.
+ \end{aligned}
+ \label{eq:pricing-variation}
+\end{equation}
+For $T-t\ge d$ and $0<h\le d/2$, each
+$V\in\{C,A,\mu,R,c_E(\cdot,0),b,\alpha,\sigma\}$ satisfies
+\begin{equation}
+ \left(E_t^0\sup_{0\le u\le h}|V_{t+u}-V_t|^{12}\right)^{1/12}
+       \le K_d h^{1/3}.
+ \label{eq:public-modulus}
+\end{equation}
+This last estimate also holds starting at a public stopping time with
+the indicated remaining horizon.
+\end{proposition}
+
+\subsection{Changes in the public state}
+
+Use the sum of absolute wealth distance and the indicator of different
+types as ground distance. The coordinate $v(a)$ in
+\eqref{eq:wealth-coordinate} is globally $1/2$-H\"older, by its square
+root behavior on $[0,7]$, its bounded derivative above seven and its
+bounded range. Each $f_w$ is $2$-Lipschitz on $[0,1]$. A conditional
+test can be integrated against the joint law by multiplying it by the
+indicator of its type divided by the fixed share. Thus coupling and
+Cauchy's inequality give $\delta(m,n)\le K W_1(m,n)^{1/2}$. For
+$z=z'$, \eqref{eq:profile-stability} and \eqref{eq:forward} bound
+the public flow norms of $\Delta C,\Delta A,\Delta\mu,\Delta R$ by
+$K\eta_m(n)\le K\theta$.
+
+To change $z$ alone, use the same innovations and hold fixed the three
+trial inputs of Appendix~\ref{app:extended}. Their domain, conditioning
+filtrations and the projection $\Pi$ are unchanged. The factor paths
+differ by $e^{-(v-t)/2}(z-z')$ at $v$. The trial $C,A,\mu,Y$ are
+unchanged, while $b,Z,k,L_j,F$ change pointwise by at most $K|z-z'|$.
+Hence the terminal updates in \eqref{eq:pool-update} and the
+spread updates differ by at most $K|z-z'|$ in their input norms.
+For the outside update use \eqref{eq:outside-energy} directly. Both
+discount and budget factors coincide and now $|S_0|\le K|z-z'|$
+in \emph{both} types, since the unemployment benefit changes too.
+Cauchy's inequality and coercivity give
+$Q^2\le K|z-z'|Q$ and thus the same Lipschitz estimate in the outside
+input norm. Applying the $.97$ contraction of Appendix~\ref{app:pool}
+puts the two fixed points within $K|z-z'|$. The input variation bounds
+then give this order for the four public flows. Combining the two
+comparisons through the start $(z,n)$ gives the bound $K\theta$.
+
+The changes in the source $\gamma F$ and discount rate $r^*$ have
+the same flow bounds by the model equations. Subtracting
+\eqref{eq:pricing} at $v$ bounds $|\Delta J_v|$ by
+\[
+ K E_v^0\int_t^T (|\Delta(\gamma F)_u|+|\Delta r^*_u|)\,du .
+\]
+The numerator has a continuous version by Brownian martingale
+representation applied to the discounted integral. The bound therefore
+holds simultaneously by taking rational dates and using continuity.
+Doob's inequality gives \eqref{eq:regularity-J}.
+
+The same representation gives \eqref{eq:pricing-variation} initially
+with $\zeta$ square integrable and bounded drift. On a single path,
+\begin{equation}
+ W_1(m_{v+h},m_v)\le Kh,\qquad t\le v\le v+h\le T .
+ \label{eq:population-speed}
+\end{equation}
+Indeed, couple a household to itself at the two dates. The budget and
+Appendix~\ref{app:household} bound the speed after $v$ by $K(1+a_v)$.
+Private switches have probability at most $1.8h$ even conditioning on
+the whole public path. Integrate using mean wealth one and extend
+from a countable dense set by continuity. By restart, $J_{v+h}$ is
+the reading at the new state. Compare it with the date $v+h$ reading
+at $(e^{-h/2}z_v,m_v)$, which is known at $v$. This comparison state
+is legal since $I_v$ expands and the excess $d_v(a)$ decreases with
+the date. The conditional factor deviation is centered Gaussian with
+variance at most $h/4$. By \eqref{eq:regularity-J} and
+\eqref{eq:population-speed},
+$\operatorname{Var}_v^0(J_{v+h})\le Kh$. Conditional isometry and
+bounded drift give $E_v^0\int_v^{v+h}|\zeta_w|^2dw\le Kh$.
+Testing on events known at $v$ proves domination of the measure with
+density $|\zeta|^2$ by $K$ times time-probability measure on predictable
+rectangles. Finite disjoint unions and a monotone class argument give
+domination on the predictable sigma algebra. This proves the pointwise
+bound in \eqref{eq:pricing-variation}.
+
+\subsection{From integrated household error to a current reading}
+
+Write $w(a)=1+a$ locally and put
+$g_j(t,a)=w(a)^2 q_j(t,a)$. The path bounds in
+Appendix~\ref{app:continuation} bound $g_j$ above and away from zero.
+Along the actual household starting at $(a,j)$ use
+$Q_v=w(a)^2 D_{t,v}/c_v^2$ for $v<T$, with the initial scale held
+fixed. This process is uniformly bounded as well. We first show
+\begin{equation}
+ 0\le g_j(t,a)-E_t Q_{t+h}\le Kh,\qquad 0<h<T-t .
+ \label{eq:short-reading}
+\end{equation}
+The first inequality is the household supermartingale property.
+For $a>3$, $\chi>1$ and the marginal is a martingale by
+Appendix~\ref{app:household}. For an initially employed household
+wealth stays positive after the initial instant until the first
+separation, by the positive employment drift near zero applied at
+the current state. Stop at separation or $t+h$, whichever comes
+first. The compensator is constant up to this stop by
+\eqref{eq:household-contact}, and the probability of separation is
+at most $.2h$.
+
+For unemployment and $a\le3$, stop at the first of reemployment,
+contact with zero and $t+h$. Up to and including the stop the
+marginal has unchanged expectation. For $a=0$ the stop is immediate.
+For $a>0$ first stop instead on reaching $1/n$ in place of zero.
+These positive-level stops approach the desired stop from below.
+At contact without a switch the reading is continuous by the feedback
+of Appendix~\ref{app:continuation}. A simultaneous first contact
+and switch has probability zero since the continuous stock announces
+its first zero from positive levels and the switch has bounded intensity.
+Thus bounded convergence applies. Write $\tau_0,\tau_E$ for the
+contact and offer times and $\sigma=\tau_0\wedge\tau_E\wedge(t+h)$.
+The event $D=\{\sigma=\tau_0<t+h\}$ is known at $\sigma$. For
+$Y_v=w(a)^2 D_{t,v}/b_v^2$ the drift is bounded and the stochastic
+integral is a true martingale. Optional sampling gives
+$|E_t[1_D(Y_{t+h}-Y_\sigma)]|\le Kh$. On $D$, $Q_\sigma=Y_\sigma$
+almost surely. The difference
+$Q_{t+h}-Q_\sigma-1_D(Y_{t+h}-Y_\sigma)$ vanishes if there is no
+offer through $t+h$, and is bounded otherwise. Its expected absolute
+value is at most $Kh$ since the offer probability is at most $1.8h$. This proves
+\eqref{eq:short-reading}.
+
+At fixed label and different public starts, the energy estimate
+\eqref{eq:outside-energy} gives $\|\Delta Q\|_2\le K\theta$ in
+joint household flow norm. Indeed the bounds of
+Appendix~\ref{app:household} hold for any label.
+The public estimates give $\|S_0\|_2\le K\theta$ in both types and
+the discount and budget factor differences have maximal $L^2$ norm
+at most $K\theta$. Write $\mathcal E^2$ for the left side of
+\eqref{eq:outside-energy}. Cauchy's inequality on the right gives
+$\mathcal E^2\le K\theta\mathcal E+K\theta^2$.
+Coercivity controls the difference in $c/\chi$ and $w(a)/\chi$ is
+uniformly bounded, giving the claimed estimate on the marginal.
+Average \eqref{eq:short-reading} over a length $u\le d/2$ to obtain
+$|\Delta g_j(t,a)|\le K(u+\theta/\sqrt u)$. Taking $u=\theta^{2/3}$
+when small enough and using boundedness otherwise gives
+$|\Delta g_j(t,a)|\le K_d\theta^{2/3}$, including equality by a limit.
+
+For different wealths at the same public state we have
+\begin{equation}
+ |g_j(t,a')-g_j(t,a)|\le K_d\sqrt{|a'-a|/w(a)} .
+ \label{eq:reading-space}
+\end{equation}
+Assume $1/2\le w(a')/w(a)\le2$, since otherwise boundedness suffices.
+If at least one wealth is at most three, both are at most seven.
+Use the common switches of Appendix~\ref{app:secants}. Ordering in
+\eqref{eq:ordered-assets} and the discounted budget give
+$\int_t^T |c'_v-c_v|\,dv\le B_*|a'-a|$ pathwise because net spending
+increases at least one for one with consumption. Hence
+$\int_t^T|Q'_v-Q_v|\,dv\le K|a'-a|$, including the change of scale.
+The same averaging argument now gives $K(u+|a'-a|/u)$, and we use
+$u=\sqrt{|a'-a|}$ for small differences. If both wealths exceed
+three, both marginals are martingales. At liquidation their unscaled
+terminal readings $16D_{t,T}/(1.5+a_T)^2$ differ by at most
+$K|a'-a|/w(a)^3$ by \eqref{eq:ordered-assets} and the terminal wealth
+lower bound in Appendix~\ref{app:continuation}. Restoring the two scales
+and taking expectations gives the stronger bound $K|a'-a|/w(a)$.
+
+\subsection{Short public intervals}
+
+For fixed $a,j$, compare $g_j(t+h,a)$ with its reading at the
+date $t+h$ state $(e^{-h/2}z_t,m_t)$ as in the proof for $J$. The
+bound $K_{d/2}\theta^{2/3}$ and the conditional Gaussian moments show
+that its conditional $L^{12}$ distance from its conditional mean is
+at most $K_d h^{1/3}$. To compare the mean to $g_j(t,a)$ use a
+household actually starting at $(a,j)$. Its wealth displacement is
+bounded by $Kh(1+a)$ and its switch probability by $1.8h$. By
+\eqref{eq:reading-space}, the feedback identity and the bounds on
+the discount factor and the ratio $(1+a)/(1+a_{t+h})=1+O(h)$,
+\[
+ |E_t^0 g_j(t+h,a)-E_t Q_{t+h}|\le K_d\sqrt h .
+\]
+Apply \eqref{eq:short-reading}. In particular the conditional
+$L^{12}$ increment bound $K_d h^{1/3}$ holds for each fixed-label
+reading $c_j/(1+a),1_{\{j=E\}}/c_j,c_j^{-2}$ by smooth conversion
+on the bounded positive range. Here the scale in $g_j$ is still
+$(1+a)^2$.
+
+Integrate first against $m_t$ using conditional Minkowski and the
+first moment. To change this law to $m_{t+h}$ use the coupling in
+\eqref{eq:population-speed}. By \eqref{eq:reading-space}, each
+same-type change at date $t+h$ costs at most $K_d(1+a)\sqrt h$,
+including the scale change in consumption. A switch costs at most
+$K(1+a)$ and has probability at most $1.8h$ conditional on the public
+path and starting label. Hence $C,A,\mu$ have the asserted endpoint
+bounds. The process $J$ has conditional $L^{12}$ increments bounded by
+$K\sqrt h$ by \eqref{eq:pricing-variation} and the martingale moment
+inequality. With $p=J/\gamma$ take the positive root of
+$Y=C+.1+p^2/(200Y)$, then $R=p/(200Y)$. These functions have bounded
+derivatives on the relevant ranges. Finally $b$ and its coefficients
+$\alpha=-(.002z+.001\tanh z)\operatorname{sech}^2 z$ and
+$\sigma=.002\operatorname{sech}^2 z$ have bounded It\^o coefficients,
+so their endpoint bounds follow with exponent $1/2$.
+
+On a dyadic subdivision of the interval into $2^k$ parts, the
+conditional $L^{12}$ norm of the largest adjacent increment is at most
+$K_d h^{1/3} 2^{-k(1/3-1/12)}$ by summing twelfth moments and using
+the tower property. Sum over levels from $k=0$ and use continuity of
+the public feedbacks before liquidation to get \eqref{eq:public-modulus}.
+The estimates are uniform over legal starts. Thus the public stopping
+time assertion follows by the path restart of
+Appendix~\ref{app:continuation}.

@@ -1,0 +1,1380 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Linwei Song},pdfsubject={Heterogeneous-agent macroeconomics}}
+\newcommand{\authorline}{%
+  \textbf{Linwei Song}\\[2pt]
+  {\small University of New South Wales (UNSW Sydney)\\
+  \href{mailto:linwei.song@student.unsw.edu.au}{\texttt{linwei.song@student.unsw.edu.au}}}}
+\newcommand{\versionline}{1 January 2027\enspace\textperiodcentered\enspace
+  \href{\paperrepo/releases/tag/v1.0.0}{Version 1.0.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newcommand{\papertitle}[2]{%
+  \begin{center}
+  {\LARGE\bfseries #1\par}
+  \vspace{7pt}
+  {\large #2\par}\vspace{10pt}
+  \authorline\\[4pt]
+  {\small Working paper\enspace\textperiodcentered\enspace\versionline}
+  \end{center}\vspace{4pt}}
+\newcommand{\onlinetitle}[1]{%
+  \begin{center}
+  {\large Online Appendix\par}\vspace{7pt}
+  {\LARGE\bfseries #1\par}\vspace{7pt}
+  {\small Linwei Song\enspace\textperiodcentered\enspace UNSW Sydney\enspace\textperiodcentered\enspace\versionline}
+  \end{center}}
+\newcommand{\bibstart}{\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{4pt}}
+\newcommand{\bibend}{\end{thebibliography}}
+\renewcommand{\baselinestretch}{1.16}
+\newcommand{\paperrepo}{https://github.com/Weittgenstein/hank-wealth-employment}
+\hypersetup{pdftitle={Where Does Employment Matter along the Wealth Distribution? Information and Aggregation in a Heterogeneous-Agent Economy}}
+\begin{document}
+\papertitle{Where Does Employment Matter\\[3pt] along the Wealth Distribution?}
+{Information and Aggregation in a Heterogeneous-Agent Economy}
+\begin{abstract}
+How does the location of missing employment data along the wealth
+distribution affect the accuracy of inflation estimates? In a one-year New Keynesian
+economy, an analyst receives an initial report of $B$ bits and then
+observes only public shocks. We hold fixed the wealth distribution
+and the first two wealth moments by employment status. We move the
+same changes in unemployed mass from a narrow interval very close
+to the borrowing limit to one near mean wealth. In the first case
+the minimax root mean squared error over the year is of order
+$B^{-2}$. In the second it is at most $K\exp(-c\sqrt B)$.
+A positive mass exhausts its savings in both cases. Uncertainty about
+the timing of exhaustion affects inflation through the current
+cost of price adjustment. In a separate class, uniform bounds on
+the levels and Lipschitz constants of conditional wealth densities
+below 95 percent of mean wealth yield a sharp $B^{-3}$ rate.
+The same results hold separately for aggregate consumption and
+mean marginal utility.
+\end{abstract}
+
+\noindent\textit{Keywords}\quad Heterogeneous households, employment risk,
+borrowing constraints, aggregation, information complexity
+
+\section{Introduction}
+
+Suppose a statistical agency can link a wealth register to employment
+records but can publish only a short summary of the linked data.
+An analyst already knows every quantile of wealth, the unemployment
+rate and even the mean and variance of wealth within each employment
+group. What is lost if the summary conceals which households have
+jobs among those with almost no savings? Would uncertainty about
+the assignment of the same number of jobs around mean wealth make
+it just as hard to track inflation?
+
+The distinction matters for approximate aggregation. Krusell and
+Smith \cite[Sections III.C--D]{KS} relate the accuracy of a small set of
+aggregate statistics in their simulations partly to the limited share
+of assets held by households with very different saving propensities.
+Here even a group with a large effect on prices can be inexpensive
+to describe. If its initial composition is known, the analyst can
+follow that group through subsequent shocks, including transitions
+into and out of unemployment. Conversely, a very small group can
+determine how fast the error falls as more detail becomes available.
+Its contribution to the error at any particular budget may be tiny.
+
+We study this cost in an economy with one liquid asset, uninsurable
+employment risk, aggregate Brownian shocks and forward-looking firms.
+The analyst knows the environment and observes the common shocks as
+they occur. A single initial release describes the population. The analyst
+receives no endogenous prices or quantities, even at date zero. A small error
+means that the analyst can reproduce an equilibrium path across
+realizations of public risk in mean square, uniformly over a specified
+class of initial populations. Think of summarizing the starting
+cross section once for repeated use in scenarios under one policy
+rule. The summary must be useful before the analyst knows which
+shocks will occur. Computation of each scenario is free.
+
+The central comparison moves the same possible changes in employment
+assignment between two intervals of equal width. One lies very close
+to zero liquid wealth. The other is near the population mean. Every
+initial distribution in the comparison has a continuous density and a
+strictly positive minimum wealth. The wealth distribution and the
+first two moments within each employment group coincide throughout.
+In both cases, a positive fraction of households subsequently spend
+time at the borrowing constraint. Even with this much in common the
+two information requirements differ in order.
+
+With uncertainty near zero the optimal worst-case error, measured
+in root mean square over time and public risk, falls as the inverse
+square of the bit budget. Equivalently,
+guaranteeing error at most $\epsilon$ takes order $\epsilon^{-1/2}$
+bits. With the same uncertainty near the mean, order
+$\log^2(1/\epsilon)$ bits suffice. Both statements concern inflation
+alone. The same comparison holds separately for consumption and for
+the average marginal utility of consumption. The inverse-square rate
+also characterizes a larger class that allows atoms at zero and
+arbitrarily rich households subject to a first-moment restriction.
+The fast upper bound extends to this class whenever the joint law
+below 95 percent of mean wealth is held fixed. Thus a long upper
+tail and a positive mass
+of constrained households can coexist with accurate aggregation.
+
+To see the mechanism, consider two unemployed households with
+small and slightly different savings balances. The household with less wealth reaches
+zero sooner if both remain out of work. At that date its consumption
+tracks benefits while its neighbor is still drawing down savings. As
+cohorts reach zero in sequence, an initial difference in the fraction
+unemployed across nearby wealth levels generates a sequence of
+differences in consumption. A first arrival calculation measures how
+much of that variation survives averaging over households. Passing
+from consumption to inflation poses a further problem. Firms discount
+future profits, so short-lived changes in consumption might have little
+effect on their valuation. Current output also enters the marginal
+cost of adjusting prices. This channel preserves the order of the
+variation in the inflation rate even when the effect through expected
+future profits is small. Shareholder valuation adds a second current
+channel through marginal utility.
+
+The rate also depends on how abruptly employment composition can
+vary with wealth. Consider a separate class in which the two initial
+densities of wealth conditional on employment have common bounds on
+their levels and Lipschitz constants throughout $[0,.95)$, in units
+of mean wealth. The sharp rate on this class is inverse cubic.
+More generally,
+the gain is determined by the modulus of continuity of these
+densities. The economic incentives to spend down savings are the same.
+What changes is the amount of heterogeneity an agency can leave
+unmeasured between adjacent wealth thresholds.
+
+The scale of the example matters. Mean wealth is one. The difficult
+interval lies entirely below $2\times10^{-10}$, and most households
+start in a narrow band around one. This extreme construction lets us
+distinguish rates as the information budget grows. It gives no ranking
+of actual disclosure programs at a given budget. The year ends with
+a specified liquidation payoff, and the borrowing limit is the same
+in both experiments. Quantifying the effect of a change in the limit
+would require a different comparison.
+
+\paragraph{Relation to earlier work.}
+Achdou et al.\ \cite[Assumption 1, Proposition 1 and Corollary 1]{Achdou}
+derive square-root dissaving and finite time to the constraint under
+persistent low income in a stationary two-state problem with the
+interest rate below the discount rate. Here both the opportunity to
+work and the evolution of benefits affect the leading coefficient
+under aggregate risk. For
+aggregation one needs a further property. Arrival times must remain
+separated for arbitrarily close initial wealth levels, and the
+resulting differences must survive market clearing.
+
+Atashbar \cite[Theorems 2.1 and 8.1]{Atashbar} establishes inverse-square
+approximation in a threshold demand problem and in a market clearing
+extension with a fixed finite supply slope. His Theorem 10.1 also
+gives geometric approximation under Lipschitz budgets in a saving
+model with a permanent policy and survival strictly between zero and
+one. These precedents matter for interpreting the exponents.
+The object here is an endogenous stochastic path over a fixed year.
+The sequence of thresholds comes from household saving decisions.
+The contribution is to trace their effect through equilibrium prices
+and compare the cost of missing information in two regions of the
+\emph{same} wealth distribution. The comparison uses one policy rule,
+one loss and the same access to data on both sides.
+
+The information problem also differs from structural estimation.
+Liu and Plagborg-M{\o}ller \cite{LiuPM} use repeated cross sections
+and aggregate time series to learn model parameters. We hold those
+parameters fixed. Section~\ref{dist:practice} considers how the
+precision of a statistical release and the size of an initial sample
+affect recovery of the equilibrium path.
+
+\paragraph{Relation to the companion paper.}
+\href{https://github.com/Weittgenstein/hank-inflation-forecasting/releases/tag/v1.0.0}{\emph{How Many States Are Needed to Forecast Inflation?}} shares the
+household problem, pricing mandates and policy rules used here. On
+their common one-year interior domain at date zero the papers
+describe the same equilibrium. The technical appendices share a
+model description and some supporting calculations. The companion paper fixes a known initial population
+and asks what a firm can infer from current prices and a partial
+history when forecasting future inflation. Here an outside analyst
+knows the entire public shock history as it unfolds but starts with
+incomplete distributional data. We measure the worst error across
+initial populations in recovering the equilibrium flows themselves.
+The comparison of wealth regions, the transmission of first arrivals
+to prices and the information bounds below concern this second
+experiment. The Online Appendix develops its equilibrium and proofs
+independently, including the case of binding borrowing constraints.
+
+Sections~\ref{dist:economy} and~\ref{dist:data} specify the economy
+and the information available to the analyst. Section~\ref{dist:matched}
+compares the two locations. Sections~\ref{dist:mechanism}
+and~\ref{dist:upper} explain what makes information necessary and
+which statistics suffice. Sections~\ref{dist:modulus}
+and~\ref{dist:practice} examine what changes when the initial
+densities are smoother or the measurement process changes. The
+replication package includes the calculation of the initial inflation
+contrast, the code for the figure and formal checks of selected
+proof steps.
+
+\section{Households, policy and prices}\label{dist:economy}
+
+Time runs from zero to one year. At the end of the year each household
+receives a dedicated liquidation good in quantity $1.5+a_1$, where
+$a$ is real wealth in a nominal account. Total account balances in
+real terms are one and total liquidation goods are $2.5$. This
+specification gives a common terminal valuation of liquid resources.
+All saving before liquidation is subject to $a_t\ge0$.
+
+The public factor starts at a known finite $z_0$ and evolves with a
+public Brownian motion $W^0$. Productivity $Z$ and the income floor
+$b$ respond to the same innovation,
+\[
+ dz_t=-\tfrac12 z_t\,dt+\tfrac12\,dW_t^0,\qquad
+ Z_t=\exp(.01\tanh z_t),\qquad b_t=.334+.004\tanh z_t .
+\]
+Employment $j$ switches from $E$ to $U$ at annual rate $.2$ and
+back at rate $1.8$. The initial pair $(a_0,j_0)$ has law $m$. It is
+independent of the public Brownian motion and two independent private
+Poisson clocks, which are also independent of public risk. Initial
+wealth and employment can be dependent. Households and firms know
+$m$. Public information is the usual augmentation of the Brownian
+filtration. A household observes its initial pair, realized employment
+transitions and the public history.
+Brackets $\langle\cdot\rangle$ average over initial households and
+private histories conditional on the public history. With an initial
+employment share of $.9$, these transitions keep the aggregate share
+at $.9$.
+
+\subsection{Saving and labor supply}
+
+The household chooses consumption $c>0$ and hours $\ell\ge0$,
+with zero hours when unemployed, to maximize
+\[
+ E\left[\int_0^1 e^{-.05t}
+       \left(-\frac1{c_t}-\frac{\psi\ell_t^3}{3}\right)dt
+       -\frac{16e^{-.05}}{1.5+a_1}\right],
+ \qquad \psi=.4(1.44/.725)^2 .
+\]
+There is no equity trade or insurance against switches. Let $M$ be
+real marginal cost, $w=.8MZ$ the wage after a labor tax of $.2$, and
+$L_j$ nonlabor income. Suppressing time subscripts, the household
+budget and the monetary rule are
+\[
+ \dot a=ra+L_j+1_{\{j=E\}}w\ell-c,\qquad
+ i=.05+1.5\pi,\qquad r=i-\pi=.05+\pi/2 .
+\]
+Here $\pi$ is the growth rate of the price level. The monetary
+response makes the real return on saving sensitive to inflation.
+
+Three population averages enter market clearing and firm valuation,
+\[
+ C=\langle c\rangle,\qquad A=\langle1_{\{j=E\}}/c\rangle,\qquad
+ \mu=\langle c^{-2}\rangle .
+\]
+A worker supplies $\ell=\sqrt{w/\psi}/c$. Clearing the labor market
+at total hours $Y/Z$ gives $w=\psi(Y/(ZA))^2$ and aggregate net
+payroll $N=wY/Z=.8MY$. The identity for hours explains why the
+assignment of employment matters even with total employment fixed.
+Only those currently working enter $A$.
+
+Government purchases are $.1$. Price adjustment absorbs $50Y\pi^2$
+units of final output. Equally distributed profits and the fiscal
+balance give common income $L$ before the top-up for unemployment,
+\begin{align*}
+ Y(1-50\pi^2)&=C+.1,\\
+ L&=(Y-MY-50Y\pi^2)+(.2MY-r-.1)=C-N-r .
+\end{align*}
+Workers finance the top-up in equal amounts, so
+$L_U=\max\{L,b\}$ and $L_E=(L-.1L_U)/.9$. The top-up is active
+in the equilibrium studied below. The aggregate budget gives
+$\tfrac{d}{dt}\langle a\rangle=r(\langle a\rangle-1)$, which
+preserves bond clearing.
+
+\subsection{How current consumption enters forward-looking pricing}
+
+A firm facing demand elasticity two chooses an adapted own inflation
+rate $\nu$. Starting from symmetry at $t$, write
+$x_s=\int_t^s(\nu_v-\pi_v)\,dv$ for its log relative price. Flow
+profits in goods are
+$Y_s(e^{-x_s}-M_s e^{-2x_s}-50\nu_s^2)$, with zero terminal resale
+value. The firm maximizes the conditional expected integral of these
+profits with weight $\exp(-\int_t^s r_v^*\,dv)\gamma_s$. Fix one
+mandate throughout the experiment. Real-rate discounting uses
+$(r^*,\gamma)=(r,1)$. Equal shareholders value marginal dividends in
+average utility units, giving $(r^*,\gamma)=(.05,\mu)$. A small
+common dividend can be consumed holding hours and saving fixed.
+Concavity and the uniform positive consumption bound justify the
+marginal valuation in this second objective.
+
+At symmetry the derivative of operating profits with respect to the
+relative log price is $Y(2M-1)=2.5N-Y$. Raising the firm's inflation
+rate for a short interval shifts its relative log price at every
+subsequent date. The current marginal adjustment cost is $100Y\pi$.
+Define
+$J=100\gamma Y\pi$. Writing $E_t^0$ for public conditional expectation,
+optimal pricing gives
+\begin{equation}
+ J_t=E_t^0\int_t^1 e^{-\int_t^s r_v^*\,dv}
+              \gamma_s(2.5N_s-Y_s)\,ds,\qquad
+ \pi_t=\frac{J_t}{100\gamma_tY_t}.
+ \label{dist:price}
+\end{equation}
+The first equality values a change in relative price, which affects
+profits until liquidation. The second converts that value into a
+current adjustment rate. In particular, $\pi_1=0$. A rapid change
+in consumption can therefore
+influence inflation through $Y_t$ even if $J_t$ moves slowly. The
+Online Appendix verifies global optimality against adapted deviations
+using the curvature of operating profits and the quadratic cost of
+changing prices.
+
+\subsection{Admissible populations and equilibrium}
+
+Let $\mathcal P^+$ contain all probability laws on nonnegative wealth
+and the two employment states with mean wealth one, employment share
+$.9$ and
+\begin{equation}
+ m(O)+2e^{.052}\int_O (a-.01)_+\,dm\le .05,\qquad
+ O=\{a\notin[.95,1.13]\}.
+ \label{dist:domain}
+\end{equation}
+Write $\mathcal P$ for the laws in $\mathcal P^+$ with finite second
+moment. The mass and excess wealth outside the central band are
+jointly limited. A small group may hold arbitrarily large individual balances
+and a group with no balances may coexist with it. Neither group can
+absorb an arbitrary share of the economy. The restriction keeps the
+response of prices to these households under control while allowing
+consumption policies to be steep near zero.
+
+An equilibrium consists of feasible household optima and symmetric
+optimal pricing at public prices that clear all markets using the
+actual conditional cross section. For each admissible start and either
+mandate, the Online Appendix proves existence and uniqueness in the
+class specified below. It obtains
+\[
+ .603\le C\le .634,\qquad 1.395\le A\le1.526,\qquad
+ 2.48\le\mu\le2.95,\qquad |\pi|\le .004 .
+\]
+The construction solves for the interior decisions of households
+starting in the central band while enforcing the full set of
+borrowing constraints outside it. For households outside the band,
+it bounds changes in decisions relative to shifted initial wealth
+before averaging. This order of operations
+is what allows a first moment to suffice.
+
+For precision, the uniqueness class consists of jointly measurable
+adapted implementations with the stated information, positive wages
+and output, finite prices and controls, optimal households of finite
+expected loss almost everywhere and firms allowed the full set of
+deviations. Shareholder weights use the actual $\mu$. With
+$w_t^*=\exp(-\int_0^t r_v^*\,dv)\gamma_t$, impose the tail condition
+\begin{gather*}
+ D(l)=E\int_0^1w_t^*(Y_t+1.25N_t)1_{\{M_t>l\}}\,dt,\\
+ D(0)<\infty,\qquad
+ \int_1^\infty\frac{\log^+(1/D(l))}{(1+l)^2}\,dl=\infty ,
+\end{gather*}
+where the logarithm is infinite at a zero tail. This condition on
+marginal cost is satisfied by the equilibrium with bounded public prices
+constructed in the Online Appendix. The comparison with competing equilibria derives the numerical
+bounds from the candidate conditions. Flows are identified up to sets
+of zero measure in time and probability. For date-zero comparisons we
+use the right-continuous versions of public flows constructed in the
+Online Appendix.
+
+\section{A single release of initial data}\label{dist:data}
+
+The analyst knows the primitives, mandate, public starting value and
+class $\mathcal D$ of possible populations. In particular, total debt
+and the two employment shares are free information. The analyst is
+outside the economy. What the analyst learns has no effect on household
+or firm decisions. Before any innovations arrive the agency measures
+the initial population once. Over the year the analyst uses this record
+and observes $W^0$ in real time. This separates the cost of describing
+the initial population from the risk of future public surprises.
+
+Allow $q$ exact real numbers and $B$ bits, where both budgets are
+nonnegative integers. There are two ways of obtaining the real
+numbers. Results below apply to each separately.
+
+\paragraph{Simultaneous statistics.}
+The agency fixes a single deterministic continuous map from
+$\mathcal D$ to $\mathbb R^q$ before observing the population.
+Continuity is relative to the Wasserstein distance $W_1$ on
+$\mathcal P^+$ or $W_2$ on $\mathcal P$, as appropriate. Use the usual
+wealth distance plus the discrete distance between types. The
+statistics can be nonlinear. An informed sender may then provide up
+to $B$ bits, possibly using randomization. Neither the bits nor any
+random seed can select the statistics.
+
+\paragraph{Adaptive integrals.}
+The analyst may instead request up to $q$ integrals of bounded
+functions of wealth and employment. Each integral is against the joint
+law or a specified conditional law of wealth within one employment
+state. Questions may depend on previous answers and independent
+randomization. An informed sender can supply up to $B$ bits
+interspersed with the queries. For example, an answer about the mass
+in a wealth bracket can determine whether the next question concerns
+a narrower bracket.
+
+The adaptive rule chooses whether to stop, request a bit or take an
+integral using only the seed available to the rule and the public
+transcript of actions and answers. This choice and the choice of law
+to integrate against are Borel functions of these inputs. Kernels are
+jointly Borel in these inputs and the household label and bounded in
+the label at every node. Budget limits hold on every branch, with
+defaults on unused histories. In either protocol the sender can use
+the law, transcript and randomization measurably. Private choices of
+timing or termination must be signaled through the budgeted bits.
+Seeds take values in standard Borel spaces, can be shared and are
+independent of the economic inputs and innovations. These conventions
+rule out conveying extra information through the schedule.
+
+For an equilibrium flow $g(m)$ the analyst uses one jointly measurable
+reporting rule $\widehat g$ in time, seed, transcript and public
+innovations, adapted to the available data. Define the risk for the
+chosen protocol by
+\begin{equation}
+ \mathcal E_g(\mathcal D;q,B)=
+ \inf_{\text{admissible rules}}\ \sup_{m\in\mathcal D}
+ \left(E\int_0^1|\widehat g_t-g_t(m)|^2\,dt\right)^{1/2}.
+ \label{dist:loss}
+\end{equation}
+The expectation covers public risk and all randomization. The
+infimum includes design of the initial record. A restriction to
+bits alone sets $q=0$ in either protocol. Exact real numbers have no
+assigned bit price. Writing $n=1+q+B$ summarizes how the two resources
+enter the rates proved below. It imposes no exchange rate between
+them.
+
+For example, with bits alone there are at most $2^B$ messages for
+a fixed seed. Each message specifies an entire rule for responding
+to the evolving public history. Two populations with the same
+description must use the same rule, even on public paths along which
+their true prices differ. This is why the relevant distance between
+two economies compares their flows under the same shocks. The
+analyst never has to predict those shocks before they arrive.
+
+\section{Moving uncertainty along a fixed wealth distribution}
+\label{dist:matched}
+
+The agency's problem can be made particularly simple. Suppose the
+missing information concerns only the assignment of employment in a
+single short wealth interval. Moving that interval leaves the number
+of unknowns unchanged. In particular, any admissible change in one
+experiment can be translated to a change in the other. The two sets
+of changes have the same width in wealth and the same amplitude in
+population mass.
+
+\begin{theorem}[Location of missing employment information]
+\label{dist:location}
+\normalfont
+Fix either mandate and any finite $z_0$. There are two compact
+classes $\mathcal P_{\rm low},\mathcal P_{\rm high}\subset\mathcal P$
+of continuous-density populations with a common wealth marginal,
+common first and second wealth moments by employment state and a
+strictly positive common minimum wealth. Both contain the same
+benchmark. Relative to it the changes in the two employment sublaws
+are equal and opposite within each class and are translates across
+classes. They are supported on $[s^2,2s^2]$ in the first class and
+on an interval near mean wealth in the second, for a fixed
+$0<s<10^{-5}$. In both classes a uniformly positive mass is unemployed
+at zero wealth throughout $[20s,1)$ almost surely.
+
+For either protocol, for all $q,B$ and for each $g\in\{\pi,C,\mu\}$
+separately, there are constants $c,K>0$ independent of the budgets
+such that
+\begin{align}
+ c n^{-2}\le\mathcal E_g(\mathcal P_{\rm low};q,B)&\le K n^{-2},
+ \label{dist:slow}\\
+ \mathcal E_g(\mathcal P_{\rm high};q,B)&\le
+ K\exp[-c(q+\sqrt B)] . \label{dist:fast}
+\end{align}
+The lower bound allows the analyst to see all future public innovations
+after the initial record has been made.
+\end{theorem}
+
+The analyst can know the entire wealth marginal and all the common
+type moments in the theorem for free. What remains unknown is which
+households within one interval have jobs. In the high class, the
+analyst can reconstruct the consequences of early arrivals at zero
+from the known initial low group once prices are determined. In the
+low class the analyst also has to infer the arrival pattern. The
+bound in \eqref{dist:fast} is sufficient for a strict asymptotic
+comparison with \eqref{dist:slow}. It leaves the optimal rate for
+the high class open.
+
+\subsection{Two populations built from one benchmark}\label{dist:benchmark}
+
+The following construction explains what is held constant. Start with
+a central population of mean wealth one for which initial inflation
+is nonzero. To find it, put triangular wealth peaks of masses
+$.1,.8,.1$ at $.9501,1,1.0499$, each with half-width $.0001$. Move
+all unemployment from the bottom peak to the top peak. By tracking
+the labor supply of the initially employed cohort, the Online
+Appendix shows that initial inflation differs by more than $.117$
+basis points. Thus at least one of the two assignments supplies
+a nonzero pricing margin. This choice may depend on the mandate and
+$z_0$.
+
+Replace a fraction $\varepsilon/2$, with $0<\varepsilon\le .001$,
+of that population by a group with the same mean wealth and
+employment shares. Place $.02$ of the replacement
+group in a narrow band with mean $1.5s^2$ and the remaining $.98$
+in a band with mean $a_*=(1-.03s^2)/.98$. Use trapezoidal densities
+with flat central intervals of width $s^2$. The low band extends
+from $s^2/2$ to $5s^2/2$. The unemployed account
+for $.01$ of the replacement group in the low band and $.09$ in the
+other band. Both employment states have positive density on both
+intervals. This yields the benchmark
+shared by the two experiments. Its initial inflation still has the
+chosen sign if the replacement fraction is small enough.
+
+Divide one flat interval into $k$ cells. In each, add to the
+unemployed subpopulation density a continuous signed change that
+integrates to zero against $1,a,a^2$, and subtract it from the
+employed subpopulation density. Both densities include their group
+shares. Write $y\in[1,2]$ for the position on the flat interval,
+with $a=s^2y$ in the low class and $a=a_*+s^2(y-3/2)$ in the high
+class. On cell $i$ let $v=k(y-1)-i+1$.
+The change in unemployed mass there is
+\[
+ \frac{\varepsilon}{800}\theta_i h(v)\,dy,\qquad
+ h(v)=10^{-4}\frac{d^3}{dv^3}\big[v^5(1-v)^5\big].
+\]
+Integration by parts gives the three cancellations. The scale keeps
+both densities nonnegative for every $\theta_i\in[-1,1]$. Use all
+$k\ge1$ and all such vectors $\theta$. Figure~\ref{dist:figure} shows how the two classes
+differ in the location of these perturbations.
+
+\begin{figure}[htbp]
+\centering
+\begingroup
+\setlength{\unitlength}{1pt}
+\newcommand{\assignmentcurve}{%
+\begin{picture}(0,0)
+\linethickness{.9pt}
+\qbezier(0.000,0.000)(1.875,0.387)(3.750,4.219)
+\qbezier(3.750,4.219)(5.625,7.935)(7.500,11.688)
+\qbezier(7.500,11.688)(9.375,15.355)(11.250,17.251)
+\qbezier(11.250,17.251)(13.125,19.087)(15.000,18.505)
+\qbezier(15.000,18.505)(16.875,17.884)(18.750,14.983)
+\qbezier(18.750,14.983)(20.625,12.061)(22.500,7.479)
+\qbezier(22.500,7.479)(24.375,2.890)(26.250,-2.503)
+\qbezier(26.250,-2.503)(28.125,-7.893)(30.000,-13.184)
+\qbezier(30.000,-13.184)(31.875,-18.465)(33.750,-22.836)
+\qbezier(33.750,-22.836)(35.625,-27.194)(37.500,-30.021)
+\qbezier(37.500,-30.021)(39.375,-32.831)(41.250,-33.731)
+\qbezier(41.250,-33.731)(43.125,-34.615)(45.000,-33.474)
+\qbezier(45.000,-33.474)(46.875,-32.318)(48.750,-29.276)
+\qbezier(48.750,-29.276)(50.625,-26.222)(52.500,-21.646)
+\qbezier(52.500,-21.646)(54.375,-17.062)(56.250,-11.491)
+\qbezier(56.250,-11.491)(58.125,-5.916)(60.000,0.000)
+\qbezier(60.000,0.000)(61.875,5.916)(63.750,11.491)
+\qbezier(63.750,11.491)(65.625,17.062)(67.500,21.646)
+\qbezier(67.500,21.646)(69.375,26.222)(71.250,29.276)
+\qbezier(71.250,29.276)(73.125,32.318)(75.000,33.474)
+\qbezier(75.000,33.474)(76.875,34.615)(78.750,33.731)
+\qbezier(78.750,33.731)(80.625,32.831)(82.500,30.021)
+\qbezier(82.500,30.021)(84.375,27.194)(86.250,22.836)
+\qbezier(86.250,22.836)(88.125,18.465)(90.000,13.184)
+\qbezier(90.000,13.184)(91.875,7.893)(93.750,2.503)
+\qbezier(93.750,2.503)(95.625,-2.890)(97.500,-7.479)
+\qbezier(97.500,-7.479)(99.375,-12.061)(101.250,-14.983)
+\qbezier(101.250,-14.983)(103.125,-17.884)(105.000,-18.505)
+\qbezier(105.000,-18.505)(106.875,-19.087)(108.750,-17.251)
+\qbezier(108.750,-17.251)(110.625,-15.355)(112.500,-11.688)
+\qbezier(112.500,-11.688)(114.375,-7.935)(116.250,-4.219)
+\qbezier(116.250,-4.219)(118.125,-0.387)(120.000,0.000)
+\end{picture}}
+\begin{picture}(383,184)(0,-8)
+\put(177,164){\makebox(0,0){\small Near the limit}}
+\put(321,164){\makebox(0,0){\small Near the mean}}
+\put(4,119){\makebox(0,0)[l]{\small Low class}}
+\put(4,45){\makebox(0,0)[l]{\small High class}}
+\multiput(117,119)(144,0){2}{\rule{120pt}{.3pt}}
+\multiput(117,45)(144,0){2}{\rule{120pt}{.3pt}}
+\put(117,119){\assignmentcurve}
+\put(261,45){\assignmentcurve}
+\put(321,130){\makebox(0,0){\footnotesize Fixed}}
+\put(177,56){\makebox(0,0){\footnotesize Fixed}}
+\put(117,0){\makebox(0,0){\small $0$}}
+\put(237,0){\makebox(0,0){\small $1$}}
+\put(261,0){\makebox(0,0){\small $0$}}
+\put(381,0){\makebox(0,0){\small $1$}}
+\put(177,0){\makebox(0,0){\small Cell position $v$}}
+\put(321,0){\makebox(0,0){\small Cell position $v$}}
+\end{picture}
+\endgroup
+\caption{Moving the same change in unemployed mass across wealth levels}\label{dist:figure}
+\begin{minipage}{.91\linewidth}\small
+The curves show $h(v)$ on the same scale for $\theta_i=1$.
+Multiplying by $\varepsilon/(800k)$ gives the change in unemployed
+mass per unit of $v$. The employed density moves in the opposite
+direction, leaving the wealth marginal unchanged. The horizontal
+lines mark zero change. Both cells have width $s^2/k$ in wealth.
+The near-mean cell contains 49 times as many households, so the
+change in the local unemployment rate there is smaller.
+\end{minipage}
+\end{figure}
+
+The matching is in population units. For any positive-length subinterval of a cell,
+the change in unemployed mass is identical after translation. The
+same need not hold for the unemployment rate within that subinterval.
+The original triangular peaks have no mass on either flat interval.
+The two trapezoids have identical widths and a mass ratio of
+$.98/.02=49$. Thus the same signed change in unemployed mass produces
+a change in the conditional probability of unemployment 49 times as
+large in the low interval. No uniformity over this ratio is claimed.
+
+Fix $s$ and $\varepsilon$ before varying the information budget.
+The whole low band has mass $.01\varepsilon\le 10^{-5}$. Each
+cell has zero net change, so every continuous test of the distribution
+converges to its benchmark value uniformly in $\theta$ as $k$ grows.
+Bounded support then gives compactness in both topologies. A single
+fixed class therefore contains all the resolutions used in the
+comparison.
+
+\subsection{What other data would close the gap?}
+
+The construction permits an agency to disclose any fixed list of
+$d$ additional integrals, including counts by wealth bracket or
+further moments. Precisely, fix Borel integrands integrable under
+the common benchmark. Retain each $\theta$ only if both translated
+populations give all $d$ benchmark values. The lower bound on this
+restricted low class is $c(1+d+q+B)^{-2}$ with $c$ independent of
+the list. The bound is attained in order by choosing the $d$
+integrands
+\[
+ 1_{\{j=U\}}\min(a,r_i)
+\]
+at evenly spaced interior thresholds $r_i$ in $[s^2,2s^2]$.
+The slope of the corresponding total as a function of the cap is
+the mass of unemployed households above the cap. Its change across
+two caps records employment composition between them. The density
+bound in these classes controls the interpolation error between
+observations. This statement concerns data fixed at the benchmark
+values. It gives no guarantee that an arbitrary list of $d$ redundant
+moments is as valuable as the designed caps.
+
+The low class gives a lower bound for any larger class containing it.
+On the upper side, the argument for households near the mean works
+even for arbitrarily large wealth. This gives a second comparison
+that allows the wealth distribution itself to vary.
+
+\begin{theorem}[Recovery over the annual population classes]
+\label{dist:annual}
+\normalfont
+For either mandate, any finite $z_0$, either protocol and each
+$g\in\{\pi,C,\mu\}$ separately,
+\[
+ \mathcal E_g(\mathcal D;q,B)\asymp n^{-2},
+ \qquad \mathcal D\in\{\mathcal P^+,\mathcal P\}.
+\]
+For every nonempty subclass $\mathcal D_0$ on which the joint
+subprobability measure on $[0,.95)\times\{E,U\}$ is fixed, including
+its mass, one has
+$\mathcal E_g(\mathcal D_0;q,B)\le K\exp[-c(q+\sqrt{B})]$.
+The constants are independent of the common low subpopulation.
+\end{theorem}
+
+Here and below $\asymp$ means bounds above and below by positive
+constant multiples uniformly in the budgets. The fast bound is
+one-sided. In particular, if the entire initial law is given, the
+error is zero. The proof uses $.95$ as a sufficient cutoff for
+uniformly interior household decisions. The results leave a large
+intermediate range between $2s^2$ and $.95$ in which the sharp cost
+of uncertainty about employment is unknown.
+
+\section{How the borrowing limit enters inflation}
+\label{dist:mechanism}
+
+Three steps explain the lower bound. First, start with a household's
+time to exhaust savings. Second, use the sequence of arrivals to
+separate the consumption paths generated by different assignments
+of unemployment. Third, check that solving for prices preserves this
+separation in each target. This last check matters even for the
+inverse-square exponent. A lower bound on a vector of equilibrium
+variables could be driven entirely by a variable the analyst has no
+interest in recovering.
+
+\subsection{The first arrival of an unemployed household}
+
+At the public state $(t,z_t,m_t)$, where $m_t$ is the current joint
+distribution conditional on public history, write $c_j(t,a)$ for
+the household consumption policy. Before liquidation, an unemployed household at zero consumes $b_t$
+and stays at zero until a job offer or the end of the year. At small positive wealth
+take $x=\sqrt a$. Uniformly at early dates $t\le .1$, the policy
+satisfies
+\begin{equation}
+ c_U(t,x^2)=b_t+\Gamma_t x+O(x^{4/3}),\qquad
+ \partial_x c_U(t,x^2)=\Gamma_t+O(x^{1/6}),
+ \label{dist:clock}
+\end{equation}
+with the derivative assertion for almost every $x$ at each state.
+Writing $db_t=\alpha_tdt+\sigma_t dW_t^0$ and $R_t=r_t-.05$, the
+coefficient satisfies
+\[
+ \Gamma_t^2=1.8b_t\big[1-b_t^2/c_E(t,0)^2\big]
+            -R_tb_t+2\alpha_t-3\sigma_t^2/b_t,\qquad
+ .26<\Gamma_t<.63 .
+\]
+The first term measures the drop in marginal utility upon receiving
+a job at zero wealth. The remaining terms reflect the return on
+savings relative to impatience and the drift and risk of the income
+floor. The first term dominates in the specified economy.
+
+The budget gives $\dot x=rx/2-(c_U(t,x^2)-b_t)/(2x)$ while $x>0$.
+The household therefore approaches zero at a speed bounded away
+from zero in square-root wealth. Finite arrival time alone says
+little about whether two adjacent groups arrive together. For that
+purpose the derivative estimate in \eqref{dist:clock} is essential.
+The Online Appendix derives it by bounding supporting slopes of the
+convex marginal utility policy in wealth. The resulting bound on the
+spatial derivative of the drift of $x$ is of order $x^{-5/6}$,
+which is integrable along a path to zero. Hence, writing $\tau(x)$ for first
+arrival from $x^2$ at date zero in the absence of a job offer,
+\begin{equation}
+ c_0(y-x)\le\tau(y)-\tau(x)\le K_0(y-x)
+ \qquad(0\le x<y\ \text{sufficiently small}) .
+ \label{dist:spacing}
+\end{equation}
+The positive constants apply simultaneously on a common set of
+public histories of probability one for the given start. In the
+matched construction the upper bound $\tau(x)\le11x$ implies
+that an initially unemployed household in the low band reaches
+zero before $20s$ if no offer arrives. In either experiment a
+fraction of at least $(\varepsilon/200)e^{-1.8}$ of the entire
+population stays unemployed at zero from $20s$ until liquidation.
+
+This timing also has implications for density close
+to the constraint. For an initially unemployed cohort with a density in $x$
+supported sufficiently close to zero, count only the unemployed still
+waiting for their first offer. At almost every date during arrival,
+if $r^{\rm in}_t$ is their flow into zero, their mass in $(0,x^2]$
+is $2xr^{\rm in}_t/\Gamma_t+o(x)$. This is the time needed to traverse
+the interval multiplied by the arrival flow. The formula excludes
+households who leave and later return to unemployment.
+
+\subsection{Which differences survive aggregation?}
+
+Consider two vectors $\theta,\theta'$ in the low class at Euclidean
+distance greater than $\sqrt{k}/8$. Hold the environment fixed at
+the equilibrium generated by $\theta$ and take differences in the
+order $\theta'-\theta$. The difference in unemployed subpopulation
+measures on the low interval is
+$(\varepsilon/800) f(y)\,dy$ in coordinates $y=a/s^2$. Here $f$
+consists of the cell shapes above with coefficients $\theta'_i-\theta_i$.
+By \eqref{dist:spacing} the wealth cutoff for households that have
+already exhausted savings moves through these cells in order. Denote
+the cutoff in $y$ by $\xi_t$, clipped to $[1,2]$ before and after the
+arrivals. Set
+\[
+ P_t=\int_{\xi_t}^2 f(y)\,dy .
+\]
+Apart from a common survival probability and a scale factor, $P_t$
+measures the change in the mass still drawing down savings among
+those with no job offer. Each completed cell contributes zero.
+Within cell $i$ the integral equals
+$(\theta_i'-\theta_i)k^{-1}\int_v^1 h(u)\,du$ at position $v$.
+By \eqref{dist:spacing} a change of position $dv$ in that cell takes
+time comparable to $(s/k)\,dv$. The integral of the squared primitive
+of $h$ on the unit interval is strictly positive. Consequently
+\[
+ \int_0^{20s}P_t^2\,dt
+ \ \ge\ c\,\frac{s}{k^3}\sum_{i=1}^k(\theta_i'-\theta_i)^2
+ \ \ge\ c_1\,\frac{s}{k^2}.
+\]
+
+There is a second integration between this mass difference and the
+difference in consumption. To see its role, let
+$D_t^r=\exp(\int_0^t R_v\,dv)$ using the rates under $\theta$.
+Let $c_t(y)$ denote consumption starting from $s^2y$ on the branch
+without an offer. Form the signed average
+\[
+ W_t=\int_1^2 f(y)D_t^r\big[b_t^{-2}-c_t(y)^{-2}\big]\,dy .
+\]
+The discounted gap $D_t^r[b_t^{-2}-c_t(y)^{-2}]$ vanishes on reaching
+zero. Before arrival its drift is bounded above by a strictly negative
+constant uniformly over the low band. The drift of the signed average
+$W_t$ is $-\mathcal L_t^0P_t$ up to an error of order $s/k$,
+where $\mathcal L_t^0$ is the magnitude of the pre-arrival drift
+evaluated at zero wealth. To control the error, the Online Appendix
+bounds the variation of that drift across the band by $O(s)$ and
+integrates against the primitive of $f$, of size $O(1/k)$.
+Integration by parts against the adapted process $P_t$, which
+vanishes at both endpoints, gives
+\[
+ E\int_0^{20s} W_t\dot P_t\,dt\ \ge\ c_2s/k^2 .
+\]
+The positive term is a weighted integral of $P_t^2$. The variation
+in the drift across these small wealth levels contributes only
+$O(s^2/k^2)$. Since $|\dot P_t|\le K/s$, Cauchy--Schwarz gives a
+lower bound of order $s^{3/2}/k^2$ for the root integrated squared
+size of $W$. This argument uses the cutoff as a test in the proof.
+It is never supplied to the analyst.
+
+\subsection{Why forward-looking prices retain the signal}
+
+Now let $\Delta$ compare the \emph{cleared} equilibrium under
+$\theta'$ with the one under $\theta$, in that order, using the
+same public shocks. In the early interval
+$[0,20s]$ the leading changes in $(C,\mu,J)$ have a common scalar
+factor $\varepsilon e^{-1.8t}W_t/800$ and direction
+\begin{equation}
+ \left(\frac{b_t^3}{2D_t^r},-\frac1{D_t^r},0\right).
+ \label{dist:direction}
+\end{equation}
+The ratio of the first two entries is the inverse slope of marginal
+utility at $b_t$. The error in this approximation, measured in
+$L^2$ over public risk and the early interval, is at most
+$K\varepsilon(\sqrt s+\varepsilon)s^{3/2}/k^2$.
+
+Two estimates underlie this restriction on feedback. Households
+switching status by the end of the interval have probability $O(s)$,
+and those initially employed have a smoother response near zero.
+The cost of restoring equilibrium decisions of the small replacement
+group carries its population weight a second time. For the large
+central group the discounted marginal utility of an interior
+household is a conditional expectation of terminal marginal utility.
+The pricing numerator $J$ is also controlled by a conditional
+expectation. Uniform time bounds for changes in these quantities
+give an extra factor of order $\sqrt s$ on the early interval. The
+Online Appendix proves the estimates jointly with bounds for signed
+changes in household choices. Taking absolute values of every cell
+before aggregating would lose the dependence on $k$.
+
+At fixed $J$ the goods market and \eqref{dist:price} now suffice to
+evaluate the effect on inflation. Write $p=J/\gamma$,
+$u=p^2/(200Y^2)$ and $\beta=b^3/(2D^r)$. Differentiate
+$Y=C+.1+p^2/(200Y)$ and $\pi=p/(100Y)$ along
+\eqref{dist:direction}. The result is
+\[
+ (\beta\partial_C-(D^r)^{-1}\partial_\mu)\pi
+ =\frac{\pi}{1+u}
+ \begin{cases}
+ -\beta/Y & \text{under real-rate discounting},\\
+ (1-u)/(D^r\mu)-\beta/Y & \text{under shareholder valuation}.
+ \end{cases}
+\]
+Under real-rate discounting, higher current output raises the cost
+of a given adjustment in the price level. Under shareholder valuation
+the decline in marginal utility more than offsets that effect in
+these parameter ranges. The two multipliers of inflation are bounded
+away from zero and have opposite signs.
+
+The initial pricing margin matters because both expressions are
+proportional to inflation. Let $\mathcal G$ be the event that both
+$J$ processes keep the benchmark sign and absolute value at least
+$.0001$ throughout the early interval. Its complement has probability
+$O(s)$. The proof first takes the martingale expectation in the
+calculation with $P_t$ and only then bounds the contribution from
+$\mathcal G^c$. This preserves the signal on $\mathcal G$ without
+conditioning that calculation on a future event. For the separated
+pairs, the sign of $E\int_0^{20s}1_{\mathcal G}\Delta C_t\Delta\pi_t\,dt$
+after multiplication by the benchmark inflation sign is negative
+under real-rate discounting and positive under shareholder valuation.
+The comparison concerns an integrated product on the specified event.
+The benchmark itself can differ across mandates. No sign restriction
+on the unconditional covariance of inflation and consumption follows.
+
+Fixing $s$ sufficiently small and then fixing $\varepsilon$ sufficiently
+small leaves a strictly positive lower constant independent of $k$.
+Thus each of the three equilibrium paths differs in the annual norm
+by at least $c_3/k^2$ whenever
+$|\theta-\theta'|>\sqrt{k}/8$.
+
+\subsection{From distinct paths to an information requirement}
+
+A report at distance strictly less than $c_3/(2k^2)$ from one path
+cannot be that close to a separated path. This observation
+applies to paths as elements of the space of square-integrable
+functions of time and innovations. Giving the analyst future
+innovations leaves the argument intact because the initial record
+is made before those innovations.
+
+Take $k=2048(1+d+q+B)$. The $d$ benchmark integrals impose at most
+$2d$ linear restrictions on $\theta$ when both translations must
+preserve them. For simultaneous continuous statistics the Online
+Appendix uses a Gaussian waist inequality \cite{Klartag} and a
+contraction result for log-concave measures \cite{FGP} to find a
+single vector of answers shared by exponentially many separated
+populations in that section of the cube. Even after the bits, at
+least half of them on average cannot be covered to the indicated
+accuracy at any fixed seed.
+
+For adaptive integrals, each new answer at a fixed history is affine
+in $\theta$. At fixed seed, simulate each possible bit string. A
+sequence of orthogonal projections gives the same answers after
+removing the dependence on previously observed directions. On each
+remaining slice the report is fixed and the set of parameters
+recovered accurately has diameter at most $\sqrt{k}/8$. Integrating
+slice volumes and summing over strings bounds the probability of
+accurate recovery under the uniform distribution on the section by
+one half. In both arguments the distribution used for averaging is
+independent of the random seeds. Averaging over seeds and taking
+the worst population gives the stated lower bound. In particular
+$d=0$ proves the lower bounds in Theorems~\ref{dist:location}
+and~\ref{dist:annual}.
+
+\section{What the agency can measure}\label{dist:upper}
+
+The lower bound allows any statistic permitted by the protocol,
+including one designed solely for inflation. The upper bound uses
+a single record for all three targets. It relies on two properties
+of the economy. The response of a population to given prices can be
+controlled by a family of capped wealth totals. An error in those
+responses gives a bound on the error after prices adjust.
+
+\subsection{Measuring changes at fixed prices}
+
+Take a true law $m$ and a proxy law $m'$ in the annual domain. First
+let households drawn from $m'$ optimize at the wages, transfers and
+rates of $m$. Compare the resulting averages of $c,1_{\{j=E\}}/c$
+and $c^{-2}$ with their values under $m$. Let $\eta_m(m')$ be the
+largest of the three annual $L^2$ discrepancies after division by
+$1,4,40$, respectively. At these prices every household has a
+well-defined optimal plan, even a household absent from $m$.
+The comparison is linear in the change of population before taking
+norms. A stability estimate for the equilibrium fixed point gives
+\begin{equation}
+ \max_{g\in\{\pi,C,\mu\}}\|g(m')-g(m)\|_2\le K\eta_m(m') .
+ \label{dist:stable}
+\end{equation}
+Here the left side uses the actual equilibrium of each law on the
+same public innovation space. The norm integrates over the year and
+public risk. The constant is uniform over the annual domain. A
+proxy that approximates these responses uniformly over the possible
+equilibrium environments can
+therefore be chosen before the analyst knows any realized prices.
+In the other direction, the Online Appendix bounds $\eta_m(m')$
+by six times the largest equilibrium discrepancy in $C,A/4,\mu/40$.
+This joint comparison alone cannot isolate the error in inflation.
+That step required the calculation in Section~\ref{dist:mechanism}.
+
+A useful wealth scale is
+\[
+ v(a)=\begin{cases}
+       \sqrt{a/28} & 0\le a\le7,\\
+       1-7/(2a) & a>7.
+      \end{cases}
+\]
+Let $m_j$ denote the conditional wealth law within initial type $j$.
+The Online Appendix shows
+\begin{equation}
+ \eta_m(m')\le K\max_{j\in\{E,U\}}\sup_{0<h\le1}
+ \left|\int\frac{\min(v(a)^2,h^2)}h\,d(m'_j-m_j)(a)\right| .
+ \label{dist:caps}
+\end{equation}
+All tests on the right are bounded by one. The square root at the
+bottom accommodates large responses to a small increase in wealth.
+The reciprocal at the top reflects a common limiting propensity to
+consume out of wealth.
+
+Why do caps suffice at the bottom despite the singular policy slope?
+Couple two households of the same initial employment type with
+identical shocks and different savings.
+Their discounted balances stay ordered and coincide once they meet.
+The cumulative multiplier on the borrowing constraint increases only
+at zero assets. Together, these properties determine the cross terms
+in a weighted squared norm of changes in marginal utility across
+neighboring wealth intervals. The Online Appendix uses this fact to bound a
+signed average of household responses by the largest discrepancy in
+capped wealth divided by the square root of the cap. The estimate
+retains cancellations between adjacent intervals even if one of them
+contains an atom at zero.
+
+\subsection{Compressing the upper tail}
+
+Households starting at $a\ge .95$ stay interior. Divide consumption and
+terminal shifted wealth by $1.5+a$ and set $x=1/(1.5+a)$. In the
+normalized budget, income independent of hours enters multiplied by
+$x$, and the worker's earnings term is proportional to $x^2$ divided
+by normalized consumption. At $x=0$ neither term depends on employment.
+The limiting normalized consumption $\tau_\infty$ is a public process
+common to both types. Hence
+\[
+ c(a)=(1.5+a)\tau_\infty+G_j(x)
+\]
+at fixed prices, with $G_j$ a bounded process-valued function also
+depending on shocks. The residual and the two reciprocal readings
+extend analytically to a common neighborhood of
+$[0,1/2.45]$ in the complex plane. The proof obtains the extension
+by iterating the household budget with the terminal marginal utility
+condition.
+
+The linear part of consumption can be removed before comparison
+because aggregate wealth and total mass are known. Its cancellation
+requires summing over both employment states. The remaining kernel
+is smooth even as wealth becomes unbounded, giving the high-wealth
+part of \eqref{dist:caps}. This also explains why using a first
+moment is meaningful. When a small number of households hold an
+appreciable share of debt, their linear consumption response survives
+aggregation. Fixing that total is consequential for the information
+problem.
+
+If the joint low-wealth law is known, the same argument proves the
+faster bound directly. For each employment group take the first $r$
+positive-order Chebyshev moments of $2(2.45)x-1$, setting the
+argument equal to one below $.95$. These functions are bounded and
+continuous. A uniform analytic extension gives approximation error
+$O(\rho^{-r})$ for some $\rho>1$. Rounding each coordinate
+to $b$ bits adds $O(2^{-b})$ because the coefficient bounds
+are summable. With $2r$ exact readings the analyst can perform the
+rounding after receipt. Sending just the rounded values costs $2rb$
+bits. Take $b=r$ and use whichever resource permits the larger $r$.
+The resulting exponent is proportional to the larger of $q$ and
+$\sqrt B$, hence at least a constant times their sum for large
+budgets. Selecting a law in each occupied quantization cell and applying
+\eqref{dist:stable} proves \eqref{dist:fast}. This proof also applies
+to the high class in Theorem~\ref{dist:location} since the changes
+there preserve the entire low subpopulation.
+
+\subsection{One record for the full class}
+
+For simultaneous statistics, mix the conditional law of $v$ within
+each type in equal proportions with the uniform law on $[0,1]$.
+The resulting quantile function $Q$ is $2$-Lipschitz even when the
+original law has atoms. Divide the probability interval into $r$
+equal cells $I_i$ and report
+\[
+ s_i=\left(r\int_{I_i} Q(u)^2\,du\right)^{1/2}.
+\]
+These statistics depend continuously on the law. For a given cap
+$h$, replacing the quantile by $s_i$ on each cell preserves the
+integral of $\min(Q^2,h^2)$ exactly on every cell wholly above or
+below $h$. At most one cell straddles the cap. That cell has
+probability $1/r$ and the oscillation of the capped square divided
+by $h$ there is at most $4/r$. The error is therefore $O(r^{-2})$
+uniformly in $h$. The uniform component is known and can be removed.
+
+For a release in bits, the list is sorted. Record the nondecreasing
+integers $\lfloor r s_i\rfloor$ by their positions
+$i+\lfloor r s_i\rfloor$ in a binary array of length $2r$.
+For $T_i=\lfloor r\sum_{j=1}^i s_j+1/2\rfloor$, $T_0=0$, send
+one further bit per cell,
+\[
+ T_i-T_{i-1}-\lfloor r s_i\rfloor\in\{0,1\}.
+\]
+This bounds the cumulative rounding error at every prefix. Keep the
+increments in that order even if they cease to be sorted. Comparing
+the original sorted records of two populations with the same code,
+summation by parts gives the same order of accuracy for all caps
+using $6r$ bits for the two types together.
+
+For adaptive integrals the agency measures
+piecewise linear functions on successively finer grids and uses
+cell masses to decide where to refine. At dyadic $r$ the construction
+needs at most $22r$ bounded integrals.
+
+Each scheme permits a finitely supported representative satisfying
+the debt, employment and outside restrictions. The analyst solves
+its equilibrium under the given mandate. Combining
+\eqref{dist:stable} and \eqref{dist:caps} gives the inverse-square
+upper bound using whichever budget permits the larger resolution.
+This completes the argument for both theorems. Selection of a legal
+representative and its exact equilibrium solution are part of the
+existence proof. No bound on the time needed to find or solve that
+economy follows.
+
+\section{How finely can unemployment vary with wealth?}
+\label{dist:modulus}
+
+The populations in the low class have continuous densities. As
+the reporting budget grows, the changes in employment assignment
+can occur on progressively narrower intervals with no reduction in
+amplitude. Suppose instead that the agency knows how quickly the
+initial density within each employment group can change with
+wealth. This restriction has a direct quantitative effect.
+
+Fix $H>0$ and a continuous, nondecreasing concave function
+$\omega:[0,1]\to[0,1]$ with $\omega(0)=0$ and $\omega(1)=1$.
+In either annual domain let $\mathcal D(H,\omega)$ consist of the laws
+whose conditional wealth distributions within each type have densities
+$f_j$ on $[0,.95)$ satisfying
+\begin{equation}
+ 0\le f_j\le H,\qquad
+ |f_j(a)-f_j(a')|\le H\omega(|a-a'|).
+ \label{dist:regular}
+\end{equation}
+This covers the entire restriction to the interval, including zero.
+The distribution at and above $.95$ retains the original freedom.
+
+\begin{theorem}[Regularity near the borrowing limit]
+\label{dist:smooth}
+\normalfont
+For either mandate, any finite $z_0$, either protocol and each
+$g\in\{\pi,C,\mu\}$ separately,
+\[
+ \mathcal E_g(\mathcal D(H,\omega);q,B)\asymp n^{-2}\omega(1/n).
+\]
+Constants may depend on $H$ and the fixed economy and are uniform in
+the normalized modulus and the budgets. The lower bound uses compact
+families with a common wealth marginal and positive mass reaching
+zero. The upper bound also allows additional fixed singular components
+below $.95$, including known atoms at zero.
+\end{theorem}
+
+For instance, a H\"older bound with exponent $\alpha\in(0,1]$
+gives order $n^{-(2+\alpha)}$. In the Lipschitz case an additional
+factor of $1/n$ in accuracy is available even though households
+can still exhaust their savings. This is a restriction on initial
+conditional wealth densities. It imposes no regularity on the law
+after a mass of unemployed households has reached zero. Nor does
+it directly bound the slope of the unemployment probability given
+wealth. That probability is the ratio
+$.1 f_U/(.1 f_U+.9 f_E)$ wherever the denominator is positive, and
+the denominator can be arbitrarily small.
+
+\paragraph{The gain in the upper bound.}
+Measure conditional capped wealth
+$p_j(r)=\int\min(a,r)\,dm_j(a)$. After subtracting any fixed
+singular contribution, this function has second derivative $-f_j(r)$
+for $0<r<.95$. On a wealth interval of length $h$, a quadratic
+approximation therefore has error at most a constant times
+$Hh^2\omega(h)$. Use caps $r_i=.95(i/m_0)^2$ for
+$i=1,\ldots,m_0$. Spacing the caps evenly in square-root wealth
+gives tighter control near zero where the bound for signed household
+responses is most demanding.
+
+Three earlier totals restrict the next one by quadratic interpolation.
+The Online Appendix shows that ten low-order binary digits of a
+suitably rounded total at each positive threshold and type suffice
+to distinguish the admissible values to the required precision.
+The first thresholds are controlled directly by the density bound.
+Residue coding has precedents in signal processing. Bhandari,
+Krahmer and Raskar \cite[Theorem 2]{BKR} give sampling conditions
+for recovering bandlimited signals up to a shift by an integer
+multiple of the modulus. Their algorithm uses an amplitude bound.
+Here the caps and rounding precision both vary across readings.
+The upper region requires only order $\log^2 m_0$ bits by the analytic
+approximation. Splitting the household response at $.95$ by projecting
+wealth once from above and once from below makes these two calculations
+compatible even with an atom at the cutoff. The resulting error is
+$O(m_0^{-2}\omega(1/m_0))$ at a total cost proportional to $m_0$.
+
+\paragraph{Why this is the entire gain.}
+Multiply each change in the low class with $k$ cells by
+$\omega(1/k)$. Before scaling, the change is uniformly bounded and
+$Kk$-Lipschitz in $y=a/s^2$. By concavity, scaling it this way
+enforces the desired continuity bound once the replacement
+fraction is chosen sufficiently small. In the proof of separation
+keep the original test $P_t$ and multiply the signed population
+changes by $\omega(1/k)$ before restoring market clearing. Both the
+leading effect and its error then acquire this factor. The parameters
+in the cube retain their original spacing, so the same counting
+argument gives the lower bound. Merely inserting the smaller changes
+into a result for widely separated parameters would miss this step.
+
+\begin{table}[tb]
+\centering
+\caption{Accuracy of one initial release}\label{dist:rates}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.49\linewidth}p{.20\linewidth}p{.21\linewidth}@{}}
+\hline
+Initial population class & $q$ exact readings & $B$ bits alone\\
+\hline
+Full annual class or matched low class &
+$\asymp (1+q)^{-2}$ & $\asymp (1+B)^{-2}$\\[4pt]
+Conditional densities below $.95$ uniformly Lipschitz &
+$\asymp (1+q)^{-3}$ & $\asymp (1+B)^{-3}$\\[4pt]
+Joint law below $.95$ fixed, including the matched high class &
+$\le K e^{-cq}$ & $\le K e^{-c\sqrt B}$\\
+\hline
+\end{tabular}
+
+\smallskip
+\begin{minipage}{.96\linewidth}
+\footnotesize
+Each entry concerns root expected integrated squared error for one
+of inflation, aggregate consumption or mean marginal utility. The
+first numerical column sets $B=0$ and applies to each of the two
+protocols in Section~\ref{dist:data}. The Lipschitz row uses a fixed
+positive bound on density levels and Lipschitz constants. The last
+row gives sufficient information budgets only.
+\end{minipage}
+\end{table}
+
+\section{Interpreting the information budget}\label{dist:practice}
+
+Table~\ref{dist:rates} holds the observation rules fixed. Actual
+statistical systems also differ in the timing and precision of data
+and in whether they cover the population. Three changes to the
+experiment illustrate why a cost in exact statistics is specific to
+an information protocol. The Online Appendix proves the following
+comparisons on both full annual domains for each target separately.
+
+\paragraph{Choosing questions after seeing answers.}
+If deterministic continuous statistics can be requested one at a
+time, each continuous in the law at any fixed earlier history, $q$
+such readings followed by $B$ bits give order $(2^q+B)^{-2}$.
+This exploits exact equality tests. The argument builds on adaptive
+continuous measurements studied by Krieg, Novak and Ullrich
+\cite{KNU} and Ullrich \cite{Ullrich}. For continuous targets on
+compact metric spaces, Gao and Gao \cite[Corollary 4.2]{Gao}
+show that the optimal worst-case error with $2^q-1$ simultaneous
+continuous measurements is at most that with $q$ sequential exact
+scalar readings.
+Here the lower bound also accounts for the subsequent message.
+A different change is to allow
+a continuous nonlinear statistic chosen using an exact shared random
+seed. One such real answer can give zero expected error for every
+population, with the exceptional seeds depending on the population.
+The construction uses an almost-everywhere injection due to Izzo
+\cite{Izzo}. These results illustrate the role of simultaneous
+deterministic design for nonlinear statistics. Adaptation and
+randomization of bounded \emph{linear} queries are already permitted
+in the main results.
+
+\paragraph{Errors in the release.}
+Set $B=0$. Suppose each answer can be wrong by up to
+$\sigma\in[0,1]$ in absolute value, with errors allowed to depend
+measurably on the seed and available transcript at each law.
+Normalize continuous statistics to be $1$-Lipschitz in the maximum
+of the two within-type total variation distances, each defined by
+the supremum over events. Restrict linear queries to kernels in
+$[0,1]$. The optimal worst-case error has
+order $(1+q)^{-2}+\sigma$. Sensitivity matters because an arbitrary
+rescaling of a report could make a fixed absolute tolerance negligible.
+Krieg et al.\ \cite{KNPU} study more general noisy adaptive
+measurements. Here the nonlinear statistics are simultaneous and
+share a sensitivity bound. Adaptive readings are restricted to
+normalized linear integrals.
+
+\paragraph{Sampling households.}
+Replace all questions and messages by $l\ge1$ independent initial
+labels drawn from $(1-\alpha)m+\alpha h$, where $0\le\alpha\le1$
+and $h$ is an arbitrary probability on the label space. The sharp
+order is $l^{-1/2}+\alpha$. The bounded tests in \eqref{dist:caps}
+explain why a variance bound on wealth is unnecessary. The analyst
+can fit a feasible population to those tests while imposing the known
+amount of debt. Estimating total wealth from the sample would remove
+a key premise. The contamination lower bound uses the overlap
+argument of Chen, Gao and Ren \cite{ChenGaoRen}. The sample size
+describes how many initial labels the analyst sees. The economy
+itself retains a continuum of households.
+
+\section{Conclusion}
+
+An analyst can know every quantile of wealth and still lack the
+information needed to track inflation accurately. In the matched
+comparison the missing information is the employment status of
+households within a narrow wealth interval. Close to the borrowing
+limit, successive groups exhaust their savings at distinct dates.
+Their changing consumption enters the current cost of adjusting
+prices. Near mean wealth, a short list of bounded integrals can
+account for the same variation in employment assignments. Knowledge
+of how smoothly the two employment groups are distributed across
+low wealth levels gives a separate gain. Under the uniform Lipschitz
+restriction, achieving error $\epsilon$ on the full restricted
+class takes order $\epsilon^{-1/3}$ bits, compared with
+$\epsilon^{-1/2}$ without a common smoothness bound.
+
+For a data provider the results suggest a concrete way to think
+about resolution. A set of totals for unemployed wealth capped at
+different thresholds can be useful because it distinguishes groups
+with different times to exhaustion. In this economy, that rationale
+for finer detail applies when employment composition near zero
+is both uncertain and allowed to change rapidly. An unbounded upper
+tail alone poses no comparable obstacle when aggregate debt is known
+and the entire low group is observed at the outset.
+
+The result is about the cost of missing data in one annual economy.
+It gives no estimate of the return to an extra survey question at
+current budgets. That return could depend on how much mass lies near
+the borrowing limit, on the precision of existing records and on
+whether subsequent observations of prices are available. Even with
+the present information rules, the sharp cost of locating missing
+employment data between the two wealth ranges remains unknown.
+\section*{Research materials}
+The \href{\paperrepo/releases/tag/v1.0.0}{versioned research archive}
+contains the article, online appendix, figure code, verification
+programs and a guide to the proofs. The results are theoretical.
+No household records or estimated data enter the analysis.
+The text and figures are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+and the software and Lean files under
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+
+\section*{Generative AI and author responsibility}
+Linwei Song framed the research question, set the standards for
+proof and replication, organized critical reviews and decided
+the scope and form of publication. Generative AI played a substantial
+role in the research itself. AI agents, including OpenAI Codex,
+developed mathematical arguments, proposed and revised proofs,
+searched for counterexamples, compared the literature, wrote and
+edited the manuscript, and produced Lean proofs, verification
+programs and code for the figures. Separate AI reviews used
+Gemini Neon. The precise model versions used throughout development
+were not recorded consistently.
+
+These reviews identified problems that led to revisions.
+They do not constitute peer review. The numerical checks address
+specific bounds. Lean verifies selected mathematical steps.
+The continuous-time equilibrium and probability arguments still
+require assessment of the written proofs. No claim is made that
+the author personally rederived every step. Responsibility for the
+content and for correcting errors rests with Linwei Song.
+\bibstart
+\bibitem{Achdou} Achdou, Yves, Jiequn Han, Jean-Michel Lasry,
+Pierre-Louis Lions and Benjamin Moll (2022). Income and Wealth
+Distribution in Macroeconomics: A Continuous-Time Approach.
+\emph{Review of Economic Studies} 89, 45--86. doi:10.1093/restud/rdab002.
+
+\bibitem{Atashbar} Atashbar, Tohid (2026). The Limits of Economic
+Aggregation: Heterogeneous Agents, Policy Switching, and Sharp
+Approximation Bounds. Working paper, version 1.1, December 19.
+\texttt{https://aixiv.online/pdf/2612.08536}.
+
+\bibitem{BKR} Bhandari, Ayush, Felix Krahmer and Ramesh Raskar (2021).
+On Unlimited Sampling and Reconstruction.
+\emph{IEEE Transactions on Signal Processing} 69, 3827--3839.
+doi:10.1109/TSP.2020.3041955. Theorem number from
+arXiv:1905.03901v2, November 30, 2020.
+
+\bibitem{ChenGaoRen} Chen, Mengjie, Chao Gao and Zhao Ren (2016).
+A General Decision Theory for Huber's $\epsilon$-Contamination Model.
+\emph{Electronic Journal of Statistics} 10, 3752--3774.
+doi:10.1214/16-EJS1216.
+
+\bibitem{FGP} Fathi, Max, Nathael Gozlan and Maxime Prod'homme (2020).
+A Proof of the Caffarelli Contraction Theorem via Entropic Regularization.
+\emph{Calculus of Variations and Partial Differential Equations}
+59, article 96. doi:10.1007/s00526-020-01754-0.
+
+\bibitem{Gao} Gao, Andrew and William Gao (2026).
+Recovering Smooth Signals from Noisy Adaptive Measurements.
+arXiv:2612.22873v1, December 14.
+
+\bibitem{Izzo} Izzo, Alexander J. (2016). Existence of Continuous Functions
+That Are One-to-One Almost Everywhere. \emph{Mathematica Scandinavica}
+118(2), 269--276. doi:10.7146/math.scand.a-23688.
+
+\bibitem{Klartag} Klartag, Bo'az (2017). Convex Geometry and Waist
+Inequalities. \emph{Geometric and Functional Analysis} 27, 130--164.
+doi:10.1007/s00039-017-0397-8. Theorem number from arXiv:1608.04121v2.
+
+\bibitem{KNU} Krieg, David, Erich Novak and Mario Ullrich (2026).
+How Many Continuous Measurements Are Needed to Learn a Vector?
+\emph{Proceedings of the American Mathematical Society}, online.
+doi:10.1090/proc/17901. Theorem and remark numbers refer to
+arXiv:2412.06468v2, September 2026.
+
+\bibitem{KNPU} Krieg, David, Erich Novak, Leszek Plaskota and
+Mario Ullrich (2026). Noisy Nonlinear Information and Entropy Numbers.
+\emph{Journal of Fourier Analysis and Applications} 32, article 36.
+doi:10.1007/s00041-026-10249-z.
+
+\bibitem{KS} Krusell, Per, and Anthony A. Smith, Jr.\ (1998).
+Income and Wealth Heterogeneity in the Macroeconomy.
+\emph{Journal of Political Economy} 106, 867--896. doi:10.1086/250034.
+
+\bibitem{LiuPM} Liu, Laura and Mikkel Plagborg-M{\o}ller (2023).
+Full-Information Estimation of Heterogeneous Agent Models Using
+Macro and Micro Data. \emph{Quantitative Economics} 14, 1--35.
+doi:10.3982/QE1810.
+
+\bibitem{Ullrich} Ullrich, Mario (2026). A Borsuk--Ulam Theorem for
+Adaptive Continuous Measurements. arXiv:2610.33781v1.
+\bibend
+\end{document}

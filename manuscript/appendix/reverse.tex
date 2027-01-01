@@ -1,0 +1,249 @@
+\section{What frozen prices can reveal about market clearing}
+\label{app:reverse}
+
+Keep the common initial date, liquidation date, public factor,
+innovations and mandate of Appendix~\ref{app:forward}. Let $m,n$ be
+any two initial laws of Proposition~\ref{prop:extended}, with finite
+first moments. Write $D=D(m,n)$ for the maximum of the public $L^2$
+norms of the differences in $C,A/4,\mu/40,R$, and $\eta_m(n)$ for
+the residual at the prices of $m$.
+
+\begin{proposition}[Reverse stability]\label{prop:reverse}
+\normalfont
+The frozen residual satisfies
+\begin{equation}
+ \eta_m(n)/6\le D(m,n).
+ \label{eq:reverse-joint}
+\end{equation}
+In fact
+\begin{equation}
+ \|\Delta R\|_2\le .085D,\qquad
+ D=\max\{\|\Delta C\|_2,\ \|\Delta A\|_2/4,\ \|\Delta\mu\|_2/40\}.
+ \label{eq:reverse-price}
+\end{equation}
+Thus the estimate detects a joint discrepancy. It gives no lower
+bound on any particular component, including inflation.
+\end{proposition}
+
+\paragraph{The public price equation.}
+For public variables use $\Delta g=g_n-g_m$. Along the segment
+between the two public inputs in \eqref{eq:extended-box}, use the
+formulas for $Y,k,F$ at the common productivity path. The derivative
+bounds in Appendix~\ref{app:extended} yield
+\begin{align*}
+ \|\Delta Y\|_2&\le(1.001+.59)D,\quad
+ \|\Delta k\|_2\le k^\circ D,\quad
+ k^\circ=3k_*\left(\frac{1.591}{.703}+\frac4{1.395}\right),\\
+ \|\Delta F\|_2&\le
+ \left[\left(\frac{7.5 k_*\cdot1.395}{.735}-1\right)1.591+5k_*\cdot4\right]D
+ \le8.6D ,
+\end{align*}
+where $k_*=.238$. Apply the same spread estimate to the two
+equilibria, with the changes in $\mu$ and $R$ bounded by $40D$ and
+$D$. The real-rate and shareholder numerators divided by the current
+weight have difference bounds $LD$ with
+\[
+ L=\max\left\{.708\cdot8.6+.137,\
+ \frac{.708(2.95\cdot8.6+.137\cdot40)+.137(2.95/2.48)\cdot40}{2.48}
+ \right\}.
+\]
+The difference of the two spreads is therefore bounded in norm by
+\[
+ \frac{L+.137(2.95/2.48)\cdot1.591/.703}{200\cdot.703}D\le.085D .
+\]
+If $D>0$ the spread cannot attain the maximum defining $D$, which
+proves \eqref{eq:reverse-price}. At $D=0$ the equality is immediate.
+
+\subsection{Household responses at two clearing price systems}
+
+On the initial label space of $n$, compare each household's optimum
+at the prices of $n$ with its optimum at the prices of $m$, denoted
+by a hat. Use the same private clocks for the two optima. Write
+$\delta$ for their difference, in that order. In particular
+$\delta c=c_n-\widehat c$ for the same household, whereas $\Delta C$
+compares the actual population averages under different initial laws.
+Use $G,O$ from $n$ throughout.
+
+\paragraph{Central households.}
+The result for arbitrary central labels in
+Section~\ref{par:forward-tag} places both paths in the band $I_s$.
+Let $X_d=\|1_G\delta H_T\|_2$ and $c_d=\|1_G\delta c\|_2$ in the
+joint probability norm, integrating also over time for consumption.
+Interpolate the two terminal variables and the two spreads in the
+conditional marginal formula. The derivative bounds there require
+only the terminal interval $[l,h]$ and the spread box. Hence
+\[
+ c_d\le .272X_d+.246D .
+\]
+To estimate $X_d$, subtract the two budgets \eqref{eq:pool-budget}
+with $x=H-2.5$. The interest terms give
+$r_n\delta x+\widehat x\Delta R$, with $|\widehat x|\le .55$.
+The remaining difference is
+\begin{align*}
+ \delta f_U &=\Delta R-\delta c,\\
+ \delta f_E &=\frac{\Delta C-u\Delta R-k_m\Delta A}{e}
+       +(1/c_n-A_n/e)\Delta k
+       -\left(1+\frac{k_m}{c_n\widehat c}\right)\delta c .
+\end{align*}
+Recall $e=.9,\ u=.1$. Set
+\begin{align*}
+ v_a&=\max\{1/a_--1.395/e,\ 1.526/e-1/a_+\},\\
+ \mathcal Z_E&=(|\Delta C|+u|\Delta R|+k_*|\Delta A|)/e+v_a|\Delta k|,\\
+ M_E&=(1+u+4k_*)/e+v_a k^\circ .
+\end{align*}
+Then $\|\mathcal Z_E\|_2\le M_ED$ and $M_E>1$. A pointwise substitution of
+$\mathcal Z_E$ for the unemployed term $|\Delta R|$ would be unjustified.
+For example, at equal $C,A$ and opposite spreads, $Y$ and $k$ are
+unchanged, leaving $\mathcal Z_E=u|\Delta R|/e$. This illustrates the
+algebraic issue without requiring these trial inputs to clear markets.
+
+Instead set
+$\mathcal Z_s=1_{G\cap U_s}|\Delta R_s|+1_{G\cap E_s}\mathcal Z_{E,s}$.
+Write $\langle\cdot\rangle_n$ for integration under $n$ over initial
+labels and private innovations given the public history. The two
+type contributions have disjoint support. Since $.2e=1.8u$ and
+switches are independent of public innovations, conditional type
+masses in $G$ are bounded above by their full masses $e,u$, even when
+type and membership in $G$ are dependent. Cauchy's inequality in
+time with $T-t\le1$ gives, for the interest factor of $n$,
+\begin{align*}
+ \left\|\int_t^T B^n_{s,T}\mathcal Z_s\,ds\right\|_2^2
+ &\le B_*^2 E\int_t^T\langle \mathcal Z_s^2\rangle_n\,ds\\
+ &\le B_*^2(u\|\Delta R\|_2^2+e\|\mathcal Z_E\|_2^2)
+ \le B_*^2M_E^2 D^2 .
+\end{align*}
+The last step uses $u+eM_E^2\le M_E^2$. Apply the same time
+inequality to $\widehat x\Delta R$ and the direct consumption term.
+With $g=1+k_*/a_-^2$ this yields
+\[
+ X_d\le B_*[g c_d+(.55+M_E)D].
+\]
+Now $.272 B_*g<.528679$. Substitution, rounding only the final
+coefficients upward, gives
+\begin{align*}
+ X_d&\le X^\circ D,\qquad
+ X^\circ=\frac{B_*(.55+M_E+.246g)}{1-.272B_*g}\le10.072956,\\
+ c_d&\le(.272X^\circ+.246)D\le c^\circ D,\qquad c^\circ=2.985844 .
+\end{align*}
+
+\paragraph{A bound at every initial label.}
+Fix any $i=(a,j)$ with $a\ge0$, including one of zero population
+mass. Define $d=d_t(a)$, $\ell=1+d/2$,
+$\chi=\max(1,\ell/2)$ and $z^c=\lambda_j\chi/c$, using the current
+type for $\lambda_j$. The individual bounds of
+Appendix~\ref{app:household} apply to both frozen environments
+at this label. The argument of Appendix~\ref{app:variation} uses
+only these bounds and the public box. It applies also to labels in $G$.
+For each fixed label the norms below use the probability law of the
+innovations from that start, whether or not the label is an atom.
+\begin{equation}
+ \|\delta z^c\|_{2\mid i}\le60D,\qquad
+ \left\|\frac{\delta c}{1.5+a}\right\|_{2\mid i}
+       \le\frac{60\cdot1.062^2}{.65}D .
+ \label{eq:reverse-tag}
+\end{equation}
+
+For each scale use $I=I(1,4,1)$ from \eqref{eq:forward-income},
+with the coefficients $q_0,A_*$ from Appendix~\ref{app:variation}.
+The income bound is $ID$. The energy estimate
+\eqref{eq:outside-energy} and its discount bounds give
+\begin{gather*}
+ q_0\|\delta z^c\|_{2\mid i}\le Q,\qquad Q^2\le b_1 D Q+b_0D^2,\\
+ b_1=A_*I+7.47\cdot.76+20,\qquad b_0=6.55(I+.76).
+\end{gather*}
+The first three numerical columns below are upward bounds computed
+from the unrounded formulas.
+\[
+ \begin{array}{c|rrr|r}
+  &I&b_1&b_0&60q_0\\\hline
+ \chi=1&7.660232&59.688628&55.152516&72.6\\
+ \chi>1&7.030787&46.066482&51.029653&64.8
+ \end{array}
+\]
+In both rows $(60q_0)^2>b_1(60q_0)+b_0$, which proves the first
+bound for $D>0$. If $D=0$, $Q=0$. The second bound follows from
+$c_n,\widehat c\le1.062\chi$, $\chi\le1.5+a$ and
+$|\delta c|=c_n\widehat c\,|\delta z^c|/(\lambda_j\chi)$.
+
+\subsection{Returning to the population}
+
+At a fixed type the central readings $c,1_E/c,c^{-2}$
+have Lipschitz constants $1,1/a_-^2,2/a_-^3$ in consumption.
+Conditional Jensen bounds the changes in their
+unnormalized central integrals by those constants times $c^\circ D$.
+At each outside label the respective absolute changes are bounded by
+\[
+ \frac{a_-^2(1+1.5d)}{.65}|\delta z^c|,\qquad
+ |\delta z^c|,\qquad \frac{2}{.33\cdot.65}|\delta z^c| .
+\]
+Indeed $\ell^2/\chi\le1+1.5d$, and $\lambda_E=1$ for the second
+reading. Integrate the conditional norms by Minkowski, using
+\eqref{eq:reverse-tag} and $\int_O(1+1.5d)\,dn\le.05$. The outside
+estimate uses only first moments. Add the changes of the actual
+public flows, for instance
+$\|\widehat C-C_m\|_2\le\|\widehat C-C_n\|_2+\|\Delta C\|_2$.
+The three contributions to $\eta_m(n)$ are bounded by the following
+coefficients times $D$.
+\begin{align*}
+ 1+c^\circ+.05a_-^2\cdot60/.65&\le5.287203,\\
+ 1+(c^\circ/a_-^2+.05\cdot60)/4&\le4.397391,\\
+ 1+\big(2c^\circ/a_-^3+2\cdot.05\cdot60/(.33\cdot.65)\big)/40
+       &\le2.696435 .
+\end{align*}
+This proves \eqref{eq:reverse-joint}.
+
+\begin{corollary}[Mixtures of two populations]\label{cor:mixture}
+\normalfont
+For $m_\alpha=(1-\alpha)m+\alpha n$ and $0\le\alpha,\beta\le1$,
+\begin{equation}
+ \frac{|\beta-\alpha|}{414}D(m,n)
+ \le D(m_\alpha,m_\beta)
+ \le 414^2|\beta-\alpha|D(m,n).
+ \label{eq:mixture}
+\end{equation}
+Consequently the joint public flows are either constant along the
+entire mixture segment or form a bi-Lipschitz function of the mixture share.
+\end{corollary}
+
+The mean, share and outside charge restrictions are affine in the
+law at a fixed starting date, so every mixture is admissible.
+At the prices of $m_\alpha$, the vector of frozen aggregate readings
+is linear in the population being integrated. Each household
+optimizes at these same prices, including at labels absent from
+$m_\alpha$. Thus
+$\eta_{m_\alpha}(m_\beta)=|\beta-\alpha|J_\alpha$,
+where $J_\alpha$ is the maximum of the scaled norms of the differences
+between the two endpoint populations' readings at those prices.
+In particular $J_\alpha$ equals the sum of the two residuals from
+$m_\alpha$ to the endpoints.
+
+Write $S=D(m_\alpha,m)+D(m_\alpha,n)$. The triangle inequality in
+the common public flow space, \eqref{eq:forward} and
+\eqref{eq:reverse-joint} give
+\[
+ D(m,n)\le S\le69J_\alpha,\qquad J_\alpha\le6S .
+\]
+Freezing instead at each endpoint and using symmetry of $D$ gives
+\[
+ S\le69[\alpha\eta_m(n)+(1-\alpha)\eta_n(m)]
+ \le414D(m,n).
+\]
+Applying both comparisons once more to $m_\alpha,m_\beta$ proves
+\eqref{eq:mixture}. This rules out a vanishing first-order joint
+response along a mixture with distinct endpoint flows, without
+assuming differentiability of equilibrium in the initial law.
+
+More generally, let $\Phi(m)$ be the public triple $(C,A/4,\mu/40)$
+and let $\mathcal L_m(n)$ be the same readings integrated against
+$n$ at $m$'s prices. The two inequalities identify the whole set of
+admissible populations generating $\Phi(m)$ as
+\[
+ \{n:\Phi(n)=\Phi(m)\}
+   =\{n:\mathcal L_m(n)=\mathcal L_m(m)\}.
+\]
+It is convex, cut out by linear restrictions at one fixed price system.
+This description may involve infinitely many restrictions.
+If the directional derivative of $\Phi$ toward $n$ exists in the
+public flow norm, it vanishes exactly when the response is constant
+along this entire segment. Indeed divide \eqref{eq:mixture} by
+$\beta$ at $\alpha=0$ and let $\beta$ decrease to zero.

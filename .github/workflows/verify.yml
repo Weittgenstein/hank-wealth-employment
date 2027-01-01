@@ -1,0 +1,67 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: Lean and Python checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the distributed inputs
+        run: |
+          sha256sum --strict --check SHA256SUMS
+          if [[ -f manuscript/distribution.tex ]]; then
+            (cd verification && sha256sum --strict --check results/manifest17.sha256)
+          fi
+          python3 -IB -c 'import sys; print(sys.version); assert sys.version_info >= (3, 11)'
+
+      - name: Install the pinned Lean release with Std
+        run: |
+          # https://github.com/leanprover/lean4/releases/tag/v4.37.0-rc2
+          version=4.37.0-rc2
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v$version"
+          cd "$RUNNER_TEMP"
+          archive="lean-$version-linux.tar.zst"
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error \
+            --location --retry 3 --output "$archive" \
+            "https://github.com/leanprover/lean4/releases/download/v$version/$archive"
+          digest=21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum --check --strict
+          mkdir lean
+          tar --zstd --extract --file "$archive" --strip-components=1 --directory lean
+          "$RUNNER_TEMP/lean/bin/lean" --version | grep -F "version $version,"
+          echo "LEAN=$RUNNER_TEMP/lean/bin/lean" >> "$GITHUB_ENV"
+
+      - name: Replay calculations and audit each Lean theorem
+        run: |
+          python3 -IB replication/run.py verify
+          cat build/axioms.tsv
+          cmp build/axioms.tsv verification/axioms.tsv
+          sha256sum build/axioms.tsv
+
+      - name: Regenerate the standalone manuscript sources
+        run: |
+          if [[ -f manuscript/states.tex ]]; then
+            python3 -IB replication/table.py
+          fi
+          python3 -IB replication/editions.py
+          for source in paper/*.tex; do cmp "$source" "build/${source##*/}"; done
+          python3 -IB replication/illustration.py
+          cmp build/overview.svg paper/overview.svg
+          sha256sum build/*.tex
+          sha256sum --strict --quiet --check SHA256SUMS

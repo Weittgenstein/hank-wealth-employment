@@ -1,0 +1,7 @@
+projected input X C A mu Y k F 4.279409 2.164000 7.917688 54.199302 2.166164 6.252552 14.594537
+normalized residual X R O-small O-large 2.025487 3.284964 3.678225 2.308950
+public C A mu R 68.843776 198.394627 1160.748999 4.920000
+reverse k gain X G-consumption 3.663207 0.528679 10.072956 2.985844
+reverse I linear constant positive test point 7.660232 59.688628 55.152516 72.600000
+reverse I linear constant positive test point 7.030787 46.066482 51.029653 64.800000
+reverse C A/4 mu/40 5.287203 4.397391 2.696435

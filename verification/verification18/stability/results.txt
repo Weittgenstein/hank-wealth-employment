@@ -1,0 +1,7 @@
+Lipschitz C A mu R 0.542112 1.548593 8.996339 0.040000
+relaxed square, contraction, gap, correction factor 6013/6400 97/100 3/100 123
+forward C A mu R 68.843776 198.394627 1160.748999 4.920000
+pointwise counterexample: employed envelope / unemployed term 1/9
+reverse M X c 3.500724 10.072956 2.985844
+reverse rounded C A/4 mu/40 5.287203 4.397391 2.696435
+fixed initial cap, trace coefficient margin, intersection at calendar zero checked

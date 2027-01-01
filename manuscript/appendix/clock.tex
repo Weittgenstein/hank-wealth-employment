@@ -1,0 +1,331 @@
+\section{The speed and timing of first contact}\label{app:clock}
+
+A household that remains unemployed can reach zero wealth in finite
+time. The lower bound for recovering aggregate flows needs more.
+Different starting wealths must leave a detectable gap between their
+arrival times, even on arbitrarily fine wealth intervals. We derive
+this gap from the convexity of the household marginal proved by the
+signed-sum argument in Appendix~\ref{app:secants}.
+
+Take $T=1$ and either mandate. Use equilibrium prices from
+Proposition~\ref{prop:extended} at any admissible first-moment start.
+At any starting date $t<1$ let $D_v=D_{t,v}$ on $t\le v\le1$.
+Write $c_j(v,a)$ for the
+feedback of Appendix~\ref{app:continuation} evaluated at the current
+public state, and $q_j(v,a)=c_j(v,a)^{-2}$, with no discount in $q_j$.
+Let $\lambda=1.8$ and $\nu=.2$ be the exit rates from unemployment
+and employment. Put $db_v=\alpha_v\,dv+\sigma_v\,dW^0_v$.
+It\^o's formula gives
+\[
+ \alpha_v=-(.002z_v+.001\tanh z_v)\operatorname{sech}^2 z_v,\qquad
+ \sigma_v=.002\operatorname{sech}^2 z_v,\qquad
+ |\alpha_v|\le.003,\quad |\sigma_v|\le.002 .
+\]
+Throughout this appendix $K$ denotes a uniform finite constant, which may
+increase from line to line.
+
+\begin{proposition}[Consumption and first arrival]\label{prop:clock}
+\normalfont
+For $t<1$ define the positive coefficient $\Gamma_t$ by
+\begin{equation}
+ \Gamma_t^2=\lambda b_t(1-b_t^2 q_E(t,0))-R_tb_t
+                +2\alpha_t-3\sigma_t^2/b_t .
+ \label{eq:clock-coefficient}
+\end{equation}
+Then $.26<\Gamma_t<.63$, and uniformly for $t\le.1$ and small positive $x$,
+\begin{equation}
+ c_U(t,x^2)=b_t+\Gamma_t x+O(x^{4/3}),\qquad
+ \frac{d}{dx}c_U(t,x^2)=\Gamma_t+O(x^{1/6})
+ \label{eq:clock-expansion}
+\end{equation}
+with the derivative assertion for almost every $x$ at each state.
+Write $\tau_t(x)$ for the first time wealth reaches zero starting
+from $x^2$ at $t$ and remaining unemployed. For $t\le.05$ and all
+sufficiently small $0\le x<y$, on a common set of public paths of
+full measure from a given start,
+\begin{equation}
+ 2e^{-Kx^{1/6}}(y-x)\le\tau_t(y)-\tau_t(x)
+       \le 11e^{Kx^{1/6}}(y-x).
+ \label{eq:clock-spacing}
+\end{equation}
+\end{proposition}
+
+\subsection{Following a household until its next switch}
+
+At every admissible public state, the marginal $q_j(v,a)$ is
+nonincreasing and convex in $a$ on $[0,7]$. Indeed at the start of
+the frozen problem $D=1$. Thus the nonnegative decreasing numbers
+$m_i$ above \eqref{eq:gram-sum} are the negatives of the successive
+secant slopes of $q_j$ for \emph{any} partition. Apply this to a
+partition containing any specified triple of points.
+
+The paths used below have a simultaneous construction. Fix a
+continuous public state path in the domain. In a segment of constant
+type, integrate the budget with the continuous feedback. The
+noninterest drift $L_j+1_{\{j=E\}} k/c_j-c_j$ is nonincreasing
+in wealth by \eqref{eq:ordered-assets} at each state. At zero the
+unemployed drift vanishes. When employed and $0\le a\le.01$, restart
+the bounds in Appendix~\ref{app:household} at that wealth. Then
+$c_E\le.531$ and the drift is bounded below by
+\[
+ (.603-.052-.1\cdot.338)/.9
+     +.149(1/.55-1.526/.9)-.55>.04 .
+\]
+The drift has at most linear growth. Existence follows by continuity
+on intervals before liquidation, extending the drift constantly to
+negative wealth to see that the solutions remain nonnegative.
+Discounted differences contract by monotonicity, giving uniqueness,
+order and continuous dependence on starting wealth. Left-endpoint
+Euler sums converge on these intervals by compactness and uniqueness,
+so these paths can be used as adapted functions of public history.
+The bounded speeds on bounded starting sets give limits at liquidation.
+In particular the paths for all starting wealths are defined on
+the same public histories. For each fixed starting label they agree
+with the household optimum up to the first switch, by uniqueness and
+the simultaneous feedback identity.
+
+On a segment of fixed type $j$ write $a_v$ for this path and $j'$
+for the other type. Stop before liquidation at contact with zero
+for $j=U$, and use no contact stop for $j=E$. Write $\tau$ for the
+stop, set equal to $1$ if there is no earlier contact. For
+$\ell=\lambda$ or $\nu$ according to $j$, set
+$P_v=e^{-\ell(v-t)}D_v$. The process
+\[
+ P_{v\wedge\tau}q_j(v\wedge\tau,a_{v\wedge\tau})
+ +\int_t^{v\wedge\tau}\ell P_u q_{j'}(u,a_u)\,du,\qquad v<1,
+\]
+is a public martingale. As in the proof of \eqref{eq:short-reading},
+stop the actual discounted household
+marginal at the earlier of the first switch and $\tau$. Before this
+stop \eqref{eq:household-contact} rules out compensation, including
+when an employed household leaves zero immediately at the start.
+For positive initial wealth approach first contact from positive
+levels. Feedback continuity at contact and bounded convergence give
+the stopped martingale identity. A first switch coincident with a
+public contact time has probability zero by independence. If already
+unemployed at zero the stop is immediate. Project this stopped
+martingale on the public filtration. The independent exponential
+law gives the displayed formula since at a switch the asset is
+continuous and the reading changes to the incoming type's feedback.
+Removing the survival factor gives, through contact before liquidation,
+\begin{equation}
+ d\big[D_v q_j(v,a_v)\big]
+  =dM_v+\ell D_v\big[q_j(v,a_v)-q_{j'}(v,a_v)\big]\,dv .
+ \label{eq:clock-martingale}
+\end{equation}
+Here $M$ is a continuous public martingale, bounded because the
+discounted marginal and its integrated drift are bounded.
+
+\subsection{Barriers and spatial bounds}
+
+Start unemployed at $a_t=x^2$ with $0<x\le.009$. Write $X_v=\sqrt{a_v}$
+on the branch with no switch. Since $c_U\ge b$, $X_v\le\sqrt{1.054}\,x
+<.01$. While $X_v>0$,
+\[
+ \dot X_v=\tfrac12\big[r_vX_v-(c_U(v,X_v^2)-b_v)/X_v\big] .
+\]
+For a constant $g>0$ put $u_v=b_v+gX_v$ and
+$Z_v=P_v[u_v^{-2}-q_U(v,X_v^2)]$. Its sign is that of $c_U-u_v$.
+Until contact, \eqref{eq:clock-martingale} and It\^o's formula give
+the following drift of $Z$ after multiplication by $u^3/P$ and
+suppression of time indices.
+\begin{equation}
+ (R-\lambda)u-2\alpha+3\sigma^2/u+\lambda u^3 q_E(v,X^2)
+       -g r X+g(c_U-b)/X .
+ \label{eq:clock-drift}
+\end{equation}
+
+Take $g=.20$. Where $Z<0$, \eqref{eq:clock-drift} is at most
+\[
+ .002\cdot.34+.006+3(.002)^2/.33
+  -1.8\cdot.33\big[1-(.34/.363)^2\big]+.20^2<0 .
+\]
+Thus $Z^-$ stopped at contact is a submartingale before liquidation,
+by Tanaka's formula. One can first stop at $X=\epsilon>0$ below the
+starting radius and at $1-\epsilon$, then pass to the limit using
+boundedness. At a preterminal contact $Z=0$. If the household has
+positive terminal assets, the left limit of consumption is $H_1/4$
+as follows. The terminal value
+of the actual discounted marginal plus its predictable compensator
+is measurable just before liquidation, by predictability and continuity
+of wealth and discount. This sum is a true martingale and therefore
+has no terminal jump, by conditional convergence. The compensator's
+terminal jump is zero on positive wealth by \eqref{eq:household-contact}.
+The terminal marginal then gives the asserted limit. This exceeds $.34$. If terminal wealth
+is zero, $c_{1-}\ge b_1$ suffices. These left-limit statements apply
+on the no-switch branch by independence and its positive probability.
+Hence $Z^-$ has zero limit, proving the lower consumption barrier.
+
+It follows that $\dot X\le(.052\cdot.01-.20)/2<-.099$ before
+contact. If $1-t\ge.1$, then $\tau-t\le11x<.1$.
+For $g=1$, where $Z>0$, \eqref{eq:clock-drift} is at least
+$1-1.802\cdot.348-.006-.052\cdot.01>0$. Apply the same argument
+to $Z^+$ with endpoint $\tau$. Thus for $t\le.9$ and $0<x\le.009$,
+on this branch up to contact,
+\begin{equation}
+ b_v+.20X_v\le c_U(v,X_v^2)\le b_v+X_v,\qquad
+ -1/2\le\dot X_v\le-.099\quad(X_v>0).
+ \label{eq:clock-speed}
+\end{equation}
+The barrier at the starting date is a deterministic statement for
+every such state. At zero the path remains at zero.
+
+For $t\le.5$ and $0\le a<a'\le .01$, we claim
+\begin{equation}
+ 0\le q_j(t,a)-q_j(t,a')\le
+ \begin{cases}
+ K(\sqrt{a'}-\sqrt a),&j=U,\\
+ K(a'-a),&j=E .
+ \end{cases}
+ \label{eq:clock-marginal}
+\end{equation}
+For unemployment, convexity bounds the magnitude of the secant
+slope starting at $a>0$ by $(q_U(t,0)-q_U(t,a))/a\le K/\sqrt a$,
+using \eqref{eq:clock-speed} near zero and boundedness elsewhere.
+Integrate the derivative bound on positive intervals and use
+continuity at zero. This argument holds even for $t\le.9$.
+
+For employment fix $h=.01$. Starting at either wealth, at elapsed
+time $0<l\le h$ with no switch the stock is at least $.01l$, since
+the drift is above $.04$ below $.01$ and prevents a downward crossing
+of $.01$. Both stocks stay below $1$ by the budget, with difference
+at most $1.054(a'-a)$. In the public martingale formula at $t+h$
+the terminal reading of type $E$ is Lipschitz on this range away
+from zero by boundedness and convexity. The integrand uses type $U$,
+whose Lipschitz constant for stocks above $.01l$ and below one is at
+most $K/\sqrt l$ by the same secant inequality. Subtract the
+formulas and take expectations. Integrability of $l^{-1/2}$ proves
+\eqref{eq:clock-marginal} including at $a=0$.
+
+\subsection{The leading term and its spatial derivative}
+
+The bounds on $b$, $R$, $\alpha$, $\sigma$ and $.363\le c_E(t,0)
+\le.531$ give lower and upper bounds on \eqref{eq:clock-coefficient}
+of
+\begin{align*}
+ &1.8\cdot.33[1-(.338/.363)^2]-.002\cdot.338-.006-3(.002)^2/.33
+    >.26^2,\\
+ &1.8\cdot.338[1-(.33/.531)^2]+.002\cdot.338+.006<.63^2 .
+\end{align*}
+Thus by \eqref{eq:public-modulus} in Appendix~\ref{app:regularity},
+for $t\le.1$ and $0\le l\le.1$,
+\[
+ E_t^0|\Gamma_{t+l}-\Gamma_t|\le K l^{1/3}.
+\]
+This estimate is conditional on the starting state, averaging over
+future public shocks.
+
+In \eqref{eq:clock-drift} take $g=\Gamma_t$ fixed throughout the
+calculation. Substituting $u=b+gX$ and using the employed bound
+in \eqref{eq:clock-marginal} reduces the scaled drift to
+\[
+ g^2-\Gamma_v^2+
+     g\left(\frac{c_U(v,X_v^2)-b_v}{X_v}-g\right)+O(X_v).
+\]
+The term in parentheses has the sign of $Z_v$. In Tanaka's formula
+for $|Z|$ this term and local time contribute nonnegatively. The
+martingale integral has expectation zero after stopping at positive
+levels, and the remaining drift is bounded by \eqref{eq:clock-speed}.
+Letting the levels decrease to zero gives, since $Z_\tau=0$,
+\[
+ |Z_t|\le K E_t^0\int_t^\tau(X_v+|\Gamma_v-\Gamma_t|)\,dv
+ \le K\int_0^{11x}(x+l^{1/3})\,dl\le K x^{4/3}.
+\]
+The inverse square has derivative bounded away from zero in
+absolute value on the relevant consumption range. This proves
+the first estimate of \eqref{eq:clock-expansion}.
+
+A value expansion alone need not control the relative speed of
+nearby households. Here convexity supplies that extra control.
+Put $A=2b_t^{-3}\Gamma_t$. The last estimate implies
+\[
+ q_U(t,x^2)=b_t^{-2}-Ax+O(x^{4/3}).
+\]
+For $d=x^{7/6}\le x/2$, sandwich either one-sided derivative
+in wealth at $x^2$ between the secants to $(x-d)^2$ and $(x+d)^2$.
+Their slopes are
+\[
+ \frac{-Ad+O(x^{4/3})}{d(2x-d)},\qquad
+ \frac{-Ad+O(x^{4/3})}{d(2x+d)} .
+\]
+After multiplication by $2x$ each differs from $-A$ by at most
+$K(d/x+x^{4/3}/d)\le K x^{1/6}$. Consequently at differentiability
+points of $q_U$,
+\[
+ \frac{d}{dx}c_U(t,x^2)
+  =-\tfrac12 c_U(t,x^2)^3\,2x\,\partial_a q_U(t,x^2)
+  =\Gamma_t+O(x^{1/6}).
+\]
+More explicitly, put $u=d/x$. If the three errors relative to
+$b_t^{-2}-A\sqrt a$ are at most $E x u^2$ in magnitude, every
+supporting slope $D'$ at $x^2$ satisfies
+$|2xD'+A|\le(A+4E)u$. Multiply the chord bounds by $2x$ and use
+$2-u\ge1$. This uses only the value expansion and convexity at the current
+public state. The constants are uniform in that state.
+
+\subsection{Preserving gaps all the way to contact}
+
+Set $f_v(X)=(c_U(v,X^2)-b_v)/X$ for $X>0$. By
+\eqref{eq:clock-marginal} this function is absolutely continuous on
+compact positive intervals near zero. Equation~\eqref{eq:clock-expansion}
+implies, for almost every small $X>0$ at each state with $v\le.1$,
+\[
+ |f'_v(X)|\le K X^{1/6-1}.
+\]
+Indeed the leading terms in $X\,\frac{d}{dX}c_U(v,X^2)$ and
+$c_U(v,X^2)-b_v$ cancel. Integrate this inequality in space at each
+state before substituting any household paths.
+
+Take $t\le.05$ and $0<x<y$ small enough that $11y<.05$ and both
+expansions apply. Follow the two radii $X_v,Y_v$ on the same public
+path, starting at $x,y$ and remaining unemployed. While $X_v>0$
+they are ordered, and their difference satisfies
+\[
+ |(\dot Y_v-\dot X_v)|\le
+ K X_v^{1/6-1}(Y_v-X_v),\qquad
+ \int_t^{\tau_t(x)} X_v^{1/6-1}\,dv
+ \le 6x^{1/6}/.099
+\]
+by the radius equation and \eqref{eq:clock-speed}.
+Gronwall's inequality in both directions and continuity at the
+first contact give
+\[
+ e^{-Kx^{1/6}}(y-x)\le Y_{\tau_t(x)}
+                     \le e^{Kx^{1/6}}(y-x).
+\]
+Apply the speed bounds once more from that date until the second
+arrival to obtain \eqref{eq:clock-spacing}. The endpoint $x=0$
+uses \eqref{eq:clock-speed} directly. The argument is deterministic
+on each continuous admissible public state path. All spatial bounds
+were proved at arbitrary starting states and then integrated there.
+Thus the integrated estimate leaves no exceptional pairs of radii
+or starting dates in the indicated range.
+
+\paragraph{An implication for an initial cohort.}
+Consider an initially unemployed subpopulation with an integrable
+density of starting radius on a sufficiently small interval $[0,d]$,
+where $11d<.05$. Count only households still awaiting their first
+offer. On the same full measure set of public paths as above, let
+$\zeta$ be the pushforward of their initial measure by $\tau_0$.
+By \eqref{eq:clock-spacing} the inverse
+arrival map is Lipschitz, so $\zeta$ has a density. The rate of first
+arrivals from this cohort is $r^{\rm in}(v)=e^{-\lambda v}\zeta'(v)$,
+where $\zeta'$ denotes the density. Write $m_v^{\rm cohort}$ for
+the current wealth sublaw of this cohort with no switch through $v$.
+For almost every $v\in(0,\tau_0(d))$ one has
+\[
+ \lim_{x\downarrow0}\frac{m_v^{\rm cohort}((0,x^2])}{x}
+ =\frac{2r^{\rm in}(v)}{\Gamma_v}.
+\]
+Indeed $\Gamma$ is continuous before liquidation on these public
+paths by the feedback identities of Appendix~\ref{app:continuation}
+and the smooth coefficients of the benefit process. At date $v$ a
+household of radius $x$ reaches zero after
+$2x/\Gamma_v+o(x)$ by integrating the radius equation using
+\eqref{eq:clock-expansion} and the bound $11x$ on the remaining
+travel time. By order and strict arrival separation,
+$m_v^{\rm cohort}((0,x^2])=e^{-\lambda v}\zeta((v,\tau_v(x)])$
+for small $x$. Apply one-sided Lebesgue differentiation. This
+identity describes a particular contribution to the distribution
+near zero. It excludes households that have switched, including
+any return to the constraint.

@@ -1,0 +1,29 @@
+G marginal chord at p=0,.05 and r-update 2.6628082 2.4849450 0.0011591
+O saving, coarse G positive feedback, G upper drift 0.5381919 0.0418541 0.0328889
+weighted rank, diagonal, signed cost 1.2594815 0.4720867 0.0612489
+discount sensitivity of flow and two terminal terms 2.3561807 3.2737993 1.9187127
+C A mu Y k F 0.5421117 1.5485928 8.9963381 0.5662539 1.3677272 3.1949586
+spread low wealth, relative Lipschitz 2.7022284 0.6694532 0.8604968
+rem raw tilted-inner-product relaxed-square 0.6421440 1.2409617 0.8064770 0.9611780
+clipped continuation at 3.45, present H <=2.5, low-type bounds and coarse rate passed
+new C floor, A and mu ceilings 0.6038472 1.5253287 2.9443130
+cap on current excess and upper feedback 0.0250000 0.0464891
+three discount terms 4.7123613 6.5475986 7.8045308
+ordinary I, relative bound 2.7022284 0.9008072
+large I, relative bound 2.4382243 0.6309441
+first improvement 0.4650426 0.3872241 0.7398037
+input (G low, G high, O intercept, rate) and output (lower down, rest up)
+1.50 3.45 3.50 .009 -> 1.7418767 2.8306915 2.1341125 0.0048766
+1.69 2.90 2.16 .0055 -> 2.0745334 2.6970234 2.1051566 0.0025973
+2.04 2.698 2.11 .003 -> 2.1309496 2.6866341 2.0904807 0.0012331
+employment floor .363 recovered at final spread
+tail consumption slope floor, ceiling, wealth drift ceiling 87/500 33/125 -.119
+absolute flow error <= 1.054 times time, second moment strictly down at >=10
+center and sufficient mass budget, zero lower 1.0417955 0.0493240 0.0066119
+common gap U mass > 2e-9 on [.60,.625], E at least .9 times this after .5
+excess, unscaled lower ratio, normalized lower/upper 4 0.0040500 0.0027000 0.0041539
+excess, unscaled lower ratio, normalized lower/upper 400 0.1818045 0.0018090 0.0027831
+excess, unscaled lower ratio, normalized lower/upper 40000 18.0018000 0.0018000 0.0027694
+expenditure identity 864 wrong scaling rejected 288
+inverse energy identity 150
+terminal marginal identity 972 missing terminal term rejected 324

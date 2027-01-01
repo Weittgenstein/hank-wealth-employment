@@ -1,0 +1,16 @@
+Copyright 2027 Linwei Song, to the extent of rights held.
+
+The paper and appendix (including their LaTeX sources), figures, and prose
+documentation are licensed under Creative Commons Attribution 4.0
+International, CC BY 4.0. See CC-BY-4.0.txt and
+https://creativecommons.org/licenses/by/4.0/ . Attribute the work to
+Linwei Song, include the paper title, version, source and license link,
+and indicate any changes.
+
+The Lean files, Python programs, build and workflow files and supporting
+machine-readable verification materials are licensed under the Apache
+License, Version 2.0. See LICENSE. Retain the notices when redistributing.
+
+These licenses cover the author's contributions. Third-party works,
+tools, typefaces and cited publications remain subject to their own terms.
+The affiliation identifies the author and implies no institutional endorsement.

@@ -1,0 +1,52 @@
+\section*{Guide to the proofs}
+Sections 1 and 2 specify the economy, domains, information rules and
+loss. The horizon for all the distributional results is one year.
+The proofs follow in Sections B.1--B.21. The first column refers to the
+paper. All other references and page numbers are local to this appendix.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}p{.285\linewidth}p{.55\linewidth}r@{}}
+\hline
+Paper & Proof begins with & Page\\ \hline
+Model and uniqueness & \ref{app:extended}--\ref{app:continuation}. Household and market problems & \pageref{app:extended}\\
+Theorem 1, benchmark & \ref{app:contrast}. Initial price contrast & \pageref{app:contrast}\\
+Household arrivals & \ref{app:regularity}--\ref{app:clock}. Public variation and first contact & \pageref{app:regularity}\\
+Location comparison & \ref{app:contact}. Matched families and price response & \pageref{app:contact}\\
+Information bound & \ref{app:packing}. Separated paths and public statistics & \pageref{app:packing}\\
+Fast upper bound & \ref{app:tail}. Known low-wealth subpopulation & \pageref{app:tail}\\
+Theorem 2, stability & \ref{app:forward}--\ref{app:reverse}. Fixed prices and equilibrium & \pageref{app:forward}\\
+Upper bound & \ref{app:rich}--\ref{app:recovery}. Wealth responses and recovery & \pageref{app:rich}\\
+Theorem 3 & \ref{app:smooth}. Density restrictions and precision & \pageref{app:smooth}\\
+Extensions & \ref{app:limits}. Limits of annual price paths & \pageref{app:limits}\\
+Samples and noise & \ref{app:noise}. Accuracy with imperfect information & \pageref{app:noise}\\
+Choices of questions & \ref{app:protocols}. Batches, menus and random readings & \pageref{app:protocols}\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Reading the notation.}
+The paper writes $w,\ell$ for the after-tax wage and hours.
+Section 1 uses $\omega,n$. The paper's marginal cost tail $D(l)$
+and weight $w_t^*$ appear as $D_M(l)$ and $w_t$ in Section 2.
+Section~\ref{app:candidate} writes $\mathcal B(L)$ and $w_s$,
+discounting from the restart date $t$ over $[t,T]$.
+The paper's $D^r_t$ is the factor $D_t$
+in Section~\ref{app:contact}. Its signed average $W_t$ is
+$W_\lambda(t)$ there, with $\lambda=\theta'-\theta$.
+For the density restriction, $H$ in
+Theorem 3 of the paper is the bound $M$ in
+Proposition~\ref{prop:smooth}. The shifted household balance in the
+proofs is $H=1.5+a$. Labels B0--B5 in the text identify results,
+while B.1--B.21 number proof sections.
+
+\paragraph{How the bounds fit together.}
+Theorem 1 compares the separated paths in
+\eqref{eq:compact-separation}, counted in Proposition~\ref{prop:benchmark}
+with $d=0$, with the upper bound \eqref{eq:fast} on the high class.
+That upper bound has no matching converse. Theorem 2 inherits the
+low class lower bound. Proposition~\ref{prop:record} provides both
+the low class and general upper bounds through
+Proposition~\ref{prop:forward}. For Theorem 3, interpolation of
+capped wealth improves the record and a rescaled test family gives
+the corresponding lower bound. All three results fix the unknown
+population before public shocks arrive.

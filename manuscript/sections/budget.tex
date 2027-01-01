@@ -1,0 +1,288 @@
+\section{Where is distributional information valuable?}
+\label{sec:budget}
+A data provider can measure an initial population once, before public
+innovations arrive. A forecaster then sees those innovations in real
+time, with no further observations of endogenous prices or households.
+The question is how much initial information guarantees a desired
+accuracy over a class of populations. This question holds fixed the
+policy rule, horizon, loss function and public starting condition.
+
+\paragraph{A larger set of populations (B0).}
+Set $T=1$. For equilibrium consider joint laws of nonnegative wealth
+and employment in $\mathcal P_1$ with employment share $.9$,
+mean wealth one and
+\[
+ O=\{1.5+a\notin[2.45,2.63]\},\qquad
+ m(O)+2e^{.052}\int_O(a-.01)_+\,dm\le .05 .
+\]
+This limits both the number and the excess wealth of households outside
+the central band. It permits atoms, borrowing constraints that bind and
+noncompact tails. Proposition~\ref{prop:extended} in Appendix~\ref{app:extended}
+establishes existence and restart on this first-moment domain. It gives
+$.603\le C\le .634$, $1.395\le A\le1.526$, $2.48\le\mu\le2.95$
+and $|R|\le.002$. Uniqueness is within the class of jointly measurable,
+feasible adapted implementations with positive wages and output, finite prices and
+controls, household optimality with finite expected loss almost
+everywhere, full manager deviations and the following tail restriction.
+In the shareholder problem the given weight is the actual population
+mean $\mu$ of inverse squared consumption.
+With $w_t=\exp(-\int_0^t r_s^*ds)\gamma_t$, put
+\[
+ D_M(l)=E\int_0^1 w_t(Y_t+1.25N_t)1_{\{M_t>l\}}\,dt .
+\]
+Require $D_M(0)<\infty$ and
+$\int_1^\infty\log^+(1/D_M(l))(1+l)^{-2}dl=\infty$,
+using $+\infty$ at zero. This restriction concerns marginal cost
+under a candidate equilibrium. It does not bound the variance of
+initial wealth uniformly across laws.
+
+Corollary~\ref{cor:persistent}
+gives an economy with borrowers at zero and infinite variance of both
+wealth and consumption at every date. Its public flows are limits of
+the public flows of finite-variance economies. Let $\mathcal P^+$ denote this entire annual domain and
+$\mathcal P$ its subclass with finite second moment.
+
+\paragraph{The interior pricing benchmark.}
+At date zero, any law with the stated shares and mean supported on
+$[.95,1.05]$ has zero outside charge. All its households start in the
+central group of B0, stay interior and end with $1.5+a_1\in[2.13,2.69]$
+by Proposition~\ref{prop:extended} and Appendix~\ref{app:pool}.
+This gives the same equilibrium as the interior construction, whose
+uniqueness class requires bounded prices, wages, incomes, output and
+consumption, uniformly positive assets, consumption and output,
+$|R|\le .002$ and $1.5+a_1\in[2.08,2.84]$. The marginal and
+pricing formulas determine the same initial prices. This argument
+allows use of the interior price contrast below without any claim
+of nesting the two domains at a later restart.
+
+\paragraph{Information and loss (B1 and B2).}
+Allow either of two types of real-valued data.
+\begin{enumerate}
+\item Choose $q$ deterministic statistics jointly continuous in the
+initial law, all fixed in advance. Use the relative $W_2$ topology
+on $\mathcal P$ and $W_1$ on $\mathcal P^+$.
+\item Choose up to $q$ exact integrals against the joint law or
+a conditional type law. At a query node with public transcript $v$
+and independent seed $u$, use a kernel $\varphi(v,u,a,j)$ jointly
+Borel in all arguments and bounded in $(a,j)$ for each $(v,u)$.
+The choice of law to integrate against is Borel in $(v,u)$.
+\end{enumerate}
+In either case a sender knowing the initial law may also supply up
+to $B$ bits. In the first case the statistics are recorded before
+the bits. In the second the next action (stop, read one bit, or
+make one query) is a Borel function only of the seed and the public
+transcript of actions and answers. The sender chooses each requested
+bit measurably using the law, the transcript and randomization.
+Any private choice of timing or termination must be communicated
+through those same bits. There is no free block length or delay signal.
+The limits apply on every branch, with default actions on unused
+histories. All seeds take values in standard Borel spaces, are independent
+of the economic inputs and innovations, and may be shared.
+No party anticipates innovations when recording initial data.
+Use a single reporting rule jointly measurable in time, seed,
+transcript and public innovations, adapted to the received
+information and the innovations observed so far. Parameters and the public starting value are free.
+
+Let $\mathcal E_g(\mathcal D;q,B)$ denote the infimum over the indicated
+protocol of the supremum over $m\in\mathcal D$ of
+$(E\int_0^1|\widehat g_t-g_t(m)|^2dt)^{1/2}$. The expectation includes
+randomization. For each $g\in\{\pi,C,\mu\}$ separately and either protocol,
+\begin{equation}
+ \mathcal E_g(\mathcal D;q,B)=\Theta((1+q+B)^{-2}),\qquad
+ \mathcal D\in\{\mathcal P,\mathcal P^+\}.
+ \label{eq:budget}
+\end{equation}
+The experiments give different operational meanings to $q$. In
+particular an exact real answer has no fixed bit cost.
+
+The upper bound first compares populations at frozen prices.
+Write $\eta_m(n)$ for the maximum annual root mean square difference
+in $C,A/4,\mu/40$ when the households drawn from $n$ optimize at
+$m$'s prices, relative to the households of $m$. The estimated
+equilibrium instead clears markets for $n$. Proposition~\ref{prop:forward} bounds
+the errors in $(C,A,\mu,\pi)$ by $(69,199,1161,9.84)\eta_m(n)$.
+Conversely, Proposition~\ref{prop:reverse} bounds $\eta_m(n)$ by six
+times the largest equilibrium error in $C,A/4,\mu/40$.
+
+These comparisons have a consequence for redistribution. Replace a
+fraction of one population by another with the same aggregate wealth
+and employment. If their joint flows differ, every change in the
+fraction has a joint effect proportional in norm to the size of the
+change, up to uniform factors (Corollary~\ref{cor:mixture}). If the
+endpoints agree, the same prices clear markets at every fraction.
+A lower bound on inflation alone requires an additional argument.
+
+A data provider can use one wealth coordinate for all these economies.
+Below wealth seven it is $\sqrt{a/28}$, sensitive to small changes in
+liquid balances. Above seven it is $1-7/(2a)$, which compresses
+the upper tail. Why can this work even with infinite variance? At
+very high wealth an extra unit of wealth raises consumption by the
+same limiting amount for both employment states. Total wealth is known.
+Subtracting this common linear part leaves a bounded response.
+Near zero, the order of household savings paths controls the combined
+effect of many signed changes in the distribution. This step does
+not need a bounded marginal propensity to consume.
+
+Proposition~\ref{prop:record} gives a single finite support proxy with
+$\eta_m(n)\le35200N^{-2}$ using $2N$ continuous readings, $6N$ bits
+or $22N$ adaptive linear queries for dyadic $N\ge2$. Use the more
+abundant resource and a bounded default at small budgets. These
+constants serve to prove rates. The receiver solves the proxy economy
+exactly. Appendix~\ref{app:limits} describes how much aggregate
+consumption can survive when the fraction holding a positive share
+of debt tends to zero. The converse in \eqref{eq:budget} follows
+on the compact family below. Restriction to that family preserves
+continuity in either topology and preserves Borel measurability of
+the linear sampling rules. The lower bound even allows the receiver
+to see all future innovations.
+
+\paragraph{Precision and sampling.}
+When answers can each be wrong by $\sigma\in[0,1]$ and there are
+no other messages, require each continuous reading to be
+$1$-Lipschitz in the maximum of the two within-type total variation
+distances. This treats changes in the smaller group on its own scale.
+For linear sampling we use kernels in $[0,1]$. Under the two
+protocols the sharp order becomes $(1+q)^{-2}+\sigma$.
+With $l$ independent household observations in place of questions,
+it becomes $l^{-1/2}$ even without a variance bound. An arbitrary
+contaminating share $\alpha$ in the sampling distribution adds a
+term of order $\alpha$. Appendix~\ref{app:noise} establishes these
+claims and specifies the experiments. The sampling result uses
+bounded tests and a feasible proxy. Estimating aggregate debt from
+the sample would change the problem. Sample size counts observations
+at date zero. Even with a finitely supported initial law, the economy
+retains a continuum of households.
+
+\subsection{Moving uncertainty without changing the wealth marginal}
+\label{sec:matched}
+\paragraph{A matched test (B3).}
+For each fixed governance rule and public starting point there are
+two compact classes of continuous-density initial laws in $\mathcal P$.
+They share the entire wealth marginal, the first two moments by type
+and a common strictly positive lower bound on the mass of unemployed
+households at zero over a fixed interval before liquidation. Even the
+minimum initial wealth is strictly positive. In both experiments the
+same small changes in employment assignment are possible. The two
+sets of changes are translates in wealth. In $\mathcal P_{\rm low}$ they lie
+near zero. In $\mathcal P_{\rm high}$ they lie near the mean. Under either
+protocol, for $g=\pi,C,\mu$ separately,
+\begin{align}
+ \mathcal E_g(\mathcal P_{\rm low};q,B)&=\Theta((1+q+B)^{-2}),\nonumber\\
+ \mathcal E_g(\mathcal P_{\rm high};q,B)&\le K_0\exp[-c_0(q+\sqrt B)] .
+ \label{eq:matched}
+\end{align}
+Appendices~\ref{app:regularity}--\ref{app:tail} give the construction
+and proof. The first inequality underlying the comparison is a
+lower bound on populations with the same marginal even when that
+marginal is public. The second holds on any subclass with fixed joint
+law below $.95$, including one with no upper wealth limit.
+
+This comparison survives the release of any fixed finite list of
+type moments or counts by wealth bracket. More generally, fix $d$
+integrals at their values under one benchmark common to both
+experiments. Require the two translated changes to preserve every
+one of those values. The low-wealth error is still at least
+$c(1+d+q+B)^{-2}$, uniformly in the integrands. A list attaining this
+order consists of unemployed wealth totals capped at evenly spaced
+thresholds in the uncertain interval (Proposition~\ref{prop:benchmark}).
+The list may grow with the budget. All moments together would
+identify these compactly supported populations.
+
+Why does the location matter? A household that stays unemployed at
+small wealth dissaves at a speed of order $\sqrt a$. Its time to
+exhaust assets varies at first order with $\sqrt a$. Consequently
+successive cohorts reaching zero reveal changes in their initial
+employment assignment. The pricing equation integrates future profits,
+but current consumption also enters the denominator converting $p$
+into inflation. Under shareholder valuation the current marginal
+utility weight enters as well. A directional derivative calculation
+keeps the leading effect from cancelling. For sufficiently separated
+changes, take the product of the consumption and inflation differences
+and adjust its sign by the sign of benchmark inflation. Its early
+integral in expectation is negative under real-rate discounting and
+positive under shareholder valuation on the common event that the two
+pricing numerators stay on the benchmark side and away from zero
+(\eqref{eq:compact-sign}). The benchmark can differ across mandates. At higher wealth the relevant
+response, after removing a common linear term, is analytic in reciprocal
+shifted wealth. Its remaining dependence can be approximated from
+bounded integrals. The large gap in \eqref{eq:matched} occurs with
+active contact in both experiments. It identifies a cost of uncertainty
+about the households exposed to early contact. It does not measure the
+causal effect of abolishing the borrowing constraint.
+This is an asymptotic comparison. The hard example varies employment
+on $[s^2,2s^2]$ for a fixed $s<10^{-5}$. The lower constant may be
+extremely small. The results do not give a sharp cost for uncertainty
+in the intervening wealth range between $2s^2$ and $.95$, or a
+ranking of errors at a calibrated information budget.
+
+\paragraph{How finely can employment composition vary? (B5)}
+Continuous densities alone allow arbitrarily rapid changes in the
+fraction unemployed across nearby wealth groups. Suppose instead that
+on $[0,.95)$ the wealth distribution within each type has a density
+bounded by $M>0$, and a wealth change of size $h$ changes that
+density by at most $M\omega(h)$. Take $\omega$ continuous, increasing
+in the weak sense and concave, with $\omega(0)=0$ and $\omega(1)=1$.
+Leave the upper tail unrestricted within the annual domain.
+For either protocol and each of the three targets, the sharp
+error order at $n=1+q+B$ becomes
+\[
+ n^{-2}\omega(1/n).
+\]
+For example, a uniform Lipschitz bound gives inverse-cubic error.
+With $\omega(h)=h^\alpha$, $0<\alpha\le1$, the exponent is $2+\alpha$.
+The same households can still run out of assets. What shrinks is the
+variation in their initial employment assignment that can be hidden
+between two measurements.
+
+The data provider can report wealth capped at a sequence of thresholds
+spaced evenly in square root wealth. The second derivative of this
+capped total with respect to the threshold is minus the density.
+Earlier readings therefore restrict each new answer. Ten bits per
+threshold and type suffice for the low region, with a separate short
+record for the tail. Appendix~\ref{app:smooth} gives a matching lower
+bound with the wealth marginal held fixed. These restrictions are on
+the initial law only. They need not persist as households accumulate
+at zero.
+
+\paragraph{Scope of the information restriction.}
+The order in which data become available matters. Suppose the
+forecaster requests deterministic continuous readings in batches of
+sizes $d_i$, using earlier answers to design later questions.
+With $B$ bits at the end, replace $1+q$ in \eqref{eq:budget} by
+$\prod_i(1+d_i)$. In a separate experiment the sender uses $b$ bits
+to choose one simultaneous list of $q$ readings from a fixed menu,
+then sends up to $B$ more bits. Here the replacement is $1+b+q2^b$.
+These rates exploit exact answers, including tests of equality.
+Randomizing a nonlinear reading with an exact shared seed can even
+give zero expected error for each population. Appendix~\ref{app:protocols}
+gives the protocols and proofs (B4).
+
+\paragraph{Related results.}
+Achdou et al.\ \cite[Assumption 1, Proposition 1 and Corollary 1]{Achdou}
+obtain the square-root behavior and finite hitting time for the
+low-income state of a stationary two-state problem. We use a stochastic
+finite-horizon contact estimate and follow its effect through equilibrium
+pricing. Atashbar \cite[Theorems 2.1 and 8.1]{Atashbar} obtains
+inverse-square recovery in threshold economies, including a market
+clearing extension. His Theorem 10.1 also gives an unbounded exact
+dimension as the horizon grows and geometric approximation under a
+permanent policy with survival strictly between zero and one. These
+results rule out a broad priority claim for either pattern. The
+objects here are endogenous stochastic paths in one annual equilibrium
+model, measured in expected integrated squared loss. The matched
+comparison holds the entire wealth marginal fixed.
+
+Krieg et al.\ \cite[Theorems 2 and 3]{KNPU} relate noisy adaptive
+readings in $[-1,1]$ to entropy numbers. Their continuous class has
+no common sensitivity bound. Our noise experiment fixes sensitivity
+to changes within types and requires the nonlinear readings to be
+simultaneous. The precise distinction matters for the error floor.
+
+Liu and Plagborg-M{\o}ller \cite{LiuPM} combine repeated cross sections
+and aggregate time series for structural inference. Here the primitives
+are known and one initial sample informs an entire path of predictions
+conditional on subsequent public shocks. Our contamination lower bound
+uses the overlap argument reviewed by Chen, Gao and Ren
+\cite[Theorem 3.2]{ChenGaoRen}. The upper bound exploits a smaller
+class of tests that controls equilibrium paths even when nearby
+wealth laws are mutually singular.

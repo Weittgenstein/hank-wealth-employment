@@ -1,0 +1,52 @@
+\section{What can be left unknown above the low-wealth region?}
+\label{app:tail}
+Consider any nonempty class $\mathcal D$ in $\mathcal P^+$ at date zero
+whose restrictions to $[0,.95)\times\{E,U\}$ coincide.
+This restriction fixes a subprobability measure, including its mass.
+It can be zero. The rest of the population can have unbounded wealth
+and even infinite variance.
+Use $W_1$ continuity, or $W_2$ continuity when the class lies in
+$\mathcal P$. For either information protocol and either governance rule,
+\begin{equation}
+ \mathcal E_g(\mathcal D;q,B)
+ \le K_0\exp[-c_0(q+\sqrt B)],\qquad g\in\{\pi,C,A,\mu\}.
+ \label{eq:fast}
+\end{equation}
+The constants can be chosen independently of the common low block.
+A single report works simultaneously for these four targets.
+Only an upper bound is claimed.
+
+For $m\in\mathcal D$ use Appendix~\ref{app:rich} with $t=0,T=1$.
+For each starting type expand \eqref{eq:rich-kernel} in Chebyshev
+polynomials of $y=2x/x_*-1$, with $x=1/(1.5+a)$, $x_*=1/2.45$.
+Coefficients of order $i\ge1$ have norms at most $700\rho^{-i}$
+for $\rho=1.007$. Consumption has the additional term $(1.5+a)\tau$.
+Since the low law is common and total mass and debt are fixed,
+this term integrates to the same value over the varying region for
+all laws.
+
+Read the first $n$ positive-order Chebyshev moments for each type,
+normalized by its total share. Extend $y$ below $.95$ by the constant
+one. These are bounded continuous linear readings of the joint law.
+The low block cancels and the remaining mass of each type is fixed.
+Quantize each reading into $2^b$ equal bins on $[-1,1]$ (left closed,
+right open except for the final bin) and choose one
+law in $\mathcal D$ per occupied cell. Only finitely many choices are
+needed even for a noncompact class. A fixed default handles unused codes.
+For a true law $m$ and its representative $m'$, the frozen residual
+$\eta_m(m')$ in Appendix~\ref{app:forward} is at most
+\[
+ \frac{1400}{\rho-1}\left(\rho^{-n}+2^{-b}\right).
+\]
+Indeed the conditional moment difference is at most $2^{1-b}$ on
+each retained coordinate and at most two on each omitted coordinate.
+Sum with the two type shares and use contraction under private averaging.
+The forward stability estimate multiplies this bound by at most
+$69,199,1161,9.84$ for $C,A,\mu,\pi$, respectively.
+With $q$ exact readings take $b=n=\lfloor q/2\rfloor$ and bin at the
+receiver. With bits alone take $b=n=\lfloor\sqrt{B/2}\rfloor$. Using
+the better of the two schemes gives \eqref{eq:fast}, after adjusting
+constants for small budgets. This applies in particular to
+$\mathcal P_{\rm high}$ of Appendix~\ref{app:contact}. The deliberately conservative
+ellipse gives an asymptotic comparison, with no quantitative claim
+about an implementable solver.

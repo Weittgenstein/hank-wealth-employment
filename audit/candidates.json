@@ -1,0 +1,99 @@
+{
+  "B0": [
+    [
+      "dist:economy",
+      "dist:domain"
+    ],
+    [
+      "prop:extended",
+      "cor:persistent"
+    ]
+  ],
+  "B0S": [
+    [
+      "dist:stable"
+    ],
+    [
+      "prop:forward",
+      "prop:reverse",
+      "cor:mixture"
+    ]
+  ],
+  "B0P": [
+    [
+      "dist:benchmark"
+    ],
+    [
+      "eq:initial-contrast",
+      "app:contrast"
+    ]
+  ],
+  "B1": [
+    [
+      "dist:upper",
+      "dist:caps"
+    ],
+    [
+      "prop:profile",
+      "prop:record",
+      "prop:limits"
+    ]
+  ],
+  "B1N": [
+    [
+      "dist:practice"
+    ],
+    [
+      "prop:precision-data",
+      "prop:sampling"
+    ]
+  ],
+  "B2": [
+    [
+      "dist:annual",
+      "dist:loss",
+      "dist:mechanism",
+      "dist:clock",
+      "dist:direction"
+    ],
+    [
+      "eq:budget",
+      "prop:clock",
+      "eq:compact-separation",
+      "prop:cube-packing"
+    ]
+  ],
+  "B3": [
+    [
+      "dist:location",
+      "dist:figure",
+      "dist:slow",
+      "dist:fast"
+    ],
+    [
+      "eq:matched",
+      "prop:benchmark",
+      "eq:fast"
+    ]
+  ],
+  "B4": [
+    [
+      "dist:practice"
+    ],
+    [
+      "prop:batches",
+      "prop:menu",
+      "app:protocols"
+    ]
+  ],
+  "B5": [
+    [
+      "dist:smooth",
+      "dist:regular"
+    ],
+    [
+      "prop:smooth",
+      "eq:modulus-rate"
+    ]
+  ]
+}

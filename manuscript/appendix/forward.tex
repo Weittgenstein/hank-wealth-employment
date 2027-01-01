@@ -1,0 +1,248 @@
+\section{From household responses to equilibrium prices}
+\label{app:forward}
+
+Hold fixed the mandate, the public starting factor and the dates
+$0\le t<T\le1$. Couple the economies using the same public
+innovations. Let $m,n$ be any two initial laws in
+the first-moment domain of Proposition~\ref{prop:extended}.
+Write $\Delta g=g_n-g_m$ for the difference of two equilibrium
+flows. In a third experiment households drawn from $n$ optimize at
+the public wages, transfers and rates of $m$. Integrate over $n$
+and private switches to get $\widehat C,\widehat A,\widehat\mu$.
+There is no clearing condition in this experiment. Use the
+$L^2$ norms of Appendix~\ref{app:extended}, in particular integrating
+over time and public innovations for public flows. Define
+\begin{align*}
+ \eta_m(n)&=\max\{\|\widehat C-C_m\|_2,\
+       \|\widehat A-A_m\|_2/4,\ \|\widehat\mu-\mu_m\|_2/40\},\\
+ D(m,n)&=\max\{\|\Delta C\|_2,\ \|\Delta A\|_2/4,\
+                \|\Delta\mu\|_2/40,\ \|\Delta R\|_2\}.
+\end{align*}
+Here $D(m,n)$ is a joint error, distinct from the discount factors
+$D_{s,v}$. The frozen comparison $\eta_m(n)$ requires solving only
+one equilibrium and need not be symmetric.
+
+\begin{proposition}[Forward stability]\label{prop:forward}
+\normalfont
+For either mandate, with $\eta=\eta_m(n)$, the following componentwise
+and joint bounds hold.
+\begin{equation}
+ \begin{aligned}
+ (\|\Delta C\|_2,\|\Delta A\|_2,\|\Delta\mu\|_2,\|\Delta R\|_2)
+      &\le (69,199,1161,4.92)\eta ,\\
+ \|\Delta\pi\|_2&\le9.84\eta,\qquad D(m,n)\le69\eta .
+ \end{aligned}
+ \label{eq:forward}
+\end{equation}
+\end{proposition}
+
+The proof constructs a trial input for the contraction of $n$
+from the frozen choices. All projections below use that one
+population. This matters when an atom in one economy has no
+counterpart in the other. We keep the constants and notation of
+Appendix~\ref{app:extended}, with $k_*=.238$.
+
+\subsection{A central household of zero population weight}
+\label{par:forward-tag}
+
+At the equilibrium prices of $m$, every initial household with
+$H_t\in I_t$, of either type, stays in $I_s$ almost surely.
+We need the sharp band even for households absent from $m$.
+To see this, take $X\in[l,h]$ terminal measurable, use
+$c_s=(E_s[D_{s,T}X^{-2}])^{-1/2}/4$ and integrate the raw
+budget \eqref{eq:pool-budget} at the prices of $m$.
+Return the terminal shifted wealth clipped to $[l,h]$, with zero
+shift in \eqref{eq:pool-shift}. Consumption lies in $[a_-,a_+]$.
+By monotonicity and homogeneity, two guesses a distance $\delta$
+apart in essential supremum have consumption ratios at most
+$1+\delta/l$ in either order. Hence
+$d_j(c)=c-1_E k_m/c$ differs by at most
+$(a_++k_*/a_-)\delta/l$, and the clipped map contracts with factor
+$B_*(a_++k_*/a_-)/l<.56$.
+
+At its fixed point compare the added household with a central
+household of $m$ of the same current type. The latter's equilibrium
+terminal value also obeys the zero-shift clipping formula. Conditional
+on a common public prefix, couple the two private prefixes with
+independent past draws given their common current type and identical
+future switches. The argument after \eqref{eq:pool-update} in
+Appendix~\ref{app:pool} applies to this pair. Indeed both marginal
+processes are bounded martingales in the continuation, and their
+difference times the discounted raw wealth difference is a
+submartingale with nonpositive terminal value by monotonicity of
+the common clip. Thus net spending is ordered by current raw wealth.
+For the added household the comparison holds against almost every
+such central peer of $m$ for almost every date and public prefix.
+This follows by disintegration of the two laws separately, without
+taking a section of an almost sure assertion under $m$ at a
+prescribed label.
+
+The lower drift bound $f_j\ge-.300$ in \eqref{eq:pool-budget} still
+applies. If the added household is above the upper edge of $I_s$,
+its employed net spending dominates that of the central workers of
+$m$. In the expression for $f_E$ by within-type means from
+Appendix~\ref{app:pool}, only the outside workers can then raise the
+mean net spending above its own. Use $W_m=\int_{O_m}d_t(a)\,dm$.
+The same two disjoint contributions from outside workers and
+unemployed households give
+\[
+ f_E\le
+   \frac{u(a_+-.378)+(1+k_*/a_-^2)a_-W_m/2}{e}
+   \le .0464891 < .047 .
+\]
+In unemployment $f_U<0$. The integrated lower drift and the
+positive-part inequality at the upper edge therefore keep the
+added household in the band. Its clip is inactive, assets stay
+strictly positive and the martingale verification in
+Appendix~\ref{app:pool} proves optimality. This identifies the
+solution for each starting label with the measurable frozen optimum
+of Appendix~\ref{app:household}. We may now integrate over $n$.
+There is no requirement of a common exceptional set in public
+histories for all starting labels.
+
+\subsection{Correcting the conditional mean}
+
+Hereafter $G,O,p,W$ and $\Pi$ belong to $n$. Use hats for individual
+frozen choices and $\langle\cdot\rangle_n$ for population averages.
+The outside bounds of Appendix~\ref{app:household} apply to the
+frozen plans. Their wealth and consumption grow at most linearly
+in initial wealth, with consumption bounded below uniformly. In
+particular the population averages are well defined with just a
+first moment. The initial mean and the employment share agree in
+both populations. The frozen nonlabor transfers depend on type
+and public history alone. Integrating the difference of aggregate
+budgets therefore gives
+\[
+ \langle\widehat H_T\rangle_n-2.5
+ =\int_t^T B_{s,T}
+ \left[-(\widehat C_s-C_{m,s})
+           +k_{m,s}(\widehat A_s-A_{m,s})\right]ds ,
+\]
+where $B_{s,T}$ uses the rate of $m$. The terminal public norm
+is bounded by $B_*(1+4k_*)\eta$, by Cauchy's inequality in time.
+
+On $G$ put $\widehat X=\widehat H_T$ and $X_0=\Pi\widehat X$.
+By the sharp band $\widehat X\in[l,h]$. On $O$,
+$1.5\le\widehat H_T\le o+d_t(a_t)$, so the distance $\delta$ of
+the central integral to \eqref{eq:projected-mean} is at most
+$|\langle\widehat H_T\rangle_n-2.5|$ on almost every public terminal history.
+When $\delta>0$, mix $\widehat X$ with the constant $h$ if the
+integral is low or $l$ if it is high. Write $v$ for the pointwise
+distance to the chosen constant. The slack at either end satisfies
+\begin{align*}
+ h(1-p)-(2.5-1.5p)&=.19-1.19p\ge.1305,\\
+ 2.5-op-W-l(1-p)&=.37+.01p-W\ge.1305 .
+\end{align*}
+The required mixing share is $\delta/\int_G v\le1$, measurable
+on public histories, and $\int_G v\ge.1305$. Its squared cost
+is bounded by
+\[
+ \delta^2\frac{\int_G v^2}{(\int_G v)^2}
+ \le\delta^2\frac{h-l}{.1305}\le (2.08\delta)^2 .
+\]
+Use the original variable if the mean is feasible. By minimality of
+projection the joint terminal norm satisfies
+\[
+ \|X_0-\widehat X\|_{2,G}\le r_x\eta,\qquad
+ r_x=2.08B_*(1+4k_*).
+\]
+
+Use the trial input $(X_0,R_m,\widehat z^c|_O)$, with the outside
+coordinate normalized as in Appendix~\ref{app:extended}. Subscript
+zero denotes quantities computed at this input. At the same rate
+the bound $\|c_0-\widehat c\|_{2,G}\le.272r_x\eta$ uses only
+$[l,h]$ for terminal wealth, so it applies along the whole segment
+even when the frozen mean violates \eqref{eq:projected-mean}.
+Using the derivative of $16E_s[D_{s,T}X^{-2}]$ for the inverse
+square and $\sqrt e<.949$ for the employed integral, set
+\begin{align*}
+ c_*&=1+.272r_x,\qquad a_*=4+.949\cdot.272r_x/a_-^2,\qquad
+ m_*=40+32D_*r_x/l^3,\\
+ y_*&=1.001c_*,\qquad k'=3k_*(y_*/.703+a_*/1.395),\\
+ f'&=(7.5k_*\cdot1.395/.735-1)y_*+5k_*a_* .
+\end{align*}
+These bound the differences of $C,A,\mu,Y,k,F$ between the
+trial environment and $m$, respectively, in public norm in units
+of $\eta$. For the first three add the frozen discrepancy and
+the change due to projection. For the last three use the public
+derivatives of Appendix~\ref{app:extended} between the trial
+environment and the equilibrium of $m$. Both endpoints belong to
+\eqref{eq:extended-box}. No public derivative bound is needed at
+the uncorrected frozen averages.
+
+\subsection{Residual and clearing}
+
+Let $(X',R',z^{c\prime})$ be the updated input and use $P=.04$,
+$K=12$ for the norm scales.
+
+\paragraph{Central terminal wealth.}
+Let $X^r$ be the raw terminal value from the trial input. For the
+difference between the trial and frozen individual budget drifts
+in \eqref{eq:pool-budget} the noninterest terms give
+\begin{align*}
+ f_0-\widehat f
+  ={}&-\left(1+\frac{1_E k_m}{c_0\widehat c}\right)(c_0-\widehat c)
+    +\frac{1_E}{e}\left[(C_0-C_m)-k_m(A_0-A_m)\right]\\
+   &+1_E(1/c_0-A_0/e)(k_0-k_m).
+\end{align*}
+The frozen drift uses the public aggregates of $m$. Evaluating the
+last multiplier at the trial end permits the conditional bound
+$\int_{G\cap E}(1/c_0-A_0/e)^2\le.203^2$
+from Appendix~\ref{app:pool}. Also $\|1_E/e\|_{2,G}$ on each
+current cross section is at most $1/\sqrt e<1.055$.
+By the projection inequality $X_0=\Pi((3X_0+\widehat X)/4)$.
+Nonexpansiveness and the common budget factor give
+\begin{align*}
+ \|X'-X_0\|_{2,G}&\le\tfrac14\|X^r-\widehat X\|_{2,G}\le s_x\eta,\\
+ s_x&=\frac{B_*}{4}\big[(1+k_*/a_-^2)\cdot.272r_x
+                   +1.055(c_*+k_*a_*)+.203k'\big].
+\end{align*}
+
+\paragraph{Public spread.}
+Since the spread input is $R_m$, neither discount factor changes
+in the pricing integral. With $M_+=2.95$, $M_-=2.48$ and
+$J=M_+/M_-$ the spread comparison in Appendix~\ref{app:extended}
+gives
+\begin{align*}
+ \|R'-R_m\|_2/P&\le s_r\eta,\\
+ s_r&=\frac{[.708(M_+ f'+.137m_*)+.137Jm_*]/M_-
+                           +.137J y_*/.703}{200\cdot.703P}.
+\end{align*}
+This uses the shareholder bound on the weight ratio. It covers
+discounting at the real rate as well, since the weight in that
+case is constant.
+
+\paragraph{Outside choices.}
+For each of the two scales in Appendix~\ref{app:variation} define
+\begin{equation}
+ I(c,a,r)=(c+r)/e+3k_* b_k(c/.703+.802r)+k_* b_A a ,
+ \label{eq:forward-income}
+\end{equation}
+where the arguments bound public differences in $C,A,R$ and
+$b_k,b_A$ are the corresponding income coefficients there. For a
+fixed outside label the two optimal plans at the trial and frozen
+environments have identical discount and budget factors. Thus
+\eqref{eq:outside-energy} reduces by Cauchy's inequality to
+$Q^2\le A_* I(c_*,a_*,0)\eta Q$. Since
+$Q\ge q_0\|z^{c\prime}-\widehat z^c\|_{2\mid i}$, for either scale
+\[
+ \|z^{c\prime}-\widehat z^c\|_{2\mid i}/K\le s_o\eta,\qquad
+ s_o=A_* I(c_*,a_*,0)/(q_0 K).
+\]
+
+\paragraph{The full response.}
+Substitution in these rational expressions gives upper bounds
+$2.025487$ for $s_x$, $3.284964$ for $s_r$, and $3.678225,2.308950$
+for $s_o$ at $\chi=1,\chi>1$, respectively. Hence the trial input
+has residual at most $3.69\eta$ in the maximum norm, also when the
+outside component is empty. The $.97$ contraction puts it within
+$3.69\eta/.03=123\eta$ of the true input for $n$. Finally
+Appendix~\ref{app:extended} bounds the changes in $C,A,\mu$ per unit
+input distance by $.542112,1.548593,8.996339$. Adding the trial
+discrepancy yields the vector of upper coefficients
+\[
+ (c_*,a_*,m_*,0)+123(.542112,1.548593,8.996339,.04)
+ \le (69,199,1161,4.92).
+\]
+This proves \eqref{eq:forward}, including the case $\eta=0$,
+since $\pi=2R$.

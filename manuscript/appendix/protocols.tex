@@ -1,0 +1,261 @@
+\section{When can the data provider choose the questions?}
+\label{app:protocols}
+
+The simultaneous statistics in Section~\ref{sec:budget} have to be
+fixed before a sender discloses any bits. We change this rule in two
+ways. First the receiver can choose later questions in response to
+earlier exact readings. Then we consider a separate experiment in
+which the sender can select a list of questions in advance. Throughout
+we keep the same information about the economy and the same loss as
+before. All the bounds below hold on $\mathcal P$, $\mathcal P^+$
+and $\mathcal P_{\rm low}$, for each $g\in\{\pi,C,\mu\}$ separately.
+
+\begin{proposition}[Continuous readings in batches]\label{prop:batches}
+\normalfont
+Fix a list of batch sizes $d_1,\ldots,d_p\ge1$, possibly empty.
+Batch $i$ returns $d_i$ real numbers simultaneously. They are jointly
+Borel in the law and previous answers, continuous in the law at each
+fixed history of previous answers. All questions are deterministic,
+and unused readings may be padded by zeros. After the last batch
+an informed sender may supply up to $B$ bits, possibly randomized.
+No bit or random seed influences the readings. The optimal error is
+\begin{equation}
+ \Theta\big((R+B)^{-2}\big),\qquad R=\prod_{i=1}^p(1+d_i),
+ \qquad\text{with empty product one}.
+ \label{eq:batch}
+\end{equation}
+The constants are uniform in the list and the bit budget. Thus $q$
+simultaneous readings give order $(1+q+B)^{-2}$, whereas $q$
+successive single readings give order
+\begin{equation}
+ \Theta\big((2^q+B)^{-2}\big).
+ \label{eq:sequential}
+\end{equation}
+\end{proposition}
+
+For a fixed number of batches and a fixed total number of readings,
+the product is largest when the batch sizes differ by at most one.
+Transferring a reading from a batch to another smaller by two or more
+strictly increases it. These bounds concern exact real answers.
+The questions will include tests for distance zero.
+
+\subsection{Selecting a small set of possible continuous records}
+
+We use the coloring method of Krieg, Novak and Ullrich
+\cite[Theorem 1]{KNU} with several distance tests in parallel.
+Let $D=2N$ and $N\ge2$. Take the continuous record $s(m)$ in
+$[0,1]^D$ of Appendix~\ref{app:recovery}. Equations
+\eqref{eq:profile-stability} and \eqref{eq:profile-record} imply
+\begin{equation}
+ \|s(m)-s(n)\|_\infty\le N^{-2}
+ \quad\Longrightarrow\quad \eta_m(n)\le17600N^{-2}.
+ \label{eq:batch-record}
+\end{equation}
+Equation~\eqref{eq:forward} transfers the bound to all targets.
+
+\paragraph{A colored closed cover.}
+In any dimension $D\ge1$ a compact cube admits a finite closed cover
+of arbitrarily small diameter, with $D+1$ colors and disjoint sets
+within each color. Subdivide into small cubes, triangulate by ordering
+coordinates relative to each small cube, then take the barycentric
+subdivision. Each new vertex is the barycenter of a face of the first
+triangulation. Color it by that face's dimension. Use for each vertex
+the closed set where its continuous piecewise affine hat function
+is at least $1/(D+1)$. The sets cover because barycentric coordinates
+in a simplex sum to one. Any two positive coordinates correspond to
+nested faces, hence different colors for distinct vertices. If the
+original cubes have diameter $\delta$, every point in a set lies
+within $\delta$ of its vertex. The set therefore has diameter
+at most $2\delta$. Restriction
+gives the same assertion for any compact subset of Euclidean space.
+
+Apply this construction in the supremum norm with $\delta\le N^{-2}/2$,
+so the set diameters are at most $N^{-2}$. Keep only sets containing an attainable record
+and store one admissible population per retained set.
+For any one color, label these finitely many disjoint closed sets
+by distinct integers. The label function on their union extends
+continuously to the whole record cube by Tietze's theorem. When
+the receiver knows that a color covers the record, reading its label
+suffices to select a proxy satisfying \eqref{eq:batch-record}.
+
+\paragraph{Search across batches.}
+For $d\ge1$ write $A(d)=\max(1,\lfloor d/2\rfloor)$.
+If one of at most $A(d)$ specified colors covers the record, a
+simultaneous batch of size $d$ suffices to recover a label.
+With one color just read the extended label. Otherwise read for
+each color both its label and the distance to its union of retained
+sets, discarding empty colors. Take the first color at distance
+zero. Only its own returned label is used.
+
+For $p\ge1$ the full strategy can handle
+\[
+ H=A(d_p)\prod_{i<p}(1+d_i)\ge R/4
+\]
+colors, since $A(d)\ge(1+d)/4$. For each $i<p$ partition the remaining
+colors into at most $d_i+1$ groups of sizes at most the capacity of
+the subsequent batches. Ask simultaneously for the distances to
+the closed unions in all but the last group. Choose a group at
+distance zero if found, otherwise choose the last. At every stage
+there is a covering color in the chosen group. All questions are
+continuous functions of the original record at fixed history.
+The decision tree has finitely many branches with Borel tests.
+On inconsistent histories use fixed defaults.
+
+For $H\ge5$ choose $N=\lfloor(H-1)/2\rfloor\ge H/4$, so $2N+1\le H$.
+This gives error $O(R^{-2})$. If $p=0$ or $H<5$, $R$ is bounded,
+and bounded reports suffice for this inequality. Using only the
+bits gives error $O((1+B)^{-2})$ by Proposition~\ref{prop:record}.
+Taking the better scheme proves the upper bound in \eqref{eq:batch}.
+
+\subsection{A packing lemma for adaptive fibers}
+
+Ullrich \cite[Proposition 4]{Ullrich} bounds the genus of a set on
+which adaptive readings separate antipodes by grouping thin slabs
+of the first scalar reading into two families. Gao and Gao \cite[Lemmas 2.1--2.2 and Corollary 4.2]{Gao}
+use common admissible replies on fibers and a waist bound. For a
+continuous target on a compact metric space, the optimal worst-case
+error with $2^q-1$ simultaneous continuous measurements is at most
+that with $q$ sequential exact scalar measurements. Here we track
+separated tuples for vector batches. The resulting bound also
+controls what an informed sender can achieve with randomized bits
+after the last batch.
+
+\begin{proposition}[Reduction of fibers]\label{prop:fiber-reduction}
+\normalfont
+Let $X$ be a compact metric space, $r>0$, $M\ge2$ an integer.
+Suppose no answer fiber of a deterministic batch strategy contains
+$M$ points at pairwise distances at least $r$. Then there exists
+a continuous map $X\to\mathbb R^{R-1}$ with the same property.
+Only continuity at each fixed preceding history is needed.
+\end{proposition}
+
+We argue by induction on the number of batches. With none use
+the constant map into the zero-dimensional space. Otherwise let
+$f:X\to\mathbb R^d$ be the first batch, $d=d_1$, and
+$h=R/(1+d)-1$. For every $y\in f(X)$ the remaining strategy
+restricted to the compact level $X_y=f^{-1}(y)$ satisfies the
+induction hypothesis. Extend the resulting continuous $h$-vector
+to $F_y:X\to\mathbb R^h$ coordinatewise by Tietze.
+
+This same vector works on every level sufficiently near $y$.
+Indeed the set of tuples in $X^M$ with equal $f$ values, equal
+$F_y$ values and all pairwise distances at least $r$ is compact.
+Its image under the common first answer is compact and excludes
+$y$. The complement gives the required neighborhood $U_y$.
+The weak inequality in the distance requirement ensures closedness.
+
+Cover $f(X)$ by the $U_y$. Use the colored closed cover above in
+dimension $d$ with diameters less than a Lebesgue number for this
+open cover of the compact image. Each piece $P$ lies inside some
+$U_y$. On $f^{-1}(P)$ use the corresponding $F_y$. For each color
+these assignments give a continuous map on a finite disjoint union
+of closed subsets of $X$, hence admit a continuous extension to $X$.
+Use zeros for an empty color. Concatenate $f$ and the $d+1$ extensions.
+The resulting dimension is $d+(d+1)h=R-1$. A fiber lies in a
+single level of $f$. Choose any piece containing that first answer.
+The vector for its color prevents the forbidden tuple on that level.
+This proves the proposition. It does not require the full adaptive
+transcript to be continuous.
+
+\paragraph{Lower bound for batches.}
+Take $k=2048(R+B)$, $M=2^{B+2}$ and $r=\sqrt{k}/7$. Restrict the
+strategy to the parameter cube of Appendix~\ref{app:contact}.
+By Proposition~\ref{prop:cube-packing} every continuous $(R-1)$-vector
+there has a fiber containing at least $M$ points at distances greater
+than $r$. By Proposition~\ref{prop:fiber-reduction} the batch strategy
+has a common transcript at $M$ points at distances at least $r$.
+Since $r>\sqrt{k}/8$, the uniform prior on these points gives
+\eqref{eq:packing-risk}, even allowing randomization of the final
+message. Taking square roots proves the lower bound in \eqref{eq:batch}.
+
+\subsection{A message that selects a simultaneous list}
+
+\begin{proposition}[Choice of questions by the sender]\label{prop:menu}
+\normalfont
+Fix a deterministic menu of $2^b$ continuous $q$-vectors. An informed
+sender first transmits exactly $b$ bits to select one vector.
+The receiver observes its $q$ coordinates simultaneously and then
+receives up to $B$ further bits. Both messages may be randomized.
+Optimizing over these menus and rules, the error has order
+\begin{equation}
+ \Theta\big((1+b+B+q\,2^b)^{-2}\big).
+ \label{eq:menu}
+\end{equation}
+\end{proposition}
+
+For a lower bound, give the receiver all $q\,2^b$ scalar readings
+from the entire menu. It is now possible to simulate the protocol
+with $b+B$ bits after one simultaneous reading vector, by including
+the selected index as the first $b$ bits. Thus \eqref{eq:budget} and
+the compact lower bound \eqref{eq:compact-lower} apply, regardless
+of how the sender uses the seed in choosing the index.
+
+For an upper bound the two messages alone can transmit $b+B$ bits
+by taking all vectors constant. For $q\ge1$ use the colored cover
+with capacity $H=2^b A(q)\ge q\,2^b/4$ and the same choice of $N$
+when $H\ge5$. Partition the colors into at most $2^b$ groups, each
+of size at most $A(q)$. For each group put the simultaneous final
+batch constructed above in the menu. The sender selects the first
+group containing a covering color, a Borel choice, and sends its
+index. The selected vector yields a proxy with error $O(H^{-2})$.
+For $H<5$ use bounded reports. The better of the two bounds proves
+\eqref{eq:menu}, including $q=0$ by the message scheme alone.
+
+For one real reading, $b$ bits selecting its question thus allow
+exponentially small error in $b$. The same bits sent after a fixed
+question give inverse-square error. This comparison concerns
+simultaneous nonlinear readings from a fixed menu. Adaptive linear
+queries with interleaved bits obey \eqref{eq:budget}. The experiment
+below allows randomization of the reading itself.
+
+\paragraph{Additional public statistics.}
+Restricting to the benchmark values of $d$ public integrals in
+Proposition~\ref{prop:benchmark} adds $d$ inside the parentheses
+in the lower bounds of \eqref{eq:batch} and \eqref{eq:menu}.
+For batches use $k=2048(R+B+d)$ and apply the fiber reduction on
+the compact section $K$ of Appendix~\ref{app:packing}. For a menu
+apply \eqref{eq:public-controls} to the concatenated list. Both
+lower bounds are sharp for the capped readings of that proposition
+by also allowing the receiver to use the benchmark alone.
+
+\subsection{A random continuous scalar}
+
+Krieg, Novak and Ullrich \cite[Remark 5]{KNU} discuss high-probability
+approximation with one random continuous reading. For exact recovery
+here, apply Izzo's almost-everywhere injection theorem
+\cite[Theorem 1.2]{Izzo} on the compact metrizable group
+$G=(S^1)^{\mathbb N}$ with Haar probability. There is a bounded continuous
+$f:G\to\mathbb R$ injective on a Borel set of full measure. Take a
+countable union of increasing compact subsets of that set, still of
+full measure. Invert on the first applicable compact image, and use
+a default elsewhere. The inverse is Borel.
+
+Choose countably many bounded continuous tests $\varphi_n$ in $[0,1]$
+separating joint laws. For example approximate indicators of
+$[0,r]\times\{j\}$, for rational $r\ge0$, by continuous linear ramps
+shrinking from the right. Then
+\[
+ I(m)=\big(\exp(\mathrm i\textstyle\int\varphi_n\,dm)\big)_{n\ge1}
+\]
+is a continuous injection into $G$ in the relative weak topology.
+Its inverse on its image is Borel by Lusin--Souslin. Indeed the ambient
+space of probabilities with the weak topology is Polish. The classes
+$\mathcal P,\mathcal P^+$ are Borel by measurability of moments
+and lower semicontinuity of the outside-band charge. The class
+$\mathcal P_{\rm low}$ is compact. Take a shared independent Haar
+seed $U$ and transmit
+$f(U I(m))$. For every fixed $m$, $U I(m)$ is Haar, hence is recovered
+almost surely. Divide by $U$ and invert $I$. A legal default law can
+be used on failure. The scalar reading is jointly continuous in
+$(U,m)$. Reconstruction is Borel. By Appendix~\ref{app:continuation},
+the public equilibrium flows depend continuously in progressive $L^2$
+on the initial law in its relative weak topology, hence measurably
+for either Wasserstein topology. To select a report, take the first element of a countable
+dense family of progressive processes within $2^{-n}$ in that norm
+at each $n$. The choices are Borel and successive differences summable
+in $L^1$ for each law. Their pointwise limit, with a default on
+failure, is jointly measurable and progressive for every reconstructed
+law. Thus the expected loss is zero for every fixed law.
+The exceptional seeds may depend
+on that law. The protocol provides neither uniform correctness at
+one seed nor robustness to finite precision.

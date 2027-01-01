@@ -1,0 +1,255 @@
+\section{Equilibrium with an unbounded wealth distribution}
+\label{app:extended}
+
+We prove the equilibrium result used in Section~\ref{sec:budget}.
+An auxiliary split lets most of the population use an interior
+marginal equation. Every other household faces the actual prefix
+constraints on saving. We control this group's contribution by its
+mass and a first moment. No second moment is required for this proof.
+
+Fix $0\le t<T\le1$, a finite public factor, either mandate and a law
+$m$ in $\mathcal P_1$ of $(a_t,j_t)$ with nonnegative assets, mean
+one and employment share $e=.9$. Put $u=.1$, $H=1.5+a$, and set
+\begin{align*}
+ I_s&=2.5+\exp(.052s)[-(.05+.300s),.13+.047s],\\
+ b^a_s&=\exp(.052s)(.01+.55s),\qquad
+ d_s(a)=\exp(.052(1-s))(a-b^a_s)_+,\\
+ G&=\{H_t\in I_t\},\qquad O=G^c,\qquad p=m(O),\qquad
+ W=\int_O d_t(a_t)\,dm .
+\end{align*}
+Here and through Appendix~\ref{app:continuation} we use
+$\mathcal Q=100Y\pi$ for the pricing variable, reserving $p$ for
+population mass. Require
+\begin{equation}
+ p+2W\le .05 .\label{eq:outside-charge}
+\end{equation}
+At $t=0$ the subdomain with finite second moment is precisely
+$\mathcal P$ in the information experiment.
+The split is made afresh at each start. Households and firms need
+no record of it.
+
+\begin{proposition}[B0. Annual equilibrium]\label{prop:extended}
+\normalfont
+For each such start the model has a unique equilibrium in the
+implementation class of Appendix~\ref{app:candidate}, identifying
+flows almost everywhere in time and probability. It satisfies
+\begin{equation}
+ .603\le C\le .634,\quad 1.395\le A\le1.526,\quad
+ 2.48\le\mu\le2.95,\quad |R|\le.002 .\label{eq:extended-box}
+\end{equation}
+Central wealth stays in $I_s$ in units of $H$. Outside this group,
+$d_s(a_s)\le d_t(a_t)$. The current law remains admissible.
+The public flows in \eqref{eq:extended-box} depend continuously
+in $L^2$ on the initial time, factor and law in its relative weak
+topology, with common innovations in elapsed time. For $q=1,2$,
+$W_q$ convergence of the starts also gives convergence of the
+population paths in expected supremum of $W_q^q$ when the laws
+have finite $q$th moments. The economy
+restarts at every public stopping time $s\le T$ from $(s,z_s,m_s)$,
+driven by the actual future public increments. At liquidation the
+continued state is constant, with $R_T=0$ and the convention $c_T=H_T/4$.
+\end{proposition}
+
+\paragraph{Proof structure.}
+We first define the inputs to a contraction, derive bounds on the
+environment they generate and update the public rate. Appendices
+\ref{app:household} and \ref{app:variation} construct the constrained
+optima and bound their response. Appendix~\ref{app:pool} closes
+the contraction and verifies the equilibrium. Appendix~\ref{app:candidate}
+derives the same bounds from the candidate conditions alone.
+Appendix~\ref{app:continuation} proves continuity and restart.
+
+\subsection{Variables and norms}
+
+All integrals over households keep the original population weights
+and average over private innovations conditional on the public history.
+Use the product of the initial label, public Wiener process and private
+clocks from the model. The clocks realize the chain. Household
+information uses only the initial label, public history and realized
+switches, with the usual augmentation. Write $E_s$ for
+household conditioning, $E_s^0$ for public conditioning, and
+\[
+ B_{s,v}=\exp\!\int_s^v r_b\,db,\qquad
+ D_{s,v}=\exp\!\int_s^v R_b\,db,\qquad
+ B_*=1.054,\quad D_*=1.00201 .
+\]
+Single time subscripts on these factors start at $t$. We have
+$1\le B_{s,v}\le B_*$ and $D_{s,v}^{\pm1}\le D_*$ in the rate box.
+Let $l=2.13$, $h=2.69$, $o=2.12$, $a_-=.531$, $a_+=.674$.
+The three inputs are as follows.
+\begin{enumerate}
+\item On $G$ take a household terminal variable $l\le X\le h$ with
+\begin{equation}
+ 2.5-op-W\le\int_G X\le2.5-1.5p
+                      \quad\text{almost surely}.\label{eq:projected-mean}
+\end{equation}
+The two endpoints are uniformly interior to $[l(1-p),h(1-p)]$
+by \eqref{eq:outside-charge}. A group constant realizes any permitted
+mean. Write $\Pi$ for joint $L^2$ projection onto this closed convex
+set. Use zero extensions outside $G$ for terminal differences.
+\item Take a public progressive spread $|R|\le.002$.
+\item On $O$, at initial label $i$, write $d=d_t(a_t)$,
+$\ell=1+d/2$, $\chi=\max(1,\ell/2)$ and $\lambda_E=1$,
+$\lambda_U=.65$. Choose a household progressive process
+$z^c=\lambda_j/v$ where $v=c/\chi$. Impose $c\le a_-\ell$,
+$c_U\ge.33$, $c_E\ge.363$ and, when $\chi>1$, $v\ge.62$.
+These are closed intervals for $z^c$, with $.33\le v\le1.062$.
+One can start at $c=.4$ when $\chi=1$ and $c=.8\chi$ otherwise.
+\end{enumerate}
+Use $L^2$ norms on the appropriate probability space, integrating flows
+over time without normalization. For $P=.04$, $K=12$ use the norm
+\[
+ \max\left\{\|1_G\Delta X\|_2,\ \|\Delta R\|_2/P,\
+ \mathop{\rm ess\,sup}_{i\in O}\|\Delta z^c\|_{2\mid i}/K\right\}
+\]
+and drop the last term when $p=0$. Only the bounded group $G$ enters the joint terminal norm.
+The conditional norm integrates
+time and both innovations for the given label. These inputs form a
+complete metric space. In the last coordinate use essentially bounded
+maps of labels into the separable $L^2$ space of processes, with
+closed progressiveness and interval restrictions. Equivalently use
+jointly measurable representatives, obtained by simple approximation
+in that space and an almost everywhere convergent subsequence.
+
+\subsection{The public environment}
+
+On $G$ put $c_s=(E_s[D_{s,T}X^{-2}])^{-1/2}/4$, in $[a_-,a_+]$.
+On $O$ recover $c$ from $z^c$. Form $C,A,\mu$ from these consumptions
+and compute $Y,k,F,L_j$ by the model equations. To verify the boxes
+let $W_p=(.05-p)/2$, $g=1-p$, $J=2.5-op-W_p$, and write
+\[
+ M_p=\frac{16D_*}{h-l}
+       \left(\frac{hg-J}{l^2}+\frac{J-lg}{h^2}\right),\qquad
+ C_G^+=(2.5-1.5p)\sqrt{D_*}/4 .
+\]
+The chord of $X^{-2}$ and \eqref{eq:projected-mean} imply
+$\int_G c^{-2}\le M_p$ by conditioning. Jensen's inequality gives
+$\int_G c\le C_G^+$. Thus
+\begin{align*}
+ g^{3/2}/\sqrt{M_p}+.33p&\le C\le C_G^++a_-(p+W_p/2),\\
+ 1/C^2&\le\mu\le M_p+p/.33^2 .
+\end{align*}
+Let $q$ be the current employed mass in $O$. For an upper bound on
+employed consumption subtract at least $(u-p+q)a_-$ for central
+unemployment and add at most $a_-(q+W_p/2)$ for outside employment.
+For the employed inverse square in $G$ subtract at least
+$(u-p+q)/a_+^2$ from $M_p$. Cauchy's inequality gives
+\[
+ \frac{e^2}{C_G^+-(u-p)a_-+a_-W_p/2}\le A
+ \le\sqrt{(e-q)\big(M_p-(u-p+q)/a_+^2\big)}+q/.363 .
+\]
+
+Here are details of the finite inequalities for these and subsequent
+estimates. On each of the 1024 equal closed subintervals $[x,y]$
+of $[0,.05]$ take $m_-,m_+$ to be the smaller and larger endpoint
+values of the affine $M_p$. Direct substitution gives
+\begin{align*}
+ m_-&>u/a_+^2,\quad
+ (m_++e/a_+^2)^2<4(e-y)(m_--u/a_+^2)/.363^2,\\
+ (1-y)^3&>m_+(.603-.33x)^2,\qquad m_++y/.33^2<2.95,\\
+ (e-x)(m_+-u/a_+^2)&<(1.526-y/.363)^2 .
+\end{align*}
+The first line makes the upper bound on $A$ increasing in $q$,
+so the last line applies at its maximum $q=p$. The upper bound on
+$C$ and denominator in the lower bound on $A$ are affine, so testing
+$p=0,.05$ finishes \eqref{eq:extended-box}. These substitutions
+are reproducible by the functions \texttt{envelope} and
+\texttt{public} in \texttt{verification17/domain/bounds.py} under
+\texttt{verification}. Numerical constants here are outward bounds.
+For $|x|\le2$ one may use the degree 27 exponential polynomial with
+error $8|x|^{28}/28!$, and bracket positive square roots by consecutive
+multiples of $10^{-13}$ by squaring.
+
+From $Y=(C+.1)/(1-200R^2)$, $.99<Z<1.011$ and the formula for $k$,
+\[
+ .703\le Y\le.735,\quad .149\le k\le.238,\quad
+ |F|\le.137,\quad M=kA/(.8Y)>.40,\quad L_E>.18,\quad L_U=b .
+\]
+Indeed $kA$ and $kA/Y$ increase in $Y$ and decrease in $A,Z$.
+Since $7.5kA/Y>1$, the same monotonicities hold for $F$.
+Use $kA\le.238\cdot1.395$ for the lower transfer bound and
+\[
+ L\le\max_{y\ge0}\{y-\psi y^3/(1.011^3\,1.526^2)\}-.148<.33
+\]
+for the active branch. The global deviation estimate in the model
+therefore applies. The public update is
+\[
+ R'_s=\frac{E_s^0\int_s^T
+       \exp(-\int_s^v r_b^*\,db)\gamma_v F_v\,dv}{200Y_s\gamma_s},
+ \qquad |R'_s|\le\frac{.137\cdot2.95}{200\cdot.703\cdot2.48}<.00116 .
+\]
+
+\subsection{Input variations and the spread estimate}
+
+Take a line segment of inputs and normalize the direction $\delta$
+to unit norm. For $w=\delta X$, $t_s=E_s w$ put
+$\tau=\|t_\cdot\|_2$, $\nu=(1-\tau^2)^{1/2}$. Then
+$\int_t^T E(w-t_s)^2ds\le\nu^2$. On $G$ we will use
+\begin{align*}
+ \delta c_s&=\lambda_s t_s+\epsilon_s,\qquad
+ .249\le\lambda_s\le.256,\\
+ \|\epsilon\|_2&\le .110\nu+.246P,\qquad
+ \|\delta c\|_{2,G}\le V=.272+.246P .
+\end{align*}
+For the $X$ derivative write
+\[
+ E_s[\eta w],\qquad
+ \eta=\frac{D_{s,T}X^{-3}}{4(E_s[D_{s,T}X^{-2}])^{3/2}},
+ \qquad \lambda_s=E_s\eta .
+\]
+Normalize conditional probability by $D_{s,T}$ and set $b_0=(h/l)^2$.
+For $\alpha=3/2,3$ the ratio of the expectation of $(h^2/X^2)^\alpha$
+to the $\alpha$ power of the expectation of $h^2/X^2$ lies between
+one and the maximum of
+$(1+m_\alpha(x-1))/x^\alpha$ on $[1,b_0]$,
+$m_\alpha=(b_0^\alpha-1)/(b_0-1)$. Call the maximum $J_\alpha$.
+Test the endpoints and $\alpha(m_\alpha-1)/((\alpha-1)m_\alpha)$.
+This gives
+\[
+ \frac1{4\sqrt{D_*}}\le\lambda_s
+ \le\sqrt{D_*}J_{3/2}/4,\qquad
+ E_s\eta^2\le D_*^3 J_3/16<.272^2 .
+\]
+Conditional covariance and $.272^2-.249^2<.110^2$ give the first
+term of the error bound. The $R$ derivative is $-c_s/2$ times the
+conditional average of $\int_s^T\delta R_v\,dv$ weighted by
+$D_{s,T}X^{-2}$. Its normalized weight has conditional $L^2$ norm
+at most $(D_*h/l+l/(D_*h))/2$, by the chord of the square on the
+weight interval. The forward and backward time integral operators
+have norm at most $1/\sqrt2<.708$ by the squared integral of their
+triangular kernel. Conditional Cauchy gives the $.246P$ bound.
+
+On $O$, $|\delta c|=c^2|\delta z^c|/(\chi\lambda_j)$ and
+$|\delta(1/c)|=|\delta z^c|/(\chi\lambda_j)$. The estimate
+$\ell^2/\chi\le1+1.5d$ has slack $d(2-d)/4$ for $d\le2$ and
+$d/2-1$ for $d\ge2$. Its right side integrates to at most $.05$
+over $O$. Thus integrating over initial labels by Minkowski controls
+even unbounded $c$. With $d_g$ denoting a bound on $\|\delta g\|_2$,
+we obtain
+\begin{align*}
+ d_C&=V+.05a_-^2 K/.65,\qquad
+ d_A=.949V/a_-^2+.05 K,\\
+ d_\mu&=32D_*/l^3+.708(2.95)D_*^2P+2\cdot.05 K/(.33\cdot.65),\\
+ d_Y&=1.001d_C+.59P,\qquad d_k=3\cdot.238(d_Y/.703+d_A/1.395),\\
+ d_F&=(7.5\cdot.238\cdot1.395/.735-1)d_Y+5\cdot.238d_A .
+\end{align*}
+For $A$ use $\sqrt e<.949$ and $\lambda_E=1$. For $\mu$ differentiate
+$16E_s^0[D_{s,T}\int_G X^{-2}]$ on $G$, using the chord bound on
+the terminal integral. For $F$ use the monotonicities above.
+In particular $d_k<1.36773$. These estimates integrate along the
+segment by the uniform denominator bounds and the integrable first
+moment majorant on $O$.
+
+Finally the two possible bounds for the variation of the pricing
+numerator divided by the current weight give
+\begin{align*}
+ d_{\mathcal Q}&=\max\left\{.708d_F+.137P,\
+ \frac{.708(2.95d_F+.137d_\mu)+.137(2.95/2.48)d_\mu}{2.48}\right\},\\
+ \|\delta R'\|_2
+ &\le\frac{d_{\mathcal Q}+.137(2.95/2.48)d_Y/.703}{200\cdot.703}
+ <.70P .
+\end{align*}
+For the real rate use the horizon bound one on the double integral
+from differentiating discounting. For shareholders the derivative
+of the current weight in the denominator incurs the full pointwise
+cost. Conditional expectation contracts the other terms in $L^2$.
